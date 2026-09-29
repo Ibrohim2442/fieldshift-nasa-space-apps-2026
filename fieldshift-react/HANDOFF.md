@@ -11,7 +11,7 @@
 - Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v6.pptx` — latest 8-slide deck, English slide text, Uzbek speaker notes, and source URLs in notes. Snapshot: 29 September 2026. Deck versions v3–v5 are preserved.
 - Judge prep: `../FieldShift_Judge_Brief_UZ_EN.md` — short English pitch, Uzbek cue lines, live-demo route, NASA source map, and evidence-safe answers to likely questions.
 - Deck source for future editing: `../../work/fieldshift-pitch-v6-build/create_deck.mjs`; requires the local Artifact Tool runtime described in the presentation skill.
-- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29.zip` (app source, docs, production build, and current pitch deck; dependencies and environment secrets excluded).
+- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29-v3.zip` (62 files: app source, docs, production build, bilingual judge brief, rotation evidence audit, and decks v3–v6; dependencies and environment secrets excluded).
 - `.env` was absent when the preview server restarted. The offline evidence advisor works; optional generative AI is not configured. Keep credentials server-side.
 
 ## Product work already in place
@@ -40,10 +40,10 @@
 - NASA HLS-VI is a researched future option: NASA describes precomputed 30 m NDVI/NDMI and quality layers; its COG access requires Earthdata Login. Current public ImageServer remains the anonymous runtime path. Research links and the observed CMR/ImageServer freshness mismatch are recorded in `NASA_DATA_ROADMAP.md`.
 - Created deck v6 at `../FieldShift_NASA_Space_Apps_Pitch_v6.pptx`. Slide 7 and Uzbek notes now use the study's unspecified “cover crop” terminology and disclose the treatment limits. The deck passed package integrity, slide-layout, chart-data, and first-party import checks; all eight slides were rendered and reviewed. Native PowerPoint opening was not verified.
 - Latest build succeeded with TypeScript compilation and Vite production bundling, generating dist/assets/index-Dq8WKxPb.js, dist/assets/map-vendor-SUIWnIc-.js, dist/assets/map-vendor-CIGW-MKW.css, and dist/assets/index-oXFn-n7R.css. Node syntax checks pass for the updated POWER history route and the existing HLS route files.
-- After the latest build, browser tab 11 was refreshed at `#satellite` and visually checked: the NASA GIBS map, monthly date slider, layer controls, and Tashkent marker render. The page data shows the HLS point archive value and current CMR/ImageServer catalog gap; the 2-of-4 paired-scene count and explicit archive label render. The tab is saved as a handoff for the next session.
+- The preview was reopened in browser tab 19 after the earlier tab's renderer crashed during a memory-heavy session. Tab 19 is live at `http://localhost:4176/#top`; the current view shows the field inputs, selected Save water priority, and the first rotation pathway. The live NASA POWER values load. HLS remains clearly labeled ARCHIVE with its date and CMR/ImageServer catalog gap. Tab 19 is saved as the handoff for next session.
 - The field-boundary API was live-rechecked after the CMR/tile filter: 1 of 4 scenes had 12/12 valid sites; the other 3 had no paired pixel, with no scene or catalog failures. This used only the synthetic rectangle noted above, not a team farm. No formal test suite was run.
 - Verified the new rainfall screen live: Tashkent shows no potential review flags; Khorezm marks 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). The Khorezm warning, reference median/MAD, and NASA POWER release-guide link render in the card. The same review summary is included in advisor evidence, the offline brief, and GeoJSON.
-- Rebuilt the portable checkpoint at ../FieldShift-checkpoint-2026-09-29.zip after the source audit and v6 deck update. It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, and pitch decks v3–v6. `.env` and `node_modules` are excluded.
+- Rebuilt the portable checkpoint at `../FieldShift-checkpoint-2026-09-29-v3.zip` (62 files) after the source audit and v6 deck update. It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, rotation evidence audit, and pitch decks v3–v6. `.env` and `node_modules` are excluded.
 
 ## First steps on resume
 
@@ -65,7 +65,7 @@ $env:PORT = '4176'
 & 'C:\Users\Lenovo\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' --env-file-if-exists=.env server/index.mjs
 ```
 
-Open `http://localhost:4176/#satellite`. Do not put NASA or AI credentials in frontend code.
+Open `http://localhost:4176/#top`. Do not put NASA or AI credentials in frontend code.
 
 
 
