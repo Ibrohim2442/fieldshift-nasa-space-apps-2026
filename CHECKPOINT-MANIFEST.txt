@@ -1,4 +1,4 @@
-FieldShift portable checkpoint v8
+FieldShift portable checkpoint v9
 Created: 29 September 2026 (Asia/Tashkent)
 Includes:
 - React + TypeScript source, server routes, documentation, and production dist/
@@ -7,4 +7,4 @@ Includes:
 Excludes:
 - .env secrets
 - node_modules dependencies
-Latest verified frontend build: Vite 6.4.3, assets index-DlFK5ZZl.js and index-7XUMuUoQ.css
+Latest verified frontend build: Vite 6.4.3, assets index-DBUohyyk.js and index-7XUMuUoQ.css
