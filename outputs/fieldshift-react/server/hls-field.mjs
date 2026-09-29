@@ -113,19 +113,41 @@ async function sampleScene(item, points, signal) {
   try {
     const result = await requestJson(`${service}/identify?${query}`, sceneController.signal, 'NASA HLS ImageServer')
     const items = Array.isArray(result.results) ? result.results : []
-    const ndviValues = [], ndmiValues = []
+    const siteSamples = points.map((point, index) => ({
+      siteNumber: index + 1, latitude: point.latitude, longitude: point.longitude, ndvi: null, ndmi: null,
+    }))
+    const mappedSites = new Set()
     for (const itemResult of items) {
       const values = Array.isArray(itemResult.processedValues) ? itemResult.processedValues : []
       const ndvi = parseHlsPixelValue(values[0])
       const ndmi = parseHlsPixelValue(values[1])
-      if (ndvi === null || ndvi < -1 || ndvi > 1 || ndmi === null || ndmi < -1 || ndmi > 1) continue
-      ndviValues.push(ndvi); ndmiValues.push(ndmi)
+      const paired = ndvi !== null && ndvi >= -1 && ndvi <= 1 && ndmi !== null && ndmi >= -1 && ndmi <= 1
+      const location = itemResult.location
+      const siteIndex = location && Number.isFinite(location.x) && Number.isFinite(location.y)
+        ? points.findIndex(point => Math.abs(point.longitude - location.x) <= 1e-7 && Math.abs(point.latitude - location.y) <= 1e-7)
+        : -1
+      if (siteIndex < 0) {
+        if (paired) throw new Error('NASA HLS returned a valid pixel without a matching sample-site location.')
+        continue
+      }
+      if (mappedSites.has(siteIndex)) {
+        if (paired) throw new Error('NASA HLS returned more than one valid pixel for the same sample site.')
+        continue
+      }
+      mappedSites.add(siteIndex)
+      if (paired) {
+        siteSamples[siteIndex].ndvi = ndvi
+        siteSamples[siteIndex].ndmi = ndmi
+      }
     }
+    const pairedSamples = siteSamples.filter(sample => sample.ndvi !== null && sample.ndmi !== null)
+    const ndviValues = pairedSamples.map(sample => sample.ndvi)
+    const ndmiValues = pairedSamples.map(sample => sample.ndmi)
     if (!ndviValues.length) return null
     return {
       scene: item.name, observedAt: sceneDate(item), cloudCoverPct: item.cloudcover,
       requestedSamples: points.length, validSamples: ndviValues.length,
-      ndvi: range(ndviValues), ndmi: range(ndmiValues),
+      ndvi: range(ndviValues), ndmi: range(ndmiValues), samples: siteSamples,
     }
   } finally {
     clearTimeout(timeout)
@@ -163,7 +185,8 @@ export async function handleHlsFieldSample(req, res) {
   if (!body || !validPoints(body.points)) return send(res, 400, { error: 'Provide three to twelve distinct, valid sample sites inside one farm field under 20 km across.' })
 
   const points = body.points.map(({ latitude, longitude }) => ({ latitude, longitude }))
-  const key = points.map(point => `${point.latitude.toFixed(6)},${point.longitude.toFixed(6)}`).sort().join('|')
+  // Keep request order in the cache key because each response carries a site number.
+  const key = points.map(point => `${point.latitude.toFixed(6)},${point.longitude.toFixed(6)}`).join('|')
   const cached = cache.get(key)
   if (cached && Date.now() - cached.savedAt < cacheTtlMs) {
     cache.delete(key); cache.set(key, cached)

@@ -7,7 +7,7 @@ import JSZip from "jszip";
 const buildDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(buildDir, "../..");
 const outputDir = path.join(workspaceDir, "outputs");
-const zipPath = path.join(outputDir, "FieldShift-checkpoint-2026-09-29-v10.zip");
+const zipPath = path.join(outputDir, "FieldShift-checkpoint-2026-09-29-v11.zip");
 if (await fs.stat(zipPath).then(() => true).catch(() => false)) {
   throw new Error(`Checkpoint already exists: ${zipPath}`);
 }
@@ -46,7 +46,8 @@ const buildFiles = [
   "edit_deck.mjs",
   "finalize_deck.mjs",
   "restore_source_chart_workbooks.mjs",
-  "package_checkpoint_v10.mjs",
+  "package_checkpoint_v11.mjs",
+  "hls_field_live_probe.mjs",
   ".codex-finalizer/FieldShift_NASA_Space_Apps_Pitch_v7.validation.json",
   "final-render/montage.webp",
   "final-render/final-text-notes.inspect.json",
@@ -61,7 +62,7 @@ const v7Path = path.join(outputDir, "FieldShift_NASA_Space_Apps_Pitch_v7.pptx");
 const v7Bytes = await fs.readFile(v7Path);
 const v7Sha256 = createHash("sha256").update(v7Bytes).digest("hex");
 const manifest = [
-  "FieldShift portable checkpoint v10",
+  "FieldShift portable checkpoint v11",
   "Created: 29 September 2026 (Asia/Tashkent)",
   "Archive paths preserve the workspace tree; extract at the workspace root.",
   "Includes:",
@@ -72,7 +73,7 @@ const manifest = [
   "Excludes:",
   "- .env secrets",
   "- node_modules dependencies",
-  "Latest verified frontend build: Vite 6.4.3, assets index-DBUohyyk.js and index-7XUMuUoQ.css",
+  "Latest verified frontend build: Vite 6.4.3, assets index-DZ6Ii7ep.js and index-cHHHoQIb.css",
   `Latest pitch deck SHA-256: ${v7Sha256}`,
   `Files in archive, including this manifest: ${includedPaths.length + 1}`,
 ].join("\n") + "\n";

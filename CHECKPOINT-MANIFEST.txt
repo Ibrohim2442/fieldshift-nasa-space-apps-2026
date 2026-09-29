@@ -1,4 +1,4 @@
-FieldShift portable checkpoint v10
+FieldShift portable checkpoint v11
 Created: 29 September 2026 (Asia/Tashkent)
 Archive paths preserve the workspace tree; extract at the workspace root.
 Includes:
@@ -9,6 +9,6 @@ Includes:
 Excludes:
 - .env secrets
 - node_modules dependencies
-Latest verified frontend build: Vite 6.4.3, assets index-DBUohyyk.js and index-7XUMuUoQ.css
+Latest verified frontend build: Vite 6.4.3, assets index-DZ6Ii7ep.js and index-cHHHoQIb.css
 Latest pitch deck SHA-256: 6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a
-Files in archive, including this manifest: 71
+Files in archive, including this manifest: 72

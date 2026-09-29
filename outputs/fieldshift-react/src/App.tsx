@@ -337,6 +337,7 @@ function HlsFieldCard({ sample, status, sampleCount }: { sample:HlsFieldSample|n
     {latest&&<><div className="hls-field-metrics"><span><small>NDVI MEDIAN · IQR</small><b>{latest.ndvi.median.toFixed(3)} <i>{latest.ndvi.lowerQuartile.toFixed(3)}–{latest.ndvi.upperQuartile.toFixed(3)}</i></b></span><span><small>NDMI MEDIAN · IQR</small><b>{latest.ndmi.median.toFixed(3)} <i>{latest.ndmi.lowerQuartile.toFixed(3)}–{latest.ndmi.upperQuartile.toFixed(3)}</i></b></span><span><small>VALID SAMPLE SITES</small><b>{latest.validSamples}<i> / {latest.requestedSamples}</i></b></span></div>
       <HlsFieldTrend observations={observations}/><div className="hls-legend"><span><i className="ndvi-dot"/>NDVI median + IQR</span><span><i className="ndmi-dot"/>NDMI median + IQR</span></div>
       <small>Systematic sample sites inside the polygon, not a full raster or field-wide area-weighted mean. IQR describes spread among sampled valid sites; sample counts are not valid-area percentages. Scene cloud cover is regional metadata.</small>
+      <div className="hls-site-details">{observations.map(item=><details key={`${item.scene}-${item.observedAt}`}><summary><span>{item.observedAt}</span><span>{item.validSamples}/{item.requestedSamples} paired sites</span></summary><div className="hls-site-table-wrap"><table><thead><tr><th scope="col">Site</th><th scope="col">Latitude, longitude</th><th scope="col">NDVI</th><th scope="col">NDMI</th></tr></thead><tbody>{item.samples.map(site=><tr key={site.siteNumber}><th scope="row">{site.siteNumber}</th><td>{site.latitude.toFixed(6)}, {site.longitude.toFixed(6)}</td><td>{site.ndvi===null?'—':site.ndvi.toFixed(4)}</td><td>{site.ndmi===null?'—':site.ndmi.toFixed(4)}</td></tr>)}</tbody></table></div><small>“—” means no paired valid value for that site. Sites are systematic sample locations; multiple sites may fall in one 30 m pixel.</small></details>)}</div>
     </>}
   </section>
 }
@@ -848,7 +849,10 @@ function App() {
       `## NASA POWER · ${live&&climate.periodStart&&climate.periodEnd?`${climate.periodStart}–${climate.periodEnd}`:'previous 12 complete months'}`,`- Precipitation: ${live?`${Math.round(climate.rain)} mm`:'unavailable (NASA POWER data not loaded)'}`,`- Mean temperature: ${live?`${climate.temp.toFixed(1)} °C`:'unavailable (NASA POWER data not loaded)'}`,`- Rainfall anomaly vs 2001–2020: ${live&&climate.rainAnomaly!==null?`${climate.rainAnomaly.toFixed(1)}%`:'unavailable'}`,`- Days with <1 mm rain: ${live?climate.dry:'unavailable'}`,`- Longest continuous <1 mm/day rainfall spell: ${live?`${climate.longestDrySpellDays} days`:'unavailable'}`,`- POWER GWETROOT modeled relative wetness: ${live&&climate.rootWetness!==null?`${climate.rootWetness.toFixed(2)} for ${climate.rootWetnessMonth}`:'unavailable'}`,`- Matched-month 2001–2020 GWETROOT normal: ${live&&climate.rootWetnessNormal!==null?climate.rootWetnessNormal.toFixed(2):'unavailable'}`,`- Days with maximum temperature ≥35 °C: ${live&&climate.heatDays!==null?climate.heatDays:'unavailable'}`,`- Mean VPD (derived): ${live&&climate.vpd!==null?`${climate.vpd.toFixed(2)} kPa`:'unavailable'}`,`- FAO-56 reference ET₀ (estimated mean): ${live?`${climate.etoDaily?.toFixed(2) ?? 'unavailable'} mm/day`:'unavailable'}`,`- Precipitation minus reference ET₀ over period: ${live&&climate.waterBalance!==null?`${Math.round(climate.waterBalance)} mm`:'unavailable'}`,`- GDD (base 10 °C, year-round heuristic): ${live?Math.round(climate.gdd):'unavailable'}`,'- Rainfall and dry-spell values use daily UTC GPM IMERG in POWER (~0.1° / 10 km); the spell is a regional screening signal, not a crop-stage drought measurement. GWETROOT is a different, coarse-grid model index (0–1), not SMAP or field-measured soil water.','',
       `## NASA HLS point indices · NDVI + NDMI`,`- ${hlsPointSample?.available ? `${hlsPointSample.observedAt}: NDVI ${hlsPointSample.ndvi.toFixed(3)} · NDMI ${hlsPointSample.ndmi.toFixed(3)} · ${daysSinceObservation(hlsPointSample.observedAt)} days before brief · ${hlsPointSample.cloudCoverPct}% scene cloud cover · ${hlsPointSample.observations.length} paired clear pixel${hlsPointSample.observations.length===1?'':'s'} at ${hlsPointSample.resolutionMeters} m${daysSinceObservation(hlsPointSample.observedAt)>30?' · archive context':''}` : hlsPointSample?.reason==='sampling-incomplete' ? `Incomplete: ${hlsPointSample.failedScenes}/${hlsPointSample.searchedScenes} scene requests failed and ${hlsPointSample.failedCatalogs} catalog requests failed; no numeric point result.` : hlsPointSample?.reason==='no-clear-pixel' ? `No valid paired pixel in ${hlsPointSample.noValidPixelScenes}/${hlsPointSample.searchedScenes} checked scenes; ${hlsPointSample.failedScenes} scene and ${hlsPointSample.failedCatalogs} catalog requests failed. This is not a full-archive conclusion.` : 'No HLS point pixel sampled for this location.'}`,'- Paired cloud-screened point pixels, not a field average or crop diagnosis. NDMI is a NIR–SWIR1 canopy-moisture proxy, not direct leaf-water content or stress diagnosis.','',
       '## NASA HLS field sample · systematic sites inside the selected polygon',
-      ...(hlsFieldSample?.available ? hlsFieldSample.observations.map(item=>`- ${item.observedAt} · ${item.scene} · NDVI median ${item.ndvi.median.toFixed(4)} (IQR ${item.ndvi.lowerQuartile.toFixed(4)}–${item.ndvi.upperQuartile.toFixed(4)}) · NDMI median ${item.ndmi.median.toFixed(4)} (IQR ${item.ndmi.lowerQuartile.toFixed(4)}–${item.ndmi.upperQuartile.toFixed(4)}) · ${item.validSamples}/${item.requestedSamples} paired clear sample sites · ${item.cloudCoverPct}% whole-scene cloud cover`)
+      ...(hlsFieldSample?.available ? hlsFieldSample.observations.map(item=>[
+        `- ${item.observedAt} · ${item.scene} · NDVI median ${item.ndvi.median.toFixed(4)} (IQR ${item.ndvi.lowerQuartile.toFixed(4)}–${item.ndvi.upperQuartile.toFixed(4)}) · NDMI median ${item.ndmi.median.toFixed(4)} (IQR ${item.ndmi.lowerQuartile.toFixed(4)}–${item.ndmi.upperQuartile.toFixed(4)}) · ${item.validSamples}/${item.requestedSamples} paired clear sample sites · ${item.cloudCoverPct}% whole-scene cloud cover`,
+        ...item.samples.map(site=>`  - Site ${site.siteNumber} (${site.latitude.toFixed(6)}, ${site.longitude.toFixed(6)}) · NDVI ${site.ndvi?.toFixed(4)??'no paired value'} · NDMI ${site.ndmi?.toFixed(4)??'no paired value'}`),
+      ].join('\n'))
         : ['- Not sampled. Draw or import a field boundary and explicitly request HLS sampling.']),
       '- Sample-site statistics from at most twelve systematic 30 m locations inside the user polygon. They are not a complete raster, area-weighted field mean, or valid-area percentage; NDMI is a canopy-moisture proxy, not leaf-water content or a stress diagnosis.',
       '- NASA HLS v2 User Guide: https://lpdaac.usgs.gov/documents/1698/HLS_User_Guide_V2.pdf',
@@ -1006,14 +1010,24 @@ function App() {
       interpretation:'One cloud-screened 30 m point pixel, not a field average. NDMI is a canopy-moisture proxy; gaps are not interpolated and neither index diagnoses crop stress.',
       sourceUrl:'https://hls.gsfc.nasa.gov/data-products/',
     })
-    if(fieldBoundary&&hlsFieldSample?.available) for(const observation of hlsFieldSample.observations) features.push({type:'Feature',geometry:{type:'Polygon',coordinates:fieldBoundary},properties:{
-      featureType:'NASA HLS systematic sample-site summary',source:'NASA LP DAAC HLS v2 ImageServer',
-      observedAt:observation.observedAt,scene:observation.scene,cloudCoverPctWholeScene:observation.cloudCoverPct,
-      sampleCount:observation.requestedSamples,pairedClearSampleSiteCount:observation.validSamples,resolutionMeters:30,
-      ndvi:observation.ndvi,ndmi:observation.ndmi,ndmiMeaning:'Canopy-moisture proxy; not direct leaf-water content or a stress diagnosis.',
-      interpretation:'Median and interquartile range summarize only paired cloud-screened pixels at systematic sites inside this outline. Not a complete raster, full-field coverage statistic, area-weighted field mean, crop diagnosis, or yield estimate.',
-      sourceUrl:'https://lpdaac.usgs.gov/documents/1698/HLS_User_Guide_V2.pdf',
-    }})
+    if(fieldBoundary&&hlsFieldSample?.available) for(const observation of hlsFieldSample.observations) {
+      features.push({type:'Feature',geometry:{type:'Polygon',coordinates:fieldBoundary},properties:{
+        featureType:'NASA HLS systematic sample-site summary',source:'NASA LP DAAC HLS v2 ImageServer',
+        observedAt:observation.observedAt,scene:observation.scene,cloudCoverPctWholeScene:observation.cloudCoverPct,
+        sampleCount:observation.requestedSamples,pairedClearSampleSiteCount:observation.validSamples,resolutionMeters:30,
+        ndvi:observation.ndvi,ndmi:observation.ndmi,ndmiMeaning:'Canopy-moisture proxy; not direct leaf-water content or a stress diagnosis.',
+        interpretation:'Median and interquartile range summarize only paired cloud-screened pixels at systematic sites inside this outline. Not a complete raster, full-field coverage statistic, area-weighted field mean, crop diagnosis, or yield estimate.',
+        sourceUrl:'https://lpdaac.usgs.gov/documents/1698/HLS_User_Guide_V2.pdf',
+      }})
+      for(const site of observation.samples) features.push({type:'Feature',geometry:{type:'Point',coordinates:[site.longitude,site.latitude]},properties:{
+        featureType:'NASA HLS systematic sample-site observation',source:'NASA LP DAAC HLS v2 ImageServer',
+        observedAt:observation.observedAt,scene:observation.scene,sampleSite:site.siteNumber,resolutionMeters:30,
+        pairedClearPixel:site.ndvi!==null&&site.ndmi!==null,ndvi:site.ndvi,ndmi:site.ndmi,
+        ndmiMeaning:'Canopy-moisture proxy; not direct leaf-water content or a stress diagnosis.',
+        interpretation:'One requested systematic sample location matched to the NASA ImageServer identify response. Null indices mean no paired valid value was returned; multiple sites may fall in the same 30 m pixel. This is not a complete-raster or area-weighted estimate.',
+        sourceUrl:'https://hls.gsfc.nasa.gov/data-products/',
+      }})
+    }
     if(hlsCatalog) for(const scene of hlsCatalog.scenes) features.push({type:'Feature',geometry:null,properties:{
       featureType:'NASA HLS CMR granule metadata',source:'NASA EOSDIS Common Metadata Repository',
       observedAt:scene.observedAt,updatedAt:scene.updatedAt,

@@ -2,6 +2,7 @@ export type FieldPosition = [longitude: number, latitude: number]
 export type FieldRing = FieldPosition[]
 export type FieldBoundary = FieldRing[]
 export type HlsFieldPoint = { longitude: number; latitude: number }
+export type HlsFieldSiteSample = HlsFieldPoint & { siteNumber: number; ndvi: number | null; ndmi: number | null }
 export type HlsFieldRange = { minimum: number; lowerQuartile: number; median: number; upperQuartile: number; maximum: number }
 export type HlsFieldObservation = {
   scene: string
@@ -11,6 +12,7 @@ export type HlsFieldObservation = {
   validSamples: number
   ndvi: HlsFieldRange
   ndmi: HlsFieldRange
+  samples: HlsFieldSiteSample[]
 }
 export type HlsFieldSample = {
   available: true
@@ -217,7 +219,29 @@ function validateResponse(value: unknown): HlsFieldSample {
       || typeof observation.cloudCoverPct !== 'number' || observation.cloudCoverPct < 0 || observation.cloudCoverPct > 100
       || observation.requestedSamples !== body.sampleCount || typeof observation.validSamples !== 'number'
       || observation.validSamples < 1 || observation.validSamples > observation.requestedSamples
+      || !Array.isArray(observation.samples) || observation.samples.length !== observation.requestedSamples
       || !isRange(observation.ndvi) || !isRange(observation.ndmi)) throw new Error('NASA HLS returned an invalid field observation.')
+    const siteNumbers = new Set<number>()
+    let pairedCount = 0
+    for (const site of observation.samples) {
+      if (!site || typeof site !== 'object') throw new Error('NASA HLS returned an invalid field sample site.')
+      const sample = site as Record<string, unknown>
+      const siteNumber = sample.siteNumber
+      const ndvi = sample.ndvi, ndmi = sample.ndmi
+      const bothMissing = ndvi === null && ndmi === null
+      const bothValid = typeof ndvi === 'number' && Number.isFinite(ndvi) && ndvi >= -1 && ndvi <= 1
+        && typeof ndmi === 'number' && Number.isFinite(ndmi) && ndmi >= -1 && ndmi <= 1
+      if (typeof siteNumber !== 'number' || !Number.isInteger(siteNumber) || siteNumber < 1 || siteNumber > observation.requestedSamples
+        || siteNumbers.has(siteNumber)
+        || typeof sample.latitude !== 'number' || !Number.isFinite(sample.latitude) || Math.abs(sample.latitude) > 90
+        || typeof sample.longitude !== 'number' || !Number.isFinite(sample.longitude) || Math.abs(sample.longitude) > 180
+        || (!bothMissing && !bothValid)) throw new Error('NASA HLS returned an invalid field sample site.')
+      siteNumbers.add(siteNumber)
+      if (bothValid) pairedCount++
+    }
+    if (siteNumbers.size !== observation.requestedSamples || pairedCount !== observation.validSamples) {
+      throw new Error('NASA HLS site counts do not match its paired field sample summary.')
+    }
   }
   return body as HlsFieldSample
 }

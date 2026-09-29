@@ -32,7 +32,9 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 
 ### “How does the satellite reading represent a whole field?”
 
-**Answer:** It does not represent every part of the field. A point chart is a single 30 m HLS pixel at the selected pin. The optional boundary tool uses up to 12 systematic sites and reports the median, IQR, and valid-site counts for returned dates. Those statistics describe the sampled sites only; they are not complete raster coverage or an area-weighted field estimate. In this demo, the rectangle is synthetic, not a team farm.
+**Answer:** It does not represent every part of the field. A point chart is a single 30 m HLS pixel at the selected pin. The optional boundary tool uses up to 12 systematic sites and reports the median, IQR, and valid-site counts for returned dates. Expand **Sample sites** to show each requested site's WGS84 coordinates and paired values. NASA identify results are matched by their returned locations; when NDVI or NDMI is `NoData`, both stay null and appear as a dash, never as zero. The offline brief and GeoJSON preserve those per-site results. These statistics describe sampled sites only; they are not complete raster coverage or an area-weighted field estimate. In this demo, the rectangle is synthetic, not a team farm.
+
+**O`zbekcha eslatma:** Jadvalda 12 tagacha tanlangan nuqtaning koordinatasi va juft NDVI/NDMI qiymatlari ko`rsatiladi. Chiziqcha qiymat yo`qligini anglatadi, nolni emas. Ayrim nuqtalar bir xil 30 metrlik pikselga tushishi mumkin; bu natija butun maydon o`rtachasi emas.
 
 ### “Why are the latest HLS values old?”
 
@@ -76,8 +78,8 @@ We choose sources by the question they can answer. The demo does not claim that 
 1. Call Tashkent a demonstration coordinate, not a surveyed farm.
 2. Show the recent POWER summary and 2001–2025 history. If the rainfall review screen comes up, say “check this against a station,” not “this is wrong.”
 3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off. Say that regional trial outcomes combine rotation with management practices; if NT1 is selected, explain its flagged chickpea/barley discrepancy.
-4. Show GIBS as regional context, then show HLS dates, age, scene counts, and the ARCHIVE label. If drawing a boundary, call it an illustrative sample shape.
-5. Generate the offline brief and export the GeoJSON to show source links, dates, units, and missing-data handling.
+4. Show GIBS as regional context, then show HLS dates, age, scene counts, and the ARCHIVE label. If drawing a boundary, call it an illustrative sample shape. Expand the HLS sample-site table to show the paired values and coordinates, and say that sites may share a 30 m pixel.
+5. Generate the offline brief and export the GeoJSON to show source links, dates, units, per-site HLS point features, and missing-data handling.
 
 If a live feed times out, state which request did not return a value and continue with the loaded NASA POWER panel and the dated screenshots in the deck. Never turn a missing pixel into zero.
 
