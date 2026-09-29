@@ -1,7 +1,7 @@
 # FieldShift · Judge brief
 
 **Snapshot:** 29 September 2026  
-**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), and [pitch deck v5](FieldShift_NASA_Space_Apps_Pitch_v5.pptx).
+**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), [rotation evidence audit](fieldshift-react/ROTATION_EVIDENCE_AUDIT.md), and [pitch deck v6](FieldShift_NASA_Space_Apps_Pitch_v6.pptx).
 
 ## 35-second pitch (English)
 
@@ -20,6 +20,12 @@
 **Answer:** The three core screens—water fit, crop diversity, and rotation balance—are capped at 30–90. The optional FAO-referenced salinity index is a separate 0–100 screen, shown only with quantitative crop-response coverage. The selected pathway exposes the terms behind each core score, including crop-demand assumptions and NASA POWER rain-versus-reference-ET₀ context when available. The Build soil priority currently sorts by crop-family diversity as a proxy only; it does not estimate a change in soil health. These screens are uncalibrated and do not predict yield or profit. Priority settings reorder options; local farm evidence and agronomist review are still needed.
 
 **Uzbekcha eslatma:** Uchta asosiy ball 30–90 oralig‘ida, sho‘rlanish indeksi esa alohida 0–100. Har bir ball sababi ochiq ko‘rsatiladi, lekin ular hosil yoki foyda bashorati emas.
+
+### “Are the rotation benefits caused by the crop sequence alone?”
+
+**Answer:** No. The cited Karshi and Tashkent studies also varied tillage and residue management, and the Khorezm work included bed/tillage, residue, nitrogen, and irrigation treatments. Their findings describe combined field systems; FieldShift does not attribute measured outcomes to a crop sequence alone. We also flag a source inconsistency in Karshi NT1: the abstract and methods say chickpea, while the crop-year results table lists barley. The app follows the table provisionally. The Khorezm source says “winter cover crop” but does not identify the species.
+
+**Uzbekcha eslatma:** Tadqiqotlarda ekin ketma-ketligi bilan birga yerga ishlov, qoldiq va boshqa boshqaruv usullari ham o‘zgargan. Shuning uchun natijani faqat rotatsiyaga bog‘lamaymiz. Karshi maqolasidagi NT1 tafovuti ochiq ko‘rsatilgan; Khorezm manbasi cover-crop turini aniqlamaydi.
 ### “How does the satellite reading represent a whole field?”
 
 **Answer:** It does not represent every part of the field. A point chart is a single 30 m HLS pixel at the selected pin. The optional boundary tool uses up to 12 systematic sites and reports the median, IQR, and valid-site counts for returned dates. Those statistics describe the sampled sites only; they are not complete raster coverage or an area-weighted field estimate. In this demo, the rectangle is synthetic, not a team farm.
@@ -59,7 +65,7 @@ We choose sources by the question they can answer. The demo does not claim that 
 
 1. Call Tashkent a demonstration coordinate, not a surveyed farm.
 2. Show the recent POWER summary and 2001–2025 history. If the rainfall review screen comes up, say “check this against a station,” not “this is wrong.”
-3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off.
+3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off. Say that regional trial outcomes combine rotation with management practices; if NT1 is selected, explain its flagged chickpea/barley discrepancy.
 4. Show GIBS as regional context, then show HLS dates, age, scene counts, and the ARCHIVE label. If drawing a boundary, call it an illustrative sample shape.
 5. Generate the offline brief and export the GeoJSON to show source links, dates, units, and missing-data handling.
 
@@ -75,4 +81,7 @@ If a live feed times out, state which request did not return a value and continu
 - [NASA HLS data access and latency](https://hls.gsfc.nasa.gov/data-access-and-tools/)
 - [NASA CMR Search API](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html)
 - [NASA NEX-GDDP-CMIP6 collection](https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/)
+- [Karshi rainfed no-till and residue-management field study (2024)](https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2024.1453976/full)
+- [Tashkent cotton rotation and tillage study (2014)](https://dergipark.org.tr/en/pub/ejss/article/73444)
+- [Khorezm cotton / winter-cover-crop study (FAO AGRIS, 2011)](https://agris.fao.org/search/en/records/674867fc7625988a371b20d1)
 - [NASA GIBS access basics](https://nasa-gibs.github.io/gibs-api-docs/access-basics/)

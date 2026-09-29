@@ -1,7 +1,8 @@
-FieldShift portable checkpoint
-Created: 2026-09-29
-Contents: React + TypeScript application source, production build, startup handoff, NASA research roadmap, presentation guide, bilingual judge brief, and pitch decks v3, v4, and v5 (use v5).
+FieldShift portable checkpoint v2
+Created: 2026-09-29 (Asia/Tashkent)
+Contents: React + TypeScript application source and production build; continuation handoff; NASA research roadmap; demo guide; rotation evidence audit; bilingual judge brief; pitch decks v3, v4, v5, and v6 (use v6).
 Research snapshot: 2026-09-29; refresh live NASA catalog and observation values before presenting.
-Checkpoint includes the score explanation panel; core pathway scores are clamped to 30-90, optional salinity index is 0-100.
+Pathway evidence audit: Karshi NT1 chickpea/barley conflict is flagged; Khorezm cover-crop species remains unspecified; pathway research outcomes are not attributed to crop sequence alone.
+Scoring: core pathway screens are clamped to 30–90; optional salinity index is 0–100. These are product heuristics, not field outcomes.
 Excluded: .env and node_modules. Use pnpm install before rebuilding if dependencies are not already present.
-Preview: http://localhost:4176/#satellite
+Preview: http://localhost:4176/#top

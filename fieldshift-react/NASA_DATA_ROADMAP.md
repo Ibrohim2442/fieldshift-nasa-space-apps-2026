@@ -78,7 +78,7 @@ Do not convert scenario values into crop-yield predictions. They are long-term c
 
 Keep scoring inputs visible: crop-demand assumptions, preceding family, soil and water settings, climate terms, salinity reference coverage, and farmer-selected priority. Implemented 29 September 2026: each pathway now explains its water-fit, diversity, and rotation-balance score, including raw value and clamp, rainfall–ET₀ deficit factor, heat threshold, water access, soil adjustment, known crop families, legume/cover bonuses, and family-repeat penalties. The Build soil setting currently prioritizes crop-family diversity as a proxy; it does not measure soil-health change. Remaining work: calibrate assumptions and priority weights with agronomists and local farm data; weights are not user-adjustable yet.
 
-NASA Harvest research shows Landsat observations can help examine real-world rotation sequences, while the effects vary with weather and crop order. For Uzbekistan, prefer the cited regional field trials already in the prototype and review candidate sequences with local agronomists before making stronger claims. Do not train a yield model without representative, quality-controlled labels. [NASA Earth Observatory: crop-rotation research](https://science.nasa.gov/earth/earth-observatory/how-to-rotate-crops-154601/)
+NASA Harvest research shows Landsat observations can help examine real-world rotation sequences, while the effects vary with weather and crop order. For Uzbekistan, prefer the cited regional field trials already in the prototype and review candidate sequences with local agronomists before making stronger claims. These studies vary tillage, residue, and other management with the rotations, so their outcomes cannot be attributed to the sequence alone. The 2024 Karshi article's abstract/methods identify chickpea in NT1, while its crop-year table records barley; FieldShift follows the table provisionally and exposes the discrepancy. The Khorezm source identifies a winter cover crop but not its species. Do not train a yield model without representative, quality-controlled labels. [NASA Earth Observatory: crop-rotation research](https://science.nasa.gov/earth/earth-observatory/how-to-rotate-crops-154601/)
 
 ### P4 · Strengthen the evidence and AI layer
 
@@ -121,6 +121,9 @@ Add visible timestamps and per-source health states; bound concurrency; apply re
 - [NASA GIBS access documentation](https://nasa-gibs.github.io/gibs-api-docs/access-basics/)
 - [NASA AppEEARS area-request tutorial](https://git.earthdata.nasa.gov/projects/LPDUR/repos/appeears-api-getting-started_r/browse/Basic_API/AppEEARS_API_Area.ipynb)
 - [NASA Harvest-supported crop-rotation research summary](https://science.nasa.gov/earth/earth-observatory/how-to-rotate-crops-154601/)
+- [Karshi rainfed no-till and residue-management field study (2024)](https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2024.1453976/full)
+- [Tashkent cotton rotation and tillage field study (2014)](https://dergipark.org.tr/en/pub/ejss/article/73444)
+- [Khorezm cotton / winter-cover-crop field study (FAO AGRIS, 2011)](https://agris.fao.org/search/en/records/674867fc7625988a371b20d1)
 
 ## Annual rainfall review probe · 29 September 2026
 
