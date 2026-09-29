@@ -1,4 +1,4 @@
-FieldShift portable checkpoint v12
+FieldShift portable checkpoint v13
 Created: 29 September 2026 (Asia/Tashkent)
 Archive paths preserve the workspace tree; extract at the workspace root.
 Includes:
