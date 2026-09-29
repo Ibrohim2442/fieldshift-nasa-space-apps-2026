@@ -36,6 +36,10 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 
 **O`zbekcha eslatma:** Jadvalda 12 tagacha tanlangan nuqtaning koordinatasi va juft NDVI/NDMI qiymatlari ko`rsatiladi. Chiziqcha qiymat yo`qligini anglatadi, nolni emas. Ayrim nuqtalar bir xil 30 metrlik pikselga tushishi mumkin; bu natija butun maydon o`rtachasi emas.
 
+**Quality note:** The current NASA ImageServer route applies its named cloud-mask function for NDVI and derives NDMI from the same locked scene. The app does not display the full Fmask bit field or claim extra water, snow, or aerosol screening. We checked HLS-VI and Fmask catalog metadata, but have not sampled those COG pixels or run an authenticated AppEEARS task.
+
+**Sifat bo`yicha eslatma:** Hozirgi ImageServer oqimi NDVI uchun cloud-mask funksiyasidan foydalanadi va NDMI ni shu sahnadan hisoblaydi. Ilova to`liq Fmask bitlarini ko`rsatmaydi, suv/qor/aerozol bo`yicha qo`shimcha filtrlash bor deb da`vo qilmaydi. HLS-VI va Fmask katalog tavsiflari tekshirildi, lekin COG piksellari AppEEARS orqali olinmagan.
+
 ### “Why are the latest HLS values old?”
 
 **Answer:** We show the actual age so an archived value cannot look like current crop status. On the 29 September 2026 check, the latest returned paired point observation was 10 June: NDVI 0.536296 and derived NDMI 0.243368, 111 days old. One of four scenes returned a paired pixel in the latest refresh; three had no valid pair and none failed. An earlier refresh that day returned two of four; the v7 slide shows the latest one-of-four refresh, and its notes explain the earlier result. NASA CMR listed newer granule metadata for the tile, while the public numeric ImageServer reported earlier global date extents. That observed catalog/service mismatch does not tell us why the pixel was unavailable, and metadata does not prove a clear pixel exists. We label the sample ARCHIVE and read current counts from the live app during the demo.

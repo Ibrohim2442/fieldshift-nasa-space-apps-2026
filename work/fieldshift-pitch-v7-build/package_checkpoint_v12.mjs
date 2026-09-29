@@ -7,7 +7,7 @@ import JSZip from "jszip";
 const buildDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(buildDir, "../..");
 const outputDir = path.join(workspaceDir, "outputs");
-const zipPath = path.join(outputDir, "FieldShift-checkpoint-2026-09-29-v11.zip");
+const zipPath = path.join(outputDir, "FieldShift-checkpoint-2026-09-29-v12.zip");
 if (await fs.stat(zipPath).then(() => true).catch(() => false)) {
   throw new Error(`Checkpoint already exists: ${zipPath}`);
 }
@@ -46,8 +46,9 @@ const buildFiles = [
   "edit_deck.mjs",
   "finalize_deck.mjs",
   "restore_source_chart_workbooks.mjs",
-  "package_checkpoint_v11.mjs",
+  "package_checkpoint_v12.mjs",
   "hls_field_live_probe.mjs",
+  "appeears_hls_metadata_probe.mjs",
   ".codex-finalizer/FieldShift_NASA_Space_Apps_Pitch_v7.validation.json",
   "final-render/montage.webp",
   "final-render/final-text-notes.inspect.json",
@@ -62,7 +63,7 @@ const v7Path = path.join(outputDir, "FieldShift_NASA_Space_Apps_Pitch_v7.pptx");
 const v7Bytes = await fs.readFile(v7Path);
 const v7Sha256 = createHash("sha256").update(v7Bytes).digest("hex");
 const manifest = [
-  "FieldShift portable checkpoint v11",
+  "FieldShift portable checkpoint v12",
   "Created: 29 September 2026 (Asia/Tashkent)",
   "Archive paths preserve the workspace tree; extract at the workspace root.",
   "Includes:",
