@@ -11,7 +11,7 @@
 - Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v6.pptx` — latest 8-slide deck, English slide text, Uzbek speaker notes, and source URLs in notes. Snapshot: 29 September 2026. Deck versions v3–v5 are preserved.
 - Judge prep: `../FieldShift_Judge_Brief_UZ_EN.md` — short English pitch, Uzbek cue lines, live-demo route, NASA source map, and evidence-safe answers to likely questions.
 - Deck source for future editing: `../../work/fieldshift-pitch-v6-build/create_deck.mjs`; requires the local Artifact Tool runtime described in the presentation skill.
-- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29-v4.zip` (62 files: app source, docs, production build, bilingual judge brief, rotation evidence audit, and decks v3–v6; dependencies and environment secrets excluded).
+- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29-v5.zip` (62 files: app source, docs, production build, bilingual judge brief, rotation evidence audit, and decks v3–v6; dependencies and environment secrets excluded).
 - `.env` was absent when the preview server restarted. The offline evidence advisor works; optional generative AI is not configured. Keep credentials server-side.
 
 ## Product work already in place
@@ -22,7 +22,7 @@
 - Method limits, attribution, sources, and demo flow in `PRESENTATION.md`, `NASA_DATA_ROADMAP.md`, `ROTATION_EVIDENCE_AUDIT.md`, and `README.md`.
 
 ## Latest implementation and verification
-- Rotation pathway cards show a per-score breakdown for water fit, crop diversity, and rotation balance, including raw values and the 30–90 clamp. Explanations expose water access, demand class, NASA POWER rain–ET₀ deficit, heat threshold, soil adjustment, known botanical families, legume/cover bonuses, and family-repeat penalties. Optional salinity fit is a separate 0–100 index with FAO-reference crop coverage. Build soil ranks by crop-family diversity as a proxy only; no soil-health change is estimated.
+- Rotation pathway cards show a per-score breakdown for water fit, crop diversity, and rotation balance, including raw values and the 30–90 clamp. Explanations expose water access, demand class, NASA POWER rain–ET₀ deficit, heat threshold, soil adjustment, known botanical families, legume/cover bonuses, and family-repeat penalties. Optional salinity fit is a separate 0–100 index with FAO-reference crop coverage. Build soil ranks by crop-family diversity as a proxy only; no soil-health change is estimated. The selected phase horizon is a planning view; repeated phases beyond a source-reported sequence are projections, not trial outcomes.
 - Source audit: the Khorezm study reports a cotton/cover-crop/cotton system but does not identify the cover-crop species; the UI now says “winter cover crop” and leaves its botanical family unknown. Karshi NT1 conflicts internally: the abstract/methods list chickpea while the crop-year results table records barley. The app provisionally follows the crop-year table and surfaces the discrepancy. Karshi and Tashkent treatments combine crop sequences with tillage and residue practices, and the Khorezm experiment also varies nitrogen and irrigation; pathway copy now states that the studies do not isolate sequence effects.
 - Added `ROTATION_EVIDENCE_AUDIT.md` with a source-by-source treatment summary, the NT1 discrepancy, product claim boundaries, primary links, and English/Uzbek judge answers.
 - Pathway cards now use a standalone selection button and a separate research-source link; no anchor is nested inside the card button. Button names announce whether a pathway is selected or available to select.
@@ -39,11 +39,11 @@
 - A previous Esri Identify response confirmed the service may return `value` plus `processedValues`; a `NoData` result at one coordinate was a real no-data response, not enough to infer a broken schema.
 - NASA HLS-VI is a researched future option: NASA describes precomputed 30 m NDVI/NDMI and quality layers; its COG access requires Earthdata Login. Current public ImageServer remains the anonymous runtime path. Research links and the observed CMR/ImageServer freshness mismatch are recorded in `NASA_DATA_ROADMAP.md`.
 - Created deck v6 at `../FieldShift_NASA_Space_Apps_Pitch_v6.pptx`. Slide 7 and Uzbek notes now use the study's unspecified “cover crop” terminology and disclose the treatment limits. The deck passed package integrity, slide-layout, chart-data, and first-party import checks; all eight slides were rendered and reviewed. Native PowerPoint opening was not verified.
-- Latest build succeeded with TypeScript compilation and Vite production bundling, generating dist/assets/index-Dq8WKxPb.js, dist/assets/map-vendor-SUIWnIc-.js, dist/assets/map-vendor-CIGW-MKW.css, and dist/assets/index-oXFn-n7R.css. Node syntax checks pass for the updated POWER history route and the existing HLS route files.
+- Latest pnpm build succeeded with TypeScript compilation and Vite 6.4.3 production bundling via the runner config loader, generating dist/assets/index-CQqOKwJu.js, dist/assets/map-vendor-SUIWnIc-.js, dist/assets/map-vendor-CIGW-MKW.css, and dist/assets/index-nyHpQ3-R.css. Node syntax checks pass for the updated POWER history route and the existing HLS route files.
 - The preview was reopened in a fresh browser tab after the earlier tab renderer crashed during a memory-heavy session. It is live at http://localhost:4176/#top; the handoff view shows the field inputs, selected Save water priority, and first rotation pathway. Live NASA POWER values load. HLS remains labeled ARCHIVE with its date and CMR/ImageServer catalog gap. The current tab is marked for handoff to the next session.
 - The field-boundary API was live-rechecked after the CMR/tile filter: 1 of 4 scenes had 12/12 valid sites; the other 3 had no paired pixel, with no scene or catalog failures. This used only the synthetic rectangle noted above, not a team farm. No formal test suite was run.
 - Verified the new rainfall screen live: Tashkent shows no potential review flags; Khorezm marks 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). The Khorezm warning, reference median/MAD, and NASA POWER release-guide link render in the card. The same review summary is included in advisor evidence, the offline brief, and GeoJSON.
-- Rebuilt the portable checkpoint at ../FieldShift-checkpoint-2026-09-29-v4.zip (62 files) after updating the live HLS refresh note. It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, rotation evidence audit, and pitch decks v3-v6. .env and node_modules are excluded.
+- Rebuilt the portable checkpoint at ../FieldShift-checkpoint-2026-09-29-v5.zip (62 files) after updating the live HLS refresh note. It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, rotation evidence audit, and pitch decks v3-v6. .env and node_modules are excluded.
 
 ## First steps on resume
 
@@ -66,6 +66,9 @@ $env:PORT = '4176'
 ```
 
 Open `http://localhost:4176/#top`. Do not put NASA or AI credentials in frontend code.
+
+
+
 
 
 

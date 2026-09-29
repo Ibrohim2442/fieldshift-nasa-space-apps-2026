@@ -26,6 +26,10 @@
 **Answer:** No. The cited Karshi and Tashkent studies also varied tillage and residue management, and the Khorezm work included bed/tillage, residue, nitrogen, and irrigation treatments. Their findings describe combined field systems; FieldShift does not attribute measured outcomes to a crop sequence alone. We also flag a source inconsistency in Karshi NT1: the abstract and methods say chickpea, while the crop-year results table lists barley. The app follows the table provisionally. The Khorezm source says “winter cover crop” but does not identify the species.
 
 **Uzbekcha eslatma:** Tadqiqotlarda ekin ketma-ketligi bilan birga yerga ishlov, qoldiq va boshqa boshqaruv usullari ham o‘zgargan. Shuning uchun natijani faqat rotatsiyaga bog‘lamaymiz. Karshi maqolasidagi NT1 tafovuti ochiq ko‘rsatilgan; Khorezm manbasi cover-crop turini aniqlamaydi.
+### "What do the crop phases show?"
+
+A phase is one crop step, not always one calendar year. The selected 2-5-phase horizon is a planning view. Where a card repeats a source pattern to fill that view, the added phases are not outcomes reported by the study. Confirm calendars and local fit with an agronomist.
+
 ### “How does the satellite reading represent a whole field?”
 
 **Answer:** It does not represent every part of the field. A point chart is a single 30 m HLS pixel at the selected pin. The optional boundary tool uses up to 12 systematic sites and reports the median, IQR, and valid-site counts for returned dates. Those statistics describe the sampled sites only; they are not complete raster coverage or an area-weighted field estimate. In this demo, the rectangle is synthetic, not a team farm.
@@ -85,4 +89,6 @@ If a live feed times out, state which request did not return a value and continu
 - [Tashkent cotton rotation and tillage study (2014)](https://dergipark.org.tr/en/pub/ejss/article/73444)
 - [Khorezm cotton / winter-cover-crop study (FAO AGRIS, 2011)](https://agris.fao.org/search/en/records/674867fc7625988a371b20d1)
 - [NASA GIBS access basics](https://nasa-gibs.github.io/gibs-api-docs/access-basics/)
+
+
 

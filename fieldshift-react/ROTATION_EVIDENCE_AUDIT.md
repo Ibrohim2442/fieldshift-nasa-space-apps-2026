@@ -7,9 +7,13 @@
 
 | Study | Field context and treatments | What FieldShift shows | Limit to state |
 |---|---|---|---|
-| Nurbekov et al. (2024), Karshi steppe | Rainfed sierozem plots observed from 2019–2023. The study combined no-till (NT), crop diversification, and residue retention; continuous winter wheat under conventional tillage was the control. Its crop-year table records NT2 `CH–WW–SA–WW`, NT1 `WW–BA–WW–FL`, NT3 `WW–SA–WW–BA`, and NT4 `SA–WW–CA–WW`. | The four table-reported treatment sequences are used as candidate pathways. The app cycles through the four phases for a longer user-selected horizon. | The combined practices make the measured results unsuitable for attributing benefits to crop sequence alone. NT1 has an internal source conflict described below. Field outcomes are site-specific; FieldShift’s scores are not the paper’s results. |
+| Nurbekov et al. (2024), Karshi steppe | Rainfed sierozem plots observed from 2019–2023. The study combined no-till (NT), crop diversification, and residue retention; continuous winter wheat under conventional tillage was the control. Its crop-year table records NT2 `CH–WW–SA–WW`, NT1 `WW–BA–WW–FL`, NT3 `WW–SA–WW–BA`, and NT4 `SA–WW–CA–WW`. | The table-reported sequences seed candidate pathways; the app extends the crop pattern only as needed to fill the selected 2-5 phase planning view. | The combined practices make the measured results unsuitable for attributing benefits to crop sequence alone. NT1 has an internal source conflict described below. Field outcomes are site-specific; FieldShift’s scores are not the paper’s results. |
 | Khaitov & Allanov (2014), Tashkent region | Examined tillage and crop rotation across cotton/wheat/maize, cotton/wheat/sorghum, and cotton/wheat/soybean systems. | Three irrigated cotton-system candidates are listed. | The study varied tillage together with rotation; do not attribute measured differences to the sequence alone. Confirm water, seed, residue, tillage, and market fit locally. |
 | Devkota-Wasti et al. (2011), Khorezm | The 2008–2009 experiments included cotton/wheat/maize and cotton/cover-crop/cotton systems. They varied tillage, crop-residue handling, nitrogen rates, and irrigation method. The record reports that a winter cover crop reduced groundwater nitrate contamination and increased nitrogen-use efficiency in the cotton/cotton system. | The irrigated candidate is labeled cotton–winter cover crop–cotton. | The AGRIS record does not identify the cover-crop species. The study reports a combined management system, not an isolated rotation effect. Do not call the unnamed species “green manure.” |
+
+## Horizon interpretation
+
+The 2-5 phase control shows one crop step per phase. If the selected view extends beyond the source-reported sequence, repeated phases are a planning projection, not an additional outcome observed in a cited field trial. A phase is not necessarily one calendar year.
 
 ## Karshi NT1 source conflict
 
@@ -33,3 +37,5 @@ The article’s abstract and materials/methods describe NT1 as winter wheat–ch
 - [Nurbekov et al. (2024), “No-till, crop residue management and winter wheat-based crop rotation strategies under rainfed environment”](https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2024.1453976/full), *Frontiers in Agronomy*, doi: [10.3389/fagro.2024.1453976](https://doi.org/10.3389/fagro.2024.1453976).
 - [Khaitov & Allanov (2014), “Crop rotation with no-till methods in cotton production of Uzbekistan”](https://dergipark.org.tr/en/pub/ejss/article/73444), *Eurasian Journal of Soil Science*, doi: [10.18393/ejss.52631](https://doi.org/10.18393/ejss.52631).
 - [Devkota-Wasti, Martius & Vlek (2011), “Nitrogen management in irrigated cotton-based systems under conservation agriculture on salt-affected lands of Uzbekistan”](https://agris.fao.org/search/en/records/674867fc7625988a371b20d1), FAO AGRIS record.
+
+
