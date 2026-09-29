@@ -1,0 +1,69 @@
+# FieldShift · continuation checkpoint
+
+**Saved:** 29 September 2026 (Asia/Tashkent)  
+**Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and refine the pitch from team feedback. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
+
+## Workspace and preview
+
+- React + TypeScript app: this folder; production bundle: `dist/`.
+- Preview URL: `http://localhost:4176/#satellite`. The server is running in the current desktop session and will stop when the computer shuts down. Refresh the browser tomorrow after starting it again.
+- This folder is not a Git repository. Source, docs, and `dist/` are saved as files, but there is no Git commit.
+- Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v5.pptx` — 8 editable slides, English slide text, Uzbek speaker notes, and source URLs in notes. Snapshot: 29 September 2026. Deck versions v3 and v4 are preserved.
+- Judge prep: `../FieldShift_Judge_Brief_UZ_EN.md` — short English pitch, Uzbek cue lines, live-demo route, NASA source map, and evidence-safe answers to likely questions.
+- Deck source for future editing: `../../work/fieldshift-pitch-v5-build/create_deck.mjs`; requires the local Artifact Tool runtime described in the presentation skill.
+- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29.zip` (app source, docs, production build, and current pitch deck; dependencies and environment secrets excluded).
+- `.env` was absent when the preview server restarted. The offline evidence advisor works; optional generative AI is not configured. Keep credentials server-side.
+
+## Product work already in place
+
+- Polished React field-planning workspace with NASA POWER climate context and normal comparison, FAO-56 reference ET₀, NASA GIBS map/timeline layers, rotation pathways, and downloadable evidence briefs.
+- NASA HLS point NDVI/NDMI sampling and user-drawn/GeoJSON field boundaries with up to 12 systematic sample sites. Field summaries report sample-site medians/IQRs, not complete raster coverage or area-weighted field estimates.
+- NASA CMR metadata cards for HLS, ECOSTRESS, and NISAR; NEX-GDDP-CMIP6 two-model scenario context; optional SoilGrids and station CSV comparison; NASA POWER ICASA export; offline-first advisor.
+- Method limits, attribution, sources, and demo flow in `PRESENTATION.md`, `NASA_DATA_ROADMAP.md`, and `README.md`.
+
+## Latest implementation and verification
+- Rotation pathway cards show a per-score breakdown for water fit, crop diversity, and rotation balance, including raw values and the 30–90 clamp. Explanations expose water access, demand class, NASA POWER rain–ET₀ deficit, heat threshold, soil adjustment, known botanical families, legume/cover bonuses, and family-repeat penalties. Optional salinity fit is a separate 0–100 index with FAO-reference crop coverage. Build soil ranks by crop-family diversity as a proxy only; no soil-health change is estimated.
+- Pathway cards now use a standalone selection button and a separate research-source link; no anchor is nested inside the card button. Button names announce whether a pathway is selected or available to select.
+- Downloadable Markdown and GeoJSON exports now carry the selected pathway score rationales and scale limits. The Markdown brief states the Build soil proxy limit; GeoJSON also includes salinity coverage on the planning-point feature.
+
+- NASA HLS point/field responses now distinguish completed scenes with no valid paired pixel from failed or incomplete requests. Incomplete results are not cached; complete results may be cached. UI, advisor context, and evidence brief use the explicit statuses and counts.
+- Added NASA POWER Monthly annual climate history (2001–most recent completed year), a same-origin backend route, unit-checked annual aggregation, and an interactive dual-chart card for precipitation and mean temperature. The display, evidence brief, GeoJSON, and optional AI evidence context include the trends with explicit limits; climate-history values do not alter crop ranks.
+- Added an exploratory 2001–2020 modified-z rainfall review screen (median/MAD; absolute score above 3.5) for potential values to check against station data and NASA POWER release notes. Flags do not establish errors; flagged values stay in the chart, OLS slope, AI evidence context, local brief, and GeoJSON.
+- Point sampler: up to four time-spread scenes, two concurrent requests, 14-second per-scene timeout. Field sampler: up to four scenes, two concurrent requests, 18-second per-scene timeout.
+- Live POWER Monthly point result at 41.3, 69.24: 25 complete years (2001–2025), +0.28 mm/year precipitation and +0.138 °C/decade annual mean temperature by descriptive OLS. The API reports monthly precipitation in mm/day; the endpoint multiplies by days per month and includes only complete 12-month years. Rain (~0.1° GPM IMERG) and temperature (~0.5° × 0.625° MERRA-2) have different native grids. These slopes are not significance tests, climate attribution, forecasts, or crop-impact estimates.
+- NASA HLS candidate discovery now intersects image-service raster names with spatially filtered NASA CMR granules before scene selection. This removes neighboring tile IDs returned by the ImageServer for the same coordinate. The index parser explicitly rejects blank strings and `NoData` so they cannot become false zero measurements.
+- Current live point result at 41.3, 69.24: two paired L30 observations, latest 2026-06-10 (NDVI 0.536296, NDMI 0.243368) and earlier 2026-05-25 (NDVI 0.666825, NDMI 0.291176). Four scenes checked; two returned paired clear pixels and two returned no valid pair; zero scene or sensor-catalog failures. The latest is 111 days old on the 29 September 2026 check, so present both observations as archive context, not current crop status. A separate L30 identify for 2026-06-11 returned `NoData` at the pin.
+- Current live field-route check used a synthetic ~0.42 × 0.40 km rectangle near the default Tashkent demo pin, not a verified farm. It returned one clear paired date (2026-06-10), with all 12 systematic sites valid: NDVI median 0.4034 (IQR 0.2711–0.6377), NDMI median 0.2165 (IQR 0.0785–0.2942); 3 other selected scenes had no paired pixel, with zero scene/catalog failures. This is a 111-day-old sample-site result, not current crop status or a full-field estimate.
+- A previous Esri Identify response confirmed the service may return `value` plus `processedValues`; a `NoData` result at one coordinate was a real no-data response, not enough to infer a broken schema.
+- NASA HLS-VI is a researched future option: NASA describes precomputed 30 m NDVI/NDMI and quality layers; its COG access requires Earthdata Login. Current public ImageServer remains the anonymous runtime path. Research links and the observed CMR/ImageServer freshness mismatch are recorded in `NASA_DATA_ROADMAP.md`.
+- Created the 8-slide NASA Space Apps pitch deck in `../FieldShift_NASA_Space_Apps_Pitch_v5.pptx`. It includes the refreshed HLS point pair, dated archive label, 2-of-4 scene coverage, POWER exploratory rainfall-screen note, correct core score range (30–90) and separate salinity index range (0–100), and source URLs in Uzbek speaker notes. Charts use the live-verified 2001–2025 NASA POWER point series. The deck passed package/layout and native chart data checks and all slides were rendered for visual review; native PowerPoint opening was not verified.
+- Latest build succeeded with TypeScript compilation and Vite production bundling, generating dist/assets/index-vZaczhgY.js, dist/assets/map-vendor-SUIWnIc-.js, dist/assets/map-vendor-CIGW-MKW.css, and dist/assets/index-oXFn-n7R.css. Node syntax checks pass for the updated POWER history route and the existing HLS route files.
+- After the latest build, browser tab 11 was refreshed at `#satellite` and visually checked: the NASA GIBS map, monthly date slider, layer controls, and Tashkent marker render. The page data shows the HLS point archive value and current CMR/ImageServer catalog gap; the 2-of-4 paired-scene count and explicit archive label render. The tab is saved as a handoff for the next session.
+- The field-boundary API was live-rechecked after the CMR/tile filter: 1 of 4 scenes had 12/12 valid sites; the other 3 had no paired pixel, with no scene or catalog failures. This used only the synthetic rectangle noted above, not a team farm. No formal test suite was run.
+- Verified the new rainfall screen live: Tashkent shows no potential review flags; Khorezm marks 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). The Khorezm warning, reference median/MAD, and NASA POWER release-guide link render in the card. The same review summary is included in advisor evidence, the offline brief, and GeoJSON.
+- Rebuilt the portable checkpoint at ../FieldShift-checkpoint-2026-09-29.zip (60 entries). It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, and pitch decks v3/v4/v5; v5 is the presentation version. `.env` and `node_modules` are excluded.
+
+## First steps on resume
+
+1. Open the browser preview at `http://localhost:4176/#satellite`. If the server stopped during shutdown, restart it using the commands below, then refresh; the page re-fetches current NASA data.
+2. The POWER 2001–2025 history card is live and visible for Tashkent. It has no review flags against the 2001–2020 reference and remains independent of the rotation ranking.
+3. Confirm the rainfall review state after restart. At the candidate Khorezm point (41.55, 60.63), the screen flags 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). POWER Daily and Monthly totals match within 0.3 mm, but there is no station validation and the HLS point request timed out; see NASA_DATA_ROADMAP.md.
+4. Keep the Tashkent point sample labeled ARCHIVE because its latest paired pixel is 111 days old in the 29 September snapshot; the CMR/ImageServer global date mismatch still needs careful explanation.
+5. Field sample is confirmed end-to-end at the API. Do not present the synthetic Tashkent rectangle as a real farm. Recheck with a team-supplied farm polygon or create a clearly labeled Khorezm demo area if useful.
+6. Review `PRESENTATION.md` against live app behavior. Update dated catalog facts before presenting because the current values are a 29 September 2026 snapshot.
+7. Continue targeted NASA data research and gather the team's pitch/product feedback; add new integrations only when they improve a farm decision or the evidence trail.
+
+## Start the local preview
+
+From this folder in PowerShell:
+
+```powershell
+pnpm build
+$env:PORT = '4176'
+& 'C:\Users\Lenovo\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' --env-file-if-exists=.env server/index.mjs
+```
+
+Open `http://localhost:4176/#satellite`. Do not put NASA or AI credentials in frontend code.
+
+
+

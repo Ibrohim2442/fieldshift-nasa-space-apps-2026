@@ -1,0 +1,7 @@
+FieldShift portable checkpoint
+Created: 2026-09-29
+Contents: React + TypeScript application source, production build, startup handoff, NASA research roadmap, presentation guide, bilingual judge brief, and pitch decks v3, v4, and v5 (use v5).
+Research snapshot: 2026-09-29; refresh live NASA catalog and observation values before presenting.
+Checkpoint includes the score explanation panel; core pathway scores are clamped to 30-90, optional salinity index is 0-100.
+Excluded: .env and node_modules. Use pnpm install before rebuilding if dependencies are not already present.
+Preview: http://localhost:4176/#satellite

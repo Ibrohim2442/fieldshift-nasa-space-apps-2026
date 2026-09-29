@@ -1,0 +1,78 @@
+# FieldShift · Judge brief
+
+**Snapshot:** 29 September 2026  
+**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), and [pitch deck v5](FieldShift_NASA_Space_Apps_Pitch_v5.pptx).
+
+## 35-second pitch (English)
+
+> Farmers make rotation choices with local soil and water limits, while the climate and satellite evidence they need is spread across datasets with different scales and dates. FieldShift brings NASA climate signals, satellite context, soil information, and farmer priorities into one transparent workspace. It compares crop sequences as screening options, shows where every signal came from, and exports a source-linked evidence brief. The goal is to help farmers and agronomists ask better local questions—not to replace their judgment with a yield forecast.
+
+## Hakamlar savol bersa · judge Q&A
+
+### “Does NASA pick the best crop rotation?”
+
+**Answer:** No. NASA data contribute context to the water-fit screen when valid daily climate data are available. Farmers still provide soil texture, water access, previous crop, and planning priority. The score is a transparent, uncalibrated heuristic; it is not a yield, profit, or probability model. The long-term POWER history is shown for context and does not change pathway ranks.
+
+**O‘zbekcha eslatma:** NASA ma’lumoti muhitni tushuntiradi; yakuniy tanlov fermer va mahalliy agronom bilan qilinadi.
+
+### “What does a pathway score mean?”
+
+**Answer:** The three core screens—water fit, crop diversity, and rotation balance—are capped at 30–90. The optional FAO-referenced salinity index is a separate 0–100 screen, shown only with quantitative crop-response coverage. The selected pathway exposes the terms behind each core score, including crop-demand assumptions and NASA POWER rain-versus-reference-ET₀ context when available. The Build soil priority currently sorts by crop-family diversity as a proxy only; it does not estimate a change in soil health. These screens are uncalibrated and do not predict yield or profit. Priority settings reorder options; local farm evidence and agronomist review are still needed.
+
+**Uzbekcha eslatma:** Uchta asosiy ball 30–90 oralig‘ida, sho‘rlanish indeksi esa alohida 0–100. Har bir ball sababi ochiq ko‘rsatiladi, lekin ular hosil yoki foyda bashorati emas.
+### “How does the satellite reading represent a whole field?”
+
+**Answer:** It does not represent every part of the field. A point chart is a single 30 m HLS pixel at the selected pin. The optional boundary tool uses up to 12 systematic sites and reports the median, IQR, and valid-site counts for returned dates. Those statistics describe the sampled sites only; they are not complete raster coverage or an area-weighted field estimate. In this demo, the rectangle is synthetic, not a team farm.
+
+### “Why are the latest HLS values old?”
+
+**Answer:** We show the actual age so an archived value cannot look like current crop status. On the 29 September 2026 check, the latest returned paired point observation was 10 June: NDVI 0.536296 and derived NDMI 0.243368, 111 days old. Two of four selected scenes returned a paired pixel; two had no valid pair and none failed. NASA CMR listed newer granule metadata for the tile, while the public numeric ImageServer reported earlier global date extents. That observed catalog/service mismatch does not tell us why the pixel was unavailable, and metadata does not prove a clear pixel exists. We label the sample ARCHIVE.
+
+**If asked about latency:** NASA describes typical HLS delivery latency around 2–3 days. Our observation is about this selected public numeric sampling route and point result, not a claim that the HLS archive itself is 111 days behind.
+
+### “Are unusual rainfall years being deleted or called bad data?”
+
+**Answer:** No. An exploratory median/MAD screen only highlights years for review when the absolute modified z-score exceeds 3.5. NIST describes that threshold as a potential-outlier flag, not proof of an error; annual rainfall can also be skewed. Highlighted values stay in the chart, regression, and exports. A nearby station record and NASA POWER release notes are the next checks. Tashkent has no flagged year in the current 2001–2020 baseline check.
+
+### “Which NASA observations are actually in the demo?”
+
+| NASA source | What FieldShift uses it for | Scale and boundary to state |
+|---|---|---|
+| POWER Daily + Climatology + Monthly | Daily climate context and normals; completed-year rainfall and temperature history | Rain and meteorology have different grid sizes; neither is a farm station. Long-term trends are descriptive and do not alter rotation ranks. |
+| HLS L30/S30 + CMR | Cloud-screened 30 m point NDVI and derived NDMI; optional sample-site summaries; separate catalog metadata | Point pixels and sampled sites only. CMR granule metadata are not numeric pixel observations. |
+| GIBS | Browse imagery and time-varying map layers | Regional visual context, not measurements read from the field pin. |
+| NEX-GDDP-CMIP6 | Two-model, two-scenario temperature-threshold context | A roughly 25 km grid-cell subset, not the full model ensemble or a local forecast. |
+| SMAP, GPM, VIIRS, MODIS | Map-layer context for soil wetness, rainfall, fire detections, and vegetation | SMAP L4 is about 9 km; GPM IMERG is about 10 km; VIIRS fire detections are nominally 375 m; MODIS NDVI is 250 m. Map colors are not point samples. |
+| CMR matches for ECOSTRESS and NISAR; EONET | Archive-footprint or regional-event metadata | No ECOSTRESS or NISAR raster value is sampled; EONET is not a farm-level alert. |
+
+We choose sources by the question they can answer. The demo does not claim that every NASA product measures an individual farm.
+
+### “What about soil measurements and local validation?”
+
+**Answer:** The farmer’s soil and water inputs remain explicit. Optional SoilGrids data add a modeled neighborhood context; they do not overwrite user inputs or replace a laboratory sample. A local weather-station CSV can be compared in the browser against date-matched NASA POWER values. For a real field trial, the team needs a verified boundary, soil test, and station or agronomist review.
+
+### “What happens to the field boundary and AI data?”
+
+**Answer:** The boundary is processed in the browser. For the optional HLS sample request, only the selected interior coordinates are sent to FieldShift’s same-origin server and then to NASA. The demo’s generative AI advisor is not configured; the local evidence brief works offline. Any optional AI key stays server-side.
+
+## Short demo route
+
+1. Call Tashkent a demonstration coordinate, not a surveyed farm.
+2. Show the recent POWER summary and 2001–2025 history. If the rainfall review screen comes up, say “check this against a station,” not “this is wrong.”
+3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off.
+4. Show GIBS as regional context, then show HLS dates, age, scene counts, and the ARCHIVE label. If drawing a boundary, call it an illustrative sample shape.
+5. Generate the offline brief and export the GeoJSON to show source links, dates, units, and missing-data handling.
+
+If a live feed times out, state which request did not return a value and continue with the loaded NASA POWER panel and the dated screenshots in the deck. Never turn a missing pixel into zero.
+
+## Source links for follow-up
+
+- [NASA POWER Monthly API](https://power.larc.nasa.gov/docs/services/api/temporal/monthly/)
+- [NASA POWER data-source grids](https://power.larc.nasa.gov/docs/methodology/data/sources/)
+- [NASA POWER Release Guide](https://power.larc.nasa.gov/docs/release-guide/)
+- [NIST modified z-score guidance](https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm)
+- [NASA HLS products](https://hls.gsfc.nasa.gov/data-products/)
+- [NASA HLS data access and latency](https://hls.gsfc.nasa.gov/data-access-and-tools/)
+- [NASA CMR Search API](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html)
+- [NASA NEX-GDDP-CMIP6 collection](https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/)
+- [NASA GIBS access basics](https://nasa-gibs.github.io/gibs-api-docs/access-basics/)
