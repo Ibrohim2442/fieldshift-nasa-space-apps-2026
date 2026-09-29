@@ -44,7 +44,13 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 
 **Answer:** No. An exploratory median/MAD screen only highlights years for review when the absolute modified z-score exceeds 3.5. NIST describes that threshold as a potential-outlier flag, not proof of an error; annual rainfall can also be skewed. Highlighted values stay in the chart, regression, and exports. A nearby station record and NASA POWER release notes are the next checks. Tashkent has no flagged year in the current 2001–2020 baseline check.
 
-### “Which NASA observations are actually in the demo?”
+### "How do you use SMAP for soil moisture?"
+
+**Answer:** We show NASA's SMAP L4 root-zone layer as regional map context, not as a measurement at the field pin. Its related L4 products are 9 km and 3-hourly, and they assimilate SMAP L-band observations into a land-surface model. NASA POWER's MERRA-2 `GWETROOT` and optional SoilGrids topsoil properties are separate modeled context with different depth, units, and time support; we do not combine them into a soil score. As of 29 September 2026, NSIDC says SMAP products from 14 May through 28 July 2026 are being reprocessed because of a geolocation issue, so we would check the current version and quality flags before quoting numeric values from that period. [NSIDC SMAP L4 v8](https://nsidc.org/data/spl4smgp/versions/8)
+
+**O‘zbekcha eslatma:** SMAP xaritada taxminan 9 km lik hududiy qatlam; pin bo‘yicha o‘lchov emas. POWER va SoilGrids boshqa chuqurlik hamda birlikdagi model konteksti, ularni bitta ballga qo‘shmaymiz. 2026-yil 14-may-28-iyul oralig‘idagi SMAP ma’lumotlari qayta ishlanayotgani sababli, raqam aytishdan oldin versiya va sifat bayroqlarini tekshiramiz.
+
+### "Which NASA observations are actually in the demo?"
 
 | NASA source | What FieldShift uses it for | Scale and boundary to state |
 |---|---|---|

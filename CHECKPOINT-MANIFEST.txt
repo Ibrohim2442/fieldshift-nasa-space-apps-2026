@@ -1,8 +1,8 @@
-FieldShift portable checkpoint v7
+FieldShift portable checkpoint v8
 Created: 29 September 2026 (Asia/Tashkent)
 Includes:
 - React + TypeScript source, server routes, documentation, and production dist/
-- Bilingual NASA Space Apps judge brief
+- NSIDC-backed soil-moisture evidence notes and bilingual NASA Space Apps judge brief
 - Pitch decks v3 through v6
 Excludes:
 - .env secrets

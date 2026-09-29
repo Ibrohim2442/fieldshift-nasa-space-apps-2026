@@ -42,6 +42,10 @@ The climate panel now contains a **Long-term climate context** chart from NASA P
 - ISRIC SoilGrids is an optional regional model backdrop. A button click sends the selected coordinates to ISRIC; it does not replace a field soil test.
 
 
+## Soil moisture: a clear explanation for judges
+
+Say: "The SMAP L4 layer gives us a regional view at about 9 km. It combines SMAP observations with a land-surface model, so the map color is not a measurement at this field pin. POWER's MERRA-2 root-zone wetness and optional SoilGrids topsoil context answer different questions, and we keep them separate instead of turning them into one score." NSIDC's 29 September 2026 notice says the 14 May-28 July 2026 SMAP Standard products are being reprocessed after a geolocation issue; check the current version and quality flags before quoting values from that period. [NSIDC SMAP L4 v8](https://nsidc.org/data/spl4smgp/versions/8)
+
 ## Slide attribution
 
 NASA’s GIBS documentation asks imagery users to acknowledge the service and its ESDIS affiliation. Suggested slide credit: “Imagery supplied by NASA Global Imagery Browse Services (GIBS), part of NASA Earth Science Data and Information System (ESDIS).” See the [NASA GIBS use and acknowledgement guidance](https://nasa-gibs.github.io/gibs-api-docs/).
