@@ -32,7 +32,7 @@
 
 ### “Why are the latest HLS values old?”
 
-**Answer:** We show the actual age so an archived value cannot look like current crop status. On the 29 September 2026 check, the latest returned paired point observation was 10 June: NDVI 0.536296 and derived NDMI 0.243368, 111 days old. Two of four selected scenes returned a paired pixel; two had no valid pair and none failed. NASA CMR listed newer granule metadata for the tile, while the public numeric ImageServer reported earlier global date extents. That observed catalog/service mismatch does not tell us why the pixel was unavailable, and metadata does not prove a clear pixel exists. We label the sample ARCHIVE.
+**Answer:** We show the actual age so an archived value cannot look like current crop status. On the 29 September 2026 check, the latest returned paired point observation was 10 June: NDVI 0.536296 and derived NDMI 0.243368, 111 days old. One of four scenes returned a paired pixel in the latest refresh; three had no valid pair and none failed. An earlier refresh that day returned two of four, which is the dated snapshot retained in deck v6. NASA CMR listed newer granule metadata for the tile, while the public numeric ImageServer reported earlier global date extents. That observed catalog/service mismatch does not tell us why the pixel was unavailable, and metadata does not prove a clear pixel exists. We label the sample ARCHIVE and read current counts from the live app during the demo.
 
 **If asked about latency:** NASA describes typical HLS delivery latency around 2–3 days. Our observation is about this selected public numeric sampling route and point result, not a claim that the HLS archive itself is 111 days behind.
 
@@ -85,3 +85,4 @@ If a live feed times out, state which request did not return a value and continu
 - [Tashkent cotton rotation and tillage study (2014)](https://dergipark.org.tr/en/pub/ejss/article/73444)
 - [Khorezm cotton / winter-cover-crop study (FAO AGRIS, 2011)](https://agris.fao.org/search/en/records/674867fc7625988a371b20d1)
 - [NASA GIBS access basics](https://nasa-gibs.github.io/gibs-api-docs/access-basics/)
+
