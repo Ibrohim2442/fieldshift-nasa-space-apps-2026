@@ -54,6 +54,10 @@ This is a useful demonstration of scientific quality control: FieldShift exposes
 7. If the team has a quality-controlled weather-station CSV, use the local POWER comparison and explain sample count, daily UTC matching, and the point-versus-grid caveat. If not, show the template and explain the validation method without inventing results.
 8. Demonstrate the POWER AG ICASA export as a reproducible bridge into crop-weather model workflows. Name the chosen 1/5/10-year date range and state that POWER returns ICASA in local solar time; do not imply FieldShift itself ran a calibrated crop simulation.
 
+### Guided live pitch
+
+Implemented 29 September 2026: the app header opens a three-stop, 90-second judge tour with English narration and Uzbek speaker cues. It uses the selected pathway and current POWER/HLS states, labels the 30 m point sample age, and jumps directly to climate, rotation, or Earth-observation panels. Keep reading live dates and availability from the app; the script makes no unsupported pixel or yield claim.
+
 ### P1 · Make observations field-aware · sample-site MVP implemented
 
 Farmers can draw or import one WGS84 GeoJSON polygon. FieldShift selects up to 12 systematic sites inside the boundary and returns per-date sample-site median and interquartile range for paired cloud-screened HLS NDVI/NDMI, plus valid-site counts. The boundary remains in the browser; only those point coordinates are sent to NASA through the same-origin proxy. A site count is not a valid-pixel count or percent area, and the summary is not an area-weighted estimate. NASA CMR granules returned for the point or field bounding box are now intersected with the ImageServer's identify catalog before raster IDs are selected. This avoids including neighboring-tile catalog rows that the numeric ImageServer returned for the demo geometry. Blank pixel strings and `NoData` sentinels are rejected as missing values, not converted to zero. The UI and exports label the sample design and its limitation explicitly.

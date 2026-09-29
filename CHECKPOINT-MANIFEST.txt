@@ -1,11 +1,10 @@
-FieldShift portable checkpoint v6
-Created: 2026-09-29 (Asia/Tashkent)
-Contents: React + TypeScript application source and production build; continuation handoff; NASA research roadmap; demo guide; rotation evidence audit; bilingual judge brief; pitch decks v3, v4, v5, and v6 (use v6).
-Research snapshot: 2026-09-29; refresh live NASA catalog and observation values before presenting.
-HLS note: point-scene availability varied across requests on 29 September (1/4 and 2/4 paired). Deck v6 retains its 2/4 capture snapshot; use the live app count in a demo.
-Rotation note: repeated phases that extend source-reported sequences are planning projections, not additional field-trial outcomes.
-Build: pnpm build passed with TypeScript and Vite 6.4.3 using the runner config loader.
-Pathway evidence audit: Karshi NT1 chickpea/barley conflict is flagged; Khorezm cover-crop species remains unspecified; pathway research outcomes are not attributed to crop sequence alone.
-Scoring: core pathway screens are clamped to 30-90; optional salinity index is 0-100. These are product heuristics, not field outcomes.
-Excluded: .env and node_modules. Use pnpm install before rebuilding if dependencies are not already present.
-Preview: http://localhost:4176/#top
+FieldShift portable checkpoint v7
+Created: 29 September 2026 (Asia/Tashkent)
+Includes:
+- React + TypeScript source, server routes, documentation, and production dist/
+- Bilingual NASA Space Apps judge brief
+- Pitch decks v3 through v6
+Excludes:
+- .env secrets
+- node_modules dependencies
+Latest verified frontend build: Vite 6.4.3, assets index-DlFK5ZZl.js and index-7XUMuUoQ.css
