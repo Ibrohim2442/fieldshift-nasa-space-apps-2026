@@ -1,10 +1,14 @@
-FieldShift portable checkpoint v9
+FieldShift portable checkpoint v10
 Created: 29 September 2026 (Asia/Tashkent)
+Archive paths preserve the workspace tree; extract at the workspace root.
 Includes:
-- React + TypeScript source, server routes, documentation, and production dist/
-- NSIDC-backed soil-moisture evidence notes and bilingual NASA Space Apps judge brief
-- Pitch decks v3 through v6
+- outputs/fieldshift-react: React + TypeScript source, server routes, docs, and production dist/
+- Bilingual NASA Space Apps judge brief and pitch decks v3 through v7
+- work/fieldshift-pitch-v7-build: edit, chart-workbook repair, and finalization scripts
+- v7 validation receipt, final slide montage, and final imported text/notes inspection
 Excludes:
 - .env secrets
 - node_modules dependencies
 Latest verified frontend build: Vite 6.4.3, assets index-DBUohyyk.js and index-7XUMuUoQ.css
+Latest pitch deck SHA-256: 6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a
+Files in archive, including this manifest: 71

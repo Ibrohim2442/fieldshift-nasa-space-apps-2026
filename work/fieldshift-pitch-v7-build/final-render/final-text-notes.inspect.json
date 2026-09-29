@@ -1,0 +1,24 @@
+{
+  "recordCount": 149,
+  "truncated": false,
+  "metadata": {
+    "revision": "704jw4",
+    "target": {
+      "id": "pr/niuim9"
+    },
+    "kind": {
+      "requested": "textbox,notes",
+      "tokens": [
+        "textbox",
+        "notes"
+      ]
+    },
+    "include": {
+      "tokens": []
+    },
+    "exclude": {
+      "tokens": []
+    },
+    "notices": []
+  }
+}
