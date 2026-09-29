@@ -1,4 +1,4 @@
-FieldShift portable checkpoint v5
+FieldShift portable checkpoint v6
 Created: 2026-09-29 (Asia/Tashkent)
 Contents: React + TypeScript application source and production build; continuation handoff; NASA research roadmap; demo guide; rotation evidence audit; bilingual judge brief; pitch decks v3, v4, v5, and v6 (use v6).
 Research snapshot: 2026-09-29; refresh live NASA catalog and observation values before presenting.

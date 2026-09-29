@@ -11,7 +11,7 @@
 - Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v6.pptx` — latest 8-slide deck, English slide text, Uzbek speaker notes, and source URLs in notes. Snapshot: 29 September 2026. Deck versions v3–v5 are preserved.
 - Judge prep: `../FieldShift_Judge_Brief_UZ_EN.md` — short English pitch, Uzbek cue lines, live-demo route, NASA source map, and evidence-safe answers to likely questions.
 - Deck source for future editing: `../../work/fieldshift-pitch-v6-build/create_deck.mjs`; requires the local Artifact Tool runtime described in the presentation skill.
-- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29-v5.zip` (62 files: app source, docs, production build, bilingual judge brief, rotation evidence audit, and decks v3–v6; dependencies and environment secrets excluded).
+- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-29-v6.zip` (62 files: app source, docs, production build, bilingual judge brief, rotation evidence audit, and decks v3–v6; dependencies and environment secrets excluded).
 - `.env` was absent when the preview server restarted. The offline evidence advisor works; optional generative AI is not configured. Keep credentials server-side.
 
 ## Product work already in place
@@ -43,7 +43,7 @@
 - The preview was reopened in a fresh browser tab after the earlier tab renderer crashed during a memory-heavy session. It is live at http://localhost:4176/#top; the handoff view shows the field inputs, selected Save water priority, and first rotation pathway. Live NASA POWER values load. HLS remains labeled ARCHIVE with its date and CMR/ImageServer catalog gap. The current tab is marked for handoff to the next session.
 - The field-boundary API was live-rechecked after the CMR/tile filter: 1 of 4 scenes had 12/12 valid sites; the other 3 had no paired pixel, with no scene or catalog failures. This used only the synthetic rectangle noted above, not a team farm. No formal test suite was run.
 - Verified the new rainfall screen live: Tashkent shows no potential review flags; Khorezm marks 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). The Khorezm warning, reference median/MAD, and NASA POWER release-guide link render in the card. The same review summary is included in advisor evidence, the offline brief, and GeoJSON.
-- Rebuilt the portable checkpoint at ../FieldShift-checkpoint-2026-09-29-v5.zip (62 files) after updating the live HLS refresh note. It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, rotation evidence audit, and pitch decks v3-v6. .env and node_modules are excluded.
+- Rebuilt the portable checkpoint at ../FieldShift-checkpoint-2026-09-29-v6.zip (62 files) after the final build, HLS refresh note, and crop-phase projection update. It includes the current React source, production bundle, handoff and NASA research notes, bilingual judge brief, rotation evidence audit, and pitch decks v3-v6. .env and node_modules are excluded.
 
 ## First steps on resume
 
@@ -66,6 +66,7 @@ $env:PORT = '4176'
 ```
 
 Open `http://localhost:4176/#top`. Do not put NASA or AI credentials in frontend code.
+
 
 
 
