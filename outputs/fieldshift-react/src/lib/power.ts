@@ -47,6 +47,12 @@ export const emptyClimate: ClimateSnapshot = {
 const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 const climatologyMonthNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']
 type ParameterSeries = Record<string, Record<string, number>>
+type PowerResponse = {
+  properties?: { parameter?: ParameterSeries }
+  parameters?: Record<string, { units?: string }>
+  header?: { range?: string }
+  messages?: string[]
+}
 const valid = (value: number | undefined): value is number => Number.isFinite(value) && value! > -900
 const climateCache = new Map<string, { savedAt: number; value: ClimateSnapshot }>()
 const cacheTtlMs = 6 * 60 * 60 * 1000
@@ -74,6 +80,11 @@ function hasCompleteMonthlyNormals(normals: ParameterSeries | undefined) {
     const temp = temperature[month]
     return valid(rain) && rain >= 0 && valid(temp) && temp >= -90 && temp <= 65
   }))
+}
+
+function getParameterSeries(response: PowerResponse | null, parameter: string, expectedUnit: string) {
+  if (response?.parameters?.[parameter]?.units !== expectedUnit) return undefined
+  return response.properties?.parameter?.[parameter]
 }
 
 /** NASA POWER daily data over the previous 12 complete calendar months. */
@@ -104,12 +115,14 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   ])
   const dailyResponse=dailyResult.response
   if (!dailyResponse.ok) throw new Error('NASA POWER is temporarily unavailable.')
-  const daily=dailyResult.body as {properties?:{parameter?:ParameterSeries}}
-  const normal=normalResult?.response.ok?normalResult.body as {properties?:{parameter?:ParameterSeries}}:null
-  const series = daily.properties?.parameter as ParameterSeries | undefined
-  if (!series?.PRECTOTCORR || !series.T2M) throw new Error('NASA POWER returned an incomplete daily data set.')
-  const precipitation=series.PRECTOTCORR, temperature=series.T2M
-  const maximum=series.T2M_MAX||{}, minimum=series.T2M_MIN||{}, humidity=series.RH2M||{}, wind=series.WS2M||{}, solar=series.ALLSKY_SFC_SW_DWN||{}, pressure=series.PS||{}, rootWetnessSeries=series.GWETROOT||{}
+  const daily=dailyResult.body as PowerResponse
+  const normalCandidate=normalResult?.response.ok?normalResult.body as PowerResponse:null
+  const normal=normalCandidate&&!normalCandidate.messages?.length
+    &&normalCandidate.header?.range?.includes('January 2001 - December 2020')?normalCandidate:null
+  const precipitation=getParameterSeries(daily,'PRECTOTCORR','mm/day')
+  const temperature=getParameterSeries(daily,'T2M','C')
+  if (!precipitation || !temperature) throw new Error('NASA POWER returned missing core parameters or unexpected units; climate values were not calculated.')
+  const maximum=getParameterSeries(daily,'T2M_MAX','C')||{}, minimum=getParameterSeries(daily,'T2M_MIN','C')||{}, humidity=getParameterSeries(daily,'RH2M','%')||{}, wind=getParameterSeries(daily,'WS2M','m/s')||{}, solar=getParameterSeries(daily,'ALLSKY_SFC_SW_DWN','MJ/m^2/day')||{}, pressure=getParameterSeries(daily,'PS','kPa')||{}, rootWetnessSeries=getParameterSeries(daily,'GWETROOT','1')||{}
   const days=Object.entries(precipitation).filter(([date,rain])=>
     /^\d{8}$/.test(date)&&date>=startKey&&date<=endKey&&valid(rain)&&rain>=0
       &&valid(temperature[date])&&temperature[date]>=-80&&temperature[date]<=65)
@@ -129,7 +142,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     const bucket=wetnessByMonth.get(key)||{sum:0,count:0}
     bucket.sum+=value;bucket.count++;wetnessByMonth.set(key,bucket)
   }
-  const wetnessNormals=(normal?.properties?.parameter as ParameterSeries|undefined)?.GWETROOT
+  const wetnessNormals=getParameterSeries(normal,'GWETROOT','1')
   const latestWetness=wetnessByMonth.get(formatDate(end).slice(0,6))
   const latestWetnessNormal=wetnessNormals?.[climatologyMonthNames[end.getMonth()]]
   const rootWetnessValidDays=latestWetness?.count??0
@@ -145,7 +158,10 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     bucket.rain+=rain;bucket.days++;bucket.temperature+=temperature[date]
     totalsByMonth.set(month,bucket)
   }
-  const normals=normal?.properties?.parameter as ParameterSeries|undefined
+  const normals:ParameterSeries|undefined=normal?{
+    ...(getParameterSeries(normal,'PRECTOTCORR','mm/day')?{PRECTOTCORR:getParameterSeries(normal,'PRECTOTCORR','mm/day')}:{}),
+    ...(getParameterSeries(normal,'T2M','C')?{T2M:getParameterSeries(normal,'T2M','C')}:{}),
+  }:undefined
   const baselineAvailable=hasCompleteMonthlyNormals(normals)
   const monthly:MonthlyRain[]=[...totalsByMonth].map(([month,value])=>({
     month:monthNames[month],rain:Math.round(value.rain),

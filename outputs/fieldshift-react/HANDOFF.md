@@ -3,7 +3,15 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v45 (30 September 2026)
+## Latest verified state - v46 (30 September 2026)
+
+- NASA POWER Daily API response was checked live for nine AG parameters at the Tashkent demo coordinate (1–3 August 2025): HTTP 200, API v2.10.0. All reported units matched expected metadata (`PRECTOTCORR` mm/day, temperature C, RH %, wind m/s, shortwave MJ/m^2/day, pressure kPa, GWETROOT 1); response source list and fill value are captured with the response.
+- The POWER parser now checks units before using each parameter. Missing/changed core rainfall or temperature units stop the summary; mismatched optional parameter units omit only that signal. Monthly comparisons are only used when the climatology response declares January 2001–December 2020.
+- TypeScript and Vite 6.4.3 build passed with 1,645 modules. Current production entry: `dist/assets/index-C3PVDqlH.js` (217,530 bytes). NASA response capture and reproducible capture script are saved with this checkpoint.
+- The server process remains active on port 4177. Checkpoint v46 is archived and independently verified; run `node work/fieldshift-pitch-v8-build/verify_checkpoint_v46.mjs` to recheck.
+- The browser visual-review limit and pending team feedback remain as recorded below; pitch v13 is unchanged.
+
+## Previous verified state - v45 (30 September 2026)
 
 - NASA POWER Daily GWETROOT response was directly checked at the Tashkent demo point (1–7 August 2026): HTTP 200, source MERRA2, units `1`, fill value `-999`, daily values 0.5, no API messages. The climatology endpoint returned HTTP 200 and identifies the January 2001–December 2020 MERRA-2 monthly reference. Source: https://power.larc.nasa.gov/docs/services/api/temporal/daily/ and https://power.larc.nasa.gov/docs/services/api/temporal/climatology/ .
 - Recent `GWETROOT` and matched-month climatology means now share the same 80% valid/expected-day gate. The UI, evidence card, offline brief, judge brief, roadmap, and live-demo guide state that the 2001–2020 comparison is unavailable if the recent month fails that gate.
