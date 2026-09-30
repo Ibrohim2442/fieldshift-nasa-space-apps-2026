@@ -12,6 +12,8 @@ export type ClimateSnapshot = {
   rootWetness: number | null
   rootWetnessNormal: number | null
   rootWetnessMonth: string
+  rootWetnessValidDays: number
+  rootWetnessExpectedDays: number
   normalRain: number | null
   rainReferenceDifferencePct: number | null
   tempAnomaly: number | null
@@ -34,6 +36,7 @@ export type ClimateSnapshot = {
 
 export const emptyClimate: ClimateSnapshot = {
   rain: 0, temp: 0, dry: 0, longestDrySpellDays: 0, monthly: [], rootWetness: null, rootWetnessNormal: null,
+  rootWetnessValidDays: 0, rootWetnessExpectedDays: 0,
   rootWetnessMonth: '', normalRain: null, rainReferenceDifferencePct: null,
   tempAnomaly: null, heatDays: null, vpd: null, gdd: 0, solar: null, etoDaily: null,
   etoMatchedRainMm: null, waterBalance: null, etoValidDays: 0, etoCandidateDays: 0,
@@ -120,7 +123,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     previousDayMs=dayMs
   }
   const wetnessByMonth=new Map<string,{sum:number;count:number}>()
-  for(const [date,value] of Object.entries(rootWetnessSeries).filter(([date,value])=>/^\d{8}$/.test(date)&&valid(value)&&value>=0&&value<=1)){
+  for(const [date,value] of Object.entries(rootWetnessSeries).filter(([date,value])=>/^\d{8}$/.test(date)&&date>=startKey&&date<=endKey&&valid(value)&&value>=0&&value<=1)){
     const key=date.slice(0,6)
     const bucket=wetnessByMonth.get(key)||{sum:0,count:0}
     bucket.sum+=value;bucket.count++;wetnessByMonth.set(key,bucket)
@@ -128,7 +131,9 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   const wetnessNormals=(normal?.properties?.parameter as ParameterSeries|undefined)?.GWETROOT
   const latestWetness=wetnessByMonth.get(formatDate(end).slice(0,6))
   const latestWetnessNormal=wetnessNormals?.[climatologyMonthNames[end.getMonth()]]
-  const rootWetness=latestWetness&&latestWetness.count>=end.getDate()*.8?latestWetness.sum/latestWetness.count:null
+  const rootWetnessValidDays=latestWetness?.count??0
+  const rootWetnessExpectedDays=end.getDate()
+  const rootWetness=rootWetnessValidDays>=rootWetnessExpectedDays*.8&&latestWetness?latestWetness.sum/rootWetnessValidDays:null
   const rootWetnessNormal=valid(latestWetnessNormal)&&latestWetnessNormal>=0&&latestWetnessNormal<=1?latestWetnessNormal:null
   const totalsByMonth=new Map<number,{rain:number;days:number;temperature:number}>()
   for(const [date,rain] of days){
@@ -177,7 +182,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   // Do not describe the percentage as a same-product rainfall anomaly.
   const result: ClimateSnapshot = {
     rain,temp:days.reduce((sum,[date])=>sum+temperature[date],0)/days.length,
-    dry:days.filter(([,value])=>value<1).length,longestDrySpellDays,monthly,rootWetness,rootWetnessNormal,
+    dry:days.filter(([,value])=>value<1).length,longestDrySpellDays,monthly,rootWetness,rootWetnessNormal,rootWetnessValidDays,rootWetnessExpectedDays,
     rootWetnessMonth:`${monthNames[end.getMonth()]} ${end.getFullYear()}`,normalRain,
     rainReferenceDifferencePct:normalRain&&normalRain>0?(rain-normalRain)/normalRain*100:null,
     tempAnomaly:temperatureAnomaly,

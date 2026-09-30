@@ -3,7 +3,15 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v43 (30 September 2026)
+## Latest verified state - v44 (30 September 2026)
+
+- NASA GMAO documentation confirms `GWETROOT` is dimensionless relative saturation for the modeled 0–100 cm root zone: 0 is water-free and 1 saturated. NASA POWER's meteorology grid is 0.5° × 0.625°. Sources: https://gs6101-gmao.gsfc.nasa.gov/gmao-products/merra-2/faq_merra-2/ and https://power.larc.nasa.gov/docs/methodology/data/sources/ .
+- The daily parser now filters `GWETROOT` to the requested date interval, records latest-month valid and expected days, and withholds its monthly mean below 80% coverage. UI, advisor, Markdown brief, and GeoJSON expose the value's averaging window and coverage. The server also rejects an advisor index whose counts are missing/inconsistent or below the coverage threshold.
+- TypeScript compilation and Vite 6.4.3 production build passed with 1,645 modules. Current entry bundle: `dist/assets/index-Bt2D8EEr.js` (216,702 bytes). Advisor and POWER-history Node module syntax checks passed.
+- Project Node server remains active on port 4177; it serves the current `dist/`. The saved local-page browser permission still prevents visual QA. Team feedback remains unavailable, so pitch v13 is unchanged.
+- Checkpoint v44 captures the updated source, research/demo documents, build, and verifier; it is independently checked before handoff.
+
+## Previous verified state - v43 (30 September 2026)
 
 - A direct NASA POWER Monthly API query at the exact Tashkent demo coordinate returned HTTP 200 through Node `fetch` on 30 September 2026. The response has 325 period keys per parameter: 300 monthly entries (01–12) and 25 annual aggregates (13). Units are PRECTOTCORR `mm/day` and T2M `C`, with no API messages.
 - Recomputing 2001–2025 annual rainfall from only months 01–12 (daily mean rate × calendar days) and day-weighting monthly T2M matched all 25 bundled snapshot pairs at display precision. NASA POWER month-13 annual aggregates are deliberately excluded from the app's calculation. The exact raw response, UTC capture time, query, counts, and response byte length are saved in `../../work/fieldshift-pitch-v8-build/power-monthly-demo-capture-2026-09-30.json`; its SHA-256 is recorded in validation v43.
