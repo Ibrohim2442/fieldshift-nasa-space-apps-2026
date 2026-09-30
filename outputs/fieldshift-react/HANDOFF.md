@@ -3,10 +3,10 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v38 (30 September 2026)
+## Latest verified state - v39 (30 September 2026)
 
 - Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
-- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-CuYh2M0e.js` (211,883 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation and updated Uzbek tour wording for estimated gridded precipitation.
+- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-Bf4BP7Mh.js` (211,989 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation, updated Uzbek tour wording, and the canola species-coverage correction.
 - Pitch v13 corrects slide 5: the visible label identifies the 2001–2025 POWER Monthly MERRA-2 series, and its footnote says recent daily IMERG is a separate product. Uzbek speaker notes distinguish the roughly 0.5° × 0.625° MERRA-2 meteorology grid from daily ~0.1° IMERG and explain the cross-product limit. All 8 slides remain; only slide 5 changed, its layout geometry stayed fixed, and the other 7 rendered slides match v12. The finalizer found 0 integrity/layout findings and retained both editable charts and workbooks. Native PowerPoint opening is not verified.
 - Final deck: `../FieldShift_NASA_Space_Apps_Pitch_v13.pptx` (8 slides; SHA-256 `72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100`).
 - The production preview was started at `http://localhost:4177/#top`; a live HTTP HEAD request returned 200 and the preview session remained active at handoff. The existing browser tab is open, but page automation is blocked by the user's saved browser permission; refresh the tab manually to load the current asset names. No live NASA request was made in this build update.
@@ -17,6 +17,9 @@
 - Checkpoint v36 verified with 260 archive entries, 259 per-file hash/size checks, 119 required artifacts, and zero forbidden paths. Checkpoint v37 includes the corrected judge brief and v37 reproducible packaging/verifier scripts; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v37.mjs`.
 - The in-app Uzbek tour now describes rainfall as a NASA POWER gridded estimate and uses correct Uzbek wording for the 3.5-month precipitation-trend cutoff. TypeScript compilation passed; the minified production build passed with 1,645 transformed modules. New entry bundle: `dist/assets/index-CuYh2M0e.js` (211,883 bytes).
 - Checkpoint v38 captures the updated source, production build, and handoff; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v38.mjs`.
+- Salinity evidence audit: the FAO threshold/slope table gives different canola responses for *B. rapa* and *B. napus*, while FieldShift does not capture species. Generic canola is now omitted from the optional salinity index, reducing its coverage percentage; the UI, judge brief, and evidence audit explain why.
+- TypeScript compilation passed. Vite 6.4.3 production build passed with 1,645 modules; `dist/index.html` references updated `assets/index-Bf4BP7Mh.js` (211,989 bytes) and current map/CSS assets. Browser visual inspection remains unverified.
+- Checkpoint v39 includes the salinity-reference correction, updated app build, evidence audit, and reproducible packager/verifier; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v39.mjs`.
 
 ## Workspace and preview at v32 (superseded by v33 status above)
 

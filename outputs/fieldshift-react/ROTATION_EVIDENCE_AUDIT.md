@@ -30,6 +30,10 @@ The article’s abstract and materials/methods describe NT1 as winter wheat–ch
 - The app shows environmental observations from NASA alongside farmer-entered context. NASA does not select a crop or prescribe a rotation.
 - A real farm plan still needs its field boundary, soil and salinity tests, planting calendar, available seed and machinery, water allocation, market constraints, and local agronomist review.
 
+## FAO salinity-reference coverage
+
+The optional salinity index only includes crop phases with quantitative FAO threshold-and-slope data. The FAO table reports different canola values for *Brassica rapa* (9.7 dS/m threshold; 14% per dS/m slope) and *B. napus* (11 dS/m; 13% per dS/m), while the pathway catalog records only a generic "canola" crop. FieldShift therefore excludes canola from the salinity index until the species is specified and reflects that exclusion in the displayed reference coverage. This index remains a broad crop-response screen: FAO notes the values depend on crop/management conditions and salinity exposure, and are not a locally calibrated yield prediction. [FAO crop salt-tolerance data](https://www.fao.org/4/Y4263E/y4263e0e.htm)
+
 ## Judge-ready answer
 
 **English:** “We use regional studies to seed candidate crop sequences, but their trials also changed tillage, residues, nitrogen, or irrigation. FieldShift does not claim the sequence alone caused the reported outcomes, and its scores are our transparent screening rules. We also flag the Karshi NT1 chickpea/barley inconsistency and leave the Khorezm cover crop unnamed because the source does not identify it.”

@@ -47,8 +47,10 @@ const regionalRotationLibrary: Omit<Pathway, 'values'>[] = [
 
 // FAO crop salt-tolerance thresholds/slopes (ECe, dS/m). Crops lacking a quantitative
 // FAO threshold are excluded from this index rather than assigned an invented value.
+// Generic "canola" is excluded because FAO reports different values for B. rapa and B. napus,
+// while the crop catalog does not identify the species.
 const salinityResponse: Record<string, { threshold: number; slope: number }> = {
-  barley: { threshold: 8, slope: 5 }, canola: { threshold: 11, slope: 13 }, maize: { threshold: 1.7, slope: 12 },
+  barley: { threshold: 8, slope: 5 }, maize: { threshold: 1.7, slope: 12 },
   cotton: { threshold: 7.7, slope: 5.2 }, flax: { threshold: 1.7, slope: 12 }, sorghum: { threshold: 6.8, slope: 16 },
   soybean: { threshold: 5, slope: 20 }, wheat: { threshold: 6, slope: 7.1 }, sunflower: { threshold: 4.8, slope: 5 },
 }
