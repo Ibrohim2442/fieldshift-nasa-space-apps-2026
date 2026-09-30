@@ -13,6 +13,12 @@ When the climate panel says NASA POWER data are ready, point to the paired rain-
 
 **O'zbekcha eslatma:** NASA POWER ma'lumoti tayyor bo'lsa, yog'in va o'rtacha harorat birga mavjud bo'lgan kunlar sonini ko'rsatamiz. Yetishmagan yoki shubhali qiymatlar nolga aylantirilmaydi; qamrov ko'rsatkichi faqat shu juft ko'rsatkichlarga tegishli. Ma'lumot kelmasa, iqlim qiymatini ko'rsatmaymiz.
 
+### Same-date ET₀ and water-balance cue
+
+When FAO-56 reference ET₀ is available, point to its valid/candidate-day count separately from rain/temperature coverage. The rain-minus-ET₀ balance and water-deficit factor compare precipitation and estimated ET₀ on the same UTC dates; both are withheld if complete ET₀ inputs cover less than 80% of paired rain/temperature dates. The displayed ET₀ uses NASA POWER gridded weather and a daily-mean RH approximation (FAO-56 Eq. 19, less desirable than separate RHmax/RHmin inputs); elevation is inferred from period-mean pressure. Call it standard-grass screening context, not crop water need or an irrigation requirement. If the count is insufficient, say the balance is unavailable; do not reconstruct it from the full-window rainfall total. [FAO-56 method and input guidance](https://www.fao.org/4/x0490e/x0490e06.htm) · [FAO-56 daily humidity method](https://www.fao.org/4/x0490e/x0490e07.htm) · [FAO weather-data integrity guidance](https://www.fao.org/4/x0490e/x0490e0m.htm)
+
+**O'zbekcha eslatma:** FAO-56 ET₀ ko'rsatilsa, uning to'liq kirishlari bor kunlar sonini yog'in-harorat qamrovidan alohida ayting. `Yog'in − ET₀` balansi va suv tanqisligi koeffitsiyenti faqat ayni UTC sanalaridagi juft qiymatlardan hisoblanadi; ET₀ kirishlari juft kunlarning 80 foizidan kamida mavjud bo'lsa, balans berilmaydi. ET₀ NASA POWER panjara ob-havosiga asoslangan standart o't talabining taxmini; ekin suvi yoki sug'orish normasi emas. O'rtacha RH usuli taxminiy, balandlik esa o'rtacha bosimdan olinadi. Qamrov yetmasa, balans yo'q deb ayting; uni umumiy 12 oylik yog'indan hisoblamang.
+
 ### Precipitation freshness cue
 
 NASA POWER's daily IMERG series can mix Late and Final Run values in its recent tail; NASA recommends ending precipitation climate-trend analysis about 3.5 months behind near-real-time. The demo's 12-month daily view is for recent-condition screening. Multi-year descriptive slopes come from the separate Monthly API. NASA gives a separate two-month trend cutoff for meteorological data. [NASA POWER source timing](https://power.larc.nasa.gov/docs/methodology/data/sources/)
@@ -37,13 +43,13 @@ References: [2026 Field Shift challenge](https://www.spaceappschallenge.org/2026
 
 ### “Does NASA pick the best crop rotation?”
 
-**Answer:** No. NASA data contribute context to the water-fit screen when valid daily climate data are available. Farmers still provide soil texture, water access, previous crop, and planning priority. The score is a transparent, uncalibrated heuristic; it is not a yield, profit, or probability model. The long-term POWER history is shown for context and does not change pathway ranks.
+**Answer:** No. NASA daily climate contributes to the water-fit screen when valid data are available. Its rainfall-versus-ET₀ deficit factor uses same-date precipitation and ET₀ totals, plus a separate ET₀ input-coverage count; FieldShift omits that factor below its 80% completeness threshold. Farmers still provide soil texture, water access, previous crop, and planning priority. The score is a transparent, uncalibrated heuristic; it is not a yield, profit, or probability model. The long-term POWER history is shown for context and does not change pathway ranks.
 
 **O‘zbekcha eslatma:** NASA ma’lumoti muhitni tushuntiradi; yakuniy tanlov fermer va mahalliy agronom bilan qilinadi.
 
 ### “What does a pathway score mean?”
 
-**Answer:** The three core screens—water fit, crop diversity, and rotation balance—are capped at 30–90. The optional FAO-referenced salinity index is a separate 0–100 screen, shown only with quantitative crop-response coverage. The selected pathway exposes the terms behind each core score, including crop-demand assumptions and NASA POWER rain-versus-reference-ET₀ context when available. The Build soil priority currently sorts by crop-family diversity as a proxy only; it does not estimate a change in soil health. These screens are uncalibrated and do not predict yield or profit. Priority settings reorder options; local farm evidence and agronomist review are still needed.
+**Answer:** The three core screens—water fit, crop diversity, and rotation balance—are capped at 30–90. The optional FAO-referenced salinity index is a separate 0–100 screen, shown only with quantitative crop-response coverage. The selected pathway exposes the terms behind each core score, including crop-demand assumptions and a NASA POWER rain-minus-reference-ET₀ deficit factor calculated on matching dates when coverage allows. The Build soil priority currently sorts by crop-family diversity as a proxy only; it does not estimate a change in soil health. These screens are uncalibrated and do not predict yield or profit. Priority settings reorder options; local farm evidence and agronomist review are still needed.
 
 **Uzbekcha eslatma:** Uchta asosiy ball 30–90 oralig‘ida, sho‘rlanish indeksi esa alohida 0–100. Har bir ball sababi ochiq ko‘rsatiladi, lekin ular hosil yoki foyda bashorati emas.
 
@@ -117,7 +123,7 @@ We choose sources by the question they can answer. The demo does not claim that 
 
 1. Call Tashkent a demonstration coordinate, not a surveyed farm.
 2. At the exact Tashkent pin (41.300000, 69.240000), the long-term POWER card can show the 2001-2025 series as a 29 September 2026 `VERIFIED SNAPSHOT` if the fresh history request fails. Say: "This is dated historical context, not live climate; it does not supply current weather or change the rotation ranking." Other coordinates do not receive this fallback. Show recent POWER conditions only when the live daily panel reports a successful response. If the rainfall review screen comes up, say "check this against a station," not "this is wrong."
-3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off. Say that regional trial outcomes combine rotation with management practices; if NT1 is selected, explain its flagged chickpea/barley discrepancy.
+3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off. If POWER coverage is sufficient, show the matched-date rain/ET₀ deficit factor and the separate ET₀ day count; otherwise leave it unavailable. Say that regional trial outcomes combine rotation with management practices; if NT1 is selected, explain its flagged chickpea/barley discrepancy.
 4. Show GIBS as regional context, then show HLS dates, age, scene counts, and the ARCHIVE label. If drawing a boundary, call it an illustrative sample shape. Expand the HLS sample-site table to show the paired values and coordinates, and say that sites may share a 30 m pixel.
 5. Generate the offline brief and export the GeoJSON to show source links, dates, units, per-site HLS point features, and missing-data handling.
 

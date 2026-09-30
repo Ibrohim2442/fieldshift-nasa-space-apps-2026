@@ -1,0 +1,54 @@
+{
+  "slides": 8,
+  "allSlidesPixelIdenticalToV11": true,
+  "rows": [
+    {
+      "slide": 1,
+      "pixelIdentical": true,
+      "sha256": "46a86005393651c75416f5c905016ed4ac26411ea01f99350c4934f6b4b1e504",
+      "bytes": 1556894
+    },
+    {
+      "slide": 2,
+      "pixelIdentical": true,
+      "sha256": "f54bf2cd26a8e01a2d359c0c0e8bc25fe460cc2cffea3a891e66830247496c2e",
+      "bytes": 70169
+    },
+    {
+      "slide": 3,
+      "pixelIdentical": true,
+      "sha256": "74c889b07d815b44370d9483d32f2c04d5b5c7fd99dfdecceb385a89d8d3fa55",
+      "bytes": 67137
+    },
+    {
+      "slide": 4,
+      "pixelIdentical": true,
+      "sha256": "4f342cdc5c0e006fb2f643163148e149742dc752a9c0044635e6ff26bd0b1785",
+      "bytes": 62258
+    },
+    {
+      "slide": 5,
+      "pixelIdentical": true,
+      "sha256": "d5d60726d74fdbc919103ef5ee73a5805b31241765a2e9e3504fcd9d14728308",
+      "bytes": 72997
+    },
+    {
+      "slide": 6,
+      "pixelIdentical": true,
+      "sha256": "5440e9d1ea3fb46ce11acb32894aa217a4749ddb4324f247ff012487c96ba630",
+      "bytes": 88436
+    },
+    {
+      "slide": 7,
+      "pixelIdentical": true,
+      "sha256": "ddcc1b5841ccc839e3ae0882c9f1b29406a3936d7d8e05115c3f084ab3885223",
+      "bytes": 65158
+    },
+    {
+      "slide": 8,
+      "pixelIdentical": true,
+      "sha256": "06a9af9efb8e1c2ed312a050c8e0829f0c1b5a6803bb0b86dc5ee2b3370c9638",
+      "bytes": 65110
+    }
+  ]
+}

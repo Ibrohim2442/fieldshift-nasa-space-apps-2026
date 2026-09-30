@@ -6,13 +6,14 @@
 ## Workspace and preview
 
 - React + TypeScript app: this folder; production bundle: `dist/`.
-- Current browser tab: `http://localhost:4177/#top`. A Vite start attempt found 4177 already occupied, but this turn could not verify which process owns it or which bundle it serves. The production preview command below uses port 4178 and serves the latest `dist/` build. The browser tool declined access on 30 September, so visual inspection remains pending. Preview processes stop when the computer shuts down.
+- Current preview: `http://localhost:4177/#top`. On 30 September, port 4177 returned HTTP 200 and referenced the current production asset `assets/index-5ddPQcKC.js` (211.06 kB). The active browser page was not visually inspected. NASA data API requests are separately subject to the workspace network restriction described below. Preview processes stop when the computer shuts down.
 - This folder is not a Git repository. Source, docs, and `dist/` are saved as files, but there is no Git commit.
-- Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v11.pptx` - latest 8-slide deck, English slide text, Uzbek speaker notes, and cited sources. Slide 5 now visibly labels its 460 mm / 16.2°C climate screenshot as an archived 29 September snapshot; notes clarify that paired-day coverage must come from the current app and that the 12-month daily panel is a screening window. Slide 6 notes distinguish the workspace's `EACCES` network restriction from NASA service availability. Only slide 5's disclosure text changed from v10; native PowerPoint opening has not been verified.
+- Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v12.pptx` - latest 8-slide deck, English slide text, Uzbek speaker notes, and cited sources. Slide 5 visibly labels its 460 mm / 16.2 °C climate screenshot as an archived 29 September snapshot; notes explain same-UTC-date rainfall minus FAO-56 reference ET0, valid-input coverage and the 80% app threshold, RHmean limitations, pressure-derived elevation, and data-quality filters. V12 changes speaker notes only from v11; all eight same-renderer slide images are pixel-identical. Both editable charts and embedded workbooks remain present. Native PowerPoint opening has not been verified.
 - Judge prep: `../FieldShift_Judge_Brief_UZ_EN.md` — short English pitch, Uzbek cue lines, live-demo route, NASA source map, and evidence-safe answers to likely questions.
-- Deck source for future editing: `../../work/fieldshift-pitch-v8-build/edit_deck_v11.mjs`; final rendering and validation are beside it. It imports v10, adds an in-slide archive disclosure, and preserves the speaker notes and both embedded chart workbooks.
-- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-30-v29.zip` (manifest lists file checksums; includes the current React source/build, same-day rain/ET₀ calculation, ET₀ input plausibility checks and coverage disclosures, Uzbekistan rotation-library scope disclosure, NASA recency caveats, exact-pin POWER and HLS fallbacks, v11 deck evidence, research documents, and validation receipts). v28 and earlier checkpoints remain preserved.
-- v29 checkpoint verification passed: 183 archive entries, 182 per-file SHA-256 checks, 55 required artifacts, and zero forbidden paths. The `.sha256` sidecar is alongside the ZIP.
+- Deck source for future editing: `../../work/fieldshift-pitch-v8-build/edit_deck_v12.mjs`; final rendering and validation are beside it. It imports v11, appends the same-date ET0 method to slide 5 speaker notes, and preserves visible slides and both embedded chart workbooks.
+- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-30-v30.zip` (manifest lists file checksums; includes the current React source/build, same-date rain/ET0 calculation, ET0 input plausibility checks and coverage disclosures, Uzbekistan rotation-library scope disclosure, NASA recency caveats, exact-pin POWER and HLS fallbacks, v12 deck evidence, research documents, and validation receipts). Earlier checkpoints remain preserved.
+- Previous v29 checkpoint verification passed: 183 archive entries, 182 per-file SHA-256 checks, 55 required artifacts, and zero forbidden paths. The `.sha256` sidecar is alongside its ZIP.
+- Latest v30 checkpoint verification passed: 211 archive entries, 210 per-file SHA-256 and byte-count checks, 71 required artifacts, and 0 forbidden paths. Archive SHA-256 is recorded in the sidecar beside the ZIP.
 - `.env` was absent when the preview server restarted. The offline evidence advisor works; optional generative AI is not configured. Keep credentials server-side.
 
 ## Product work already in place
@@ -76,9 +77,11 @@
 - Latest portable bundle is `../FieldShift-checkpoint-2026-09-30-v25.zip`; its independent verifier checks the deck v11 and React artifacts, every file hash, required items, exclusions, and archive digest sidecar.
 - Latest portable bundle is `../FieldShift-checkpoint-2026-09-30-v26.zip`; its independent verifier checks the rebuilt React bundle, visible rotation-geography disclosure, deck v11, every manifest hash, required items, exclusions, and archive digest sidecar.
 
+- Pitch v12 was finalized from v11. First-party Artifact Tool import, package integrity, 8-slide geometry, Segoe UI policy, 2 native charts and 2 embedded workbooks passed with no findings or layout warnings. Note verification confirms the NASA POWER daily inputs, same-date basis, 80% completeness guard and NASA/FAO source links. All 8 rendered slides are byte-identical to v11 at the same renderer scale; slide 5 was visually inspected. See `../FieldShift_NASA_Space_Apps_Pitch_v12.pptx` and `../../work/fieldshift-pitch-v8-build/2026-09-30-validation-v30.md`. Native PowerPoint application opening is unverified.
+- V30 portable checkpoint includes the v12 deck, source and verification scripts, slide renders, finalizer receipt, updated judge brief and handoff. Its independent verifier checks archive digest, every manifest hash, required entries and forbidden paths.
 ## First steps on resume
 
-1. Open the production preview at `http://localhost:4178/#top`. If it stopped during shutdown, restart it using the commands below, then refresh; the page re-fetches current NASA data. The currently foregrounded 4177 tab was not inspected.
+1. Open the current preview at `http://localhost:4177/#top`; the root was confirmed to reference the latest production asset. If port 4177 is unavailable after restart, use the start command below on port 4178. Refresh the page to request current NASA data.
 2. At the exact Tashkent demo pin, the POWER 2001–2025 card falls back to a dated VERIFIED SNAPSHOT if its live monthly request fails. It has no rainfall-review flags and remains independent of the rotation ranking. Other coordinates do not receive this fallback.
 3. Confirm the rainfall review state after restart. At the candidate Khorezm point (41.55, 60.63), the screen flags 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). POWER Daily and Monthly totals match within 0.3 mm, but there is no station validation and the HLS point request timed out; see NASA_DATA_ROADMAP.md.
 4. Keep the Tashkent point sample labeled ARCHIVE because its latest paired pixel is 112 days old on 30 September; the 29 September CMR/ImageServer catalog mismatch still needs careful explanation.
@@ -97,11 +100,3 @@ $env:PORT = '4178'
 ```
 
 Open `http://localhost:4178/#top`. Do not put NASA or AI credentials in frontend code.
-
-
-
-
-
-
-
-
