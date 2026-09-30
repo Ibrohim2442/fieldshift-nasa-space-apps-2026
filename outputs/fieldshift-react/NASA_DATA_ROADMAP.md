@@ -8,7 +8,11 @@
 
 FieldShift turns scattered climate, Earth-observation, soil-context, and regional crop-rotation evidence into a transparent way to compare possible crop sequences. It is a decision-support prototype: its rankings are heuristics, not a yield model, agronomic prescription, or field diagnosis.
 
-The strongest judging story is not “we use every NASA API.” NASA offers many services, and indiscriminate API-counting weakens the science. The stronger claim is that each dataset is matched to a specific question, native resolution, date, and uncertainty.
+The strongest judging story is not "we use every NASA API." NASA offers many services, and indiscriminate API-counting weakens the science. The stronger claim is that each dataset is matched to a specific question, native resolution, date, and uncertainty.
+
+### Daily POWER paired-day coverage
+
+The recent daily climate panel requires paired, in-period UTC dates with nonnegative precipitation and a plausible mean temperature. It reports the paired count against calendar days and includes that coverage in the pathway's water-fit rationale, local evidence brief, AI context, and GeoJSON summary. The 300-valid-day availability guard remains a minimum-data check, not a completeness claim; coverage exposes missing dates above that floor. Coverage applies to the paired rain/mean-temperature series, not to completeness of every optional POWER parameter used for ET₀, VPD, solar, or heat calculations.
 
 ## What the prototype currently connects
 

@@ -63,6 +63,8 @@ export function rankPathways(input: {
   precipitationMm: number
   precipitationMinusEt0Mm: number | null
   heatDays: number | null
+  precipitationValidDays: number
+  precipitationExpectedDays: number
   salinityECe: number | null
 }) {
   const previousFamily = ({ Cotton:'Malvaceae', 'Winter wheat':'Poaceae', Maize:'Poaceae', Pulses:'Fabaceae' } as Record<string,string>)[input.previousCrop]
@@ -94,6 +96,9 @@ export function rankPathways(input: {
     const climateReason = aridity === null || et0Estimate === null
       ? 'NASA POWER rain–ET₀ deficit factor unavailable; baseline demand multiplier 3 is used.'
       : `NASA POWER 12-month rain ${Math.round(input.precipitationMm)} mm vs estimated reference ET₀ ${Math.round(et0Estimate)} mm gives a ${Math.round(aridity * 100)}% deficit factor.`
+    const climateCoverage = input.precipitationExpectedDays > 0
+      ? `Rain and temperature were paired on ${input.precipitationValidDays}/${input.precipitationExpectedDays} expected UTC days (${Math.round(input.precipitationValidDays / input.precipitationExpectedDays * 100)}% coverage).`
+      : 'NASA POWER daily paired-day coverage is unavailable.'
     const heatReason = input.heatDays === null
       ? 'Heat context unavailable; heat penalty omitted.'
       : `${input.heatDays} days ≥35°C; this rule applies a penalty at 45 days.`
@@ -104,6 +109,7 @@ export function rankPathways(input: {
       `Crop diversity · 48 base + 10 × ${uniqueFamilies} known families + ${hasLegume ? 8 : 0} legume + ${hasCover ? 5 : 0} cover = ${rawDiversity.toFixed(1)} before clipping → ${values[1]} (30–90). Unspecified cover-crop families are not guessed.`,
       `Rotation balance · 52 base + 8 × ${uniqueFamilies} known families + ${hasLegume ? 6 : 0} legume − 9 × ${adjacentFamilyRepeats} adjacent repeats − ${repeatsPreviousFamily ? 8 : 0} previous-family repeat = ${rawBalance.toFixed(1)} before clipping → ${values[2]} (30–90). ${previousFamily ? `Previous crop family: ${previousFamily}.` : 'Previous crop family is not mapped, so that check is skipped.'}`,
     ]
+    scoreReasons[0] = `${scoreReasons[0]} ${climateCoverage}`
     const salinityObservations = input.salinityECe === null ? [] : sequence.flatMap(id => {
       const response = salinityResponse[id]
       return response ? [Math.min(100, response.slope * Math.max(0, input.salinityECe! - response.threshold))] : []

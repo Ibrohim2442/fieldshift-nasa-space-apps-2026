@@ -24,7 +24,7 @@ const numericRanges = {
   powerHistoryStartYear: [2001,2100], powerHistoryEndYear: [2001,2100],
   powerAnnualRainTrendMmPerYear: [-1500,1500], powerAnnualTemperatureTrendCPerDecade: [-10,10],
   recentRainMm: [0,5000], rainfallAnomalyPct: [-100,1000], heatDays35C: [0,366],
-  longestDrySpellDays: [0,366],
+  longestDrySpellDays: [0,366], powerPairedValidDays: [0,366], powerPairedExpectedDays: [0,366], powerPairedCoveragePct: [0,100],
   rootWetnessLatestMonth: [0,1], rootWetnessMonthlyNormal: [0,1],
   meanTempC: [-90,65], referenceEt0MeanMmDay: [0,30], precipitationMinusReferenceEt0Mm: [-5000,5000],
   soilSalinityECe: [0,40], hlsPointNdvi: [-1,1], hlsPointNdmi: [-1,1], hlsPointObservationAgeDays: [0,400], eonetOpenEventCount: [0,4],
@@ -141,7 +141,7 @@ export async function handleAdvisor(req, res, environment = process.env) {
     if (context.nexClimateBaseline === '1950–1979') safeContext.nexClimateBaseline = context.nexClimateBaseline
     const availableEvidenceIds = []
     if (safeContext.evidence) availableEvidenceIds.push('rotation-study')
-    if (['recentRainMm','rainfallAnomalyPct','heatDays35C','longestDrySpellDays','meanTempC','rootWetnessLatestMonth','referenceEt0MeanMmDay'].some(key => safeContext[key] !== undefined)) availableEvidenceIds.push('nasa-power')
+    if (['recentRainMm','rainfallAnomalyPct','heatDays35C','longestDrySpellDays','powerPairedValidDays','meanTempC','rootWetnessLatestMonth','referenceEt0MeanMmDay'].some(key => safeContext[key] !== undefined)) availableEvidenceIds.push('nasa-power')
     if (powerHistoryKeys.every(key => safeContext[key] !== undefined)) availableEvidenceIds.push('nasa-power-history')
     if (['soilGridsPHWater','soilGridsOrganicCarbonGkg','soilGridsClayPct'].some(key => safeContext[key] !== undefined)) availableEvidenceIds.push('soilgrids')
     if (safeContext.soilSalinityECe !== undefined) availableEvidenceIds.push('fao-salinity')

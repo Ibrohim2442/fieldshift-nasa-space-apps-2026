@@ -24,6 +24,8 @@ export type ClimateSnapshot = {
   baselineAvailable: boolean
   periodStart: string
   periodEnd: string
+  validDays: number
+  expectedDays: number
   dailyObservations: PowerDailyObservation[]
 }
 
@@ -31,7 +33,7 @@ export const emptyClimate: ClimateSnapshot = {
   rain: 0, temp: 0, dry: 0, longestDrySpellDays: 0, monthly: [], rootWetness: null, rootWetnessNormal: null,
   rootWetnessMonth: '', normalRain: null, rainAnomaly: null,
   tempAnomaly: null, heatDays: null, vpd: null, gdd: 0, solar: null, etoDaily: null,
-  waterBalance: null, baselineAvailable: false, periodStart: '', periodEnd: '', dailyObservations: [],
+  waterBalance: null, baselineAvailable: false, periodStart: '', periodEnd: '', validDays: 0, expectedDays: 0, dailyObservations: [],
 }
 
 const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
@@ -81,6 +83,8 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   const end = new Date(now.getFullYear(), now.getMonth(), 0)
   const start = new Date(end.getFullYear() - 1, end.getMonth() + 1, 1)
   const formatDate = (date: Date) => `${date.getFullYear()}${String(date.getMonth()+1).padStart(2,'0')}${String(date.getDate()).padStart(2,'0')}`
+  const startKey=formatDate(start), endKey=formatDate(end)
+  const expectedDays=Math.round((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86_400_000)+1
   // POWER Daily defaults to Local Solar Time; pin UTC so report dates are unambiguous.
   const query = new URLSearchParams({ community:'AG', longitude:String(longitude), latitude:String(latitude), format:'JSON', 'time-standard':'UTC' })
   const parameters = 'PRECTOTCORR,T2M,T2M_MAX,T2M_MIN,RH2M,WS2M,ALLSKY_SFC_SW_DWN,PS,GWETROOT'
@@ -98,11 +102,13 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   if (!series?.PRECTOTCORR || !series.T2M) throw new Error('NASA POWER returned an incomplete daily data set.')
   const precipitation=series.PRECTOTCORR, temperature=series.T2M
   const maximum=series.T2M_MAX||{}, minimum=series.T2M_MIN||{}, humidity=series.RH2M||{}, wind=series.WS2M||{}, solar=series.ALLSKY_SFC_SW_DWN||{}, pressure=series.PS||{}, rootWetnessSeries=series.GWETROOT||{}
-  const days=Object.entries(precipitation).filter(([date,rain])=>valid(rain)&&valid(temperature[date]))
+  const days=Object.entries(precipitation).filter(([date,rain])=>
+    /^\d{8}$/.test(date)&&date>=startKey&&date<=endKey&&valid(rain)&&rain>=0
+      &&valid(temperature[date])&&temperature[date]>=-80&&temperature[date]<=65)
   if(days.length<300) throw new Error('NASA POWER returned too few valid days for a 12-month comparison.')
   // Reset across missing calendar dates so an API gap never becomes a longer dry spell.
   let longestDrySpellDays=0, currentDrySpellDays=0, previousDayMs:number|null=null
-  for (const [date,rain] of Object.entries(precipitation).filter(([date,value])=>/^\d{8}$/.test(date)&&valid(value)).sort(([a],[b])=>a.localeCompare(b))) {
+  for (const [date,rain] of [...days].sort(([a],[b])=>a.localeCompare(b))) {
     const dayMs=Date.UTC(Number(date.slice(0,4)),Number(date.slice(4,6))-1,Number(date.slice(6,8)))
     if (previousDayMs===null || dayMs!==previousDayMs+86_400_000) currentDrySpellDays=0
     currentDrySpellDays=rain<1?currentDrySpellDays+1:0
@@ -164,7 +170,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     vpd:vpdRows.length>=days.length*.8?vpdRows.reduce((sum,value)=>sum+value,0)/vpdRows.length:null,gdd,
     solar:solarRows.length>=days.length*.8?solarRows.reduce((sum,value)=>sum+Math.max(0,value),0)/solarRows.length:null,
     etoDaily,waterBalance:etoDaily===null?null:rain-etoDaily*days.length,baselineAvailable,
-    periodStart:formatDate(start),periodEnd:formatDate(end),
+    periodStart:startKey,periodEnd:endKey,validDays:days.length,expectedDays,
     dailyObservations:days.filter(([date,precipitationMm])=>/^\d{8}$/.test(date)&&precipitationMm>=0&&temperature[date]>=-80&&temperature[date]<=65).map(([date,precipitationMm])=>({
       date:`${date.slice(0,4)}-${date.slice(4,6)}-${date.slice(6,8)}`,
       precipitationMm,meanTemperatureC:temperature[date],
