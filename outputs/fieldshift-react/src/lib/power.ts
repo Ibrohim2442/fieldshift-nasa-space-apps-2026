@@ -13,7 +13,7 @@ export type ClimateSnapshot = {
   rootWetnessNormal: number | null
   rootWetnessMonth: string
   normalRain: number | null
-  rainAnomaly: number | null
+  rainReferenceDifferencePct: number | null
   tempAnomaly: number | null
   heatDays: number | null
   vpd: number | null
@@ -34,7 +34,7 @@ export type ClimateSnapshot = {
 
 export const emptyClimate: ClimateSnapshot = {
   rain: 0, temp: 0, dry: 0, longestDrySpellDays: 0, monthly: [], rootWetness: null, rootWetnessNormal: null,
-  rootWetnessMonth: '', normalRain: null, rainAnomaly: null,
+  rootWetnessMonth: '', normalRain: null, rainReferenceDifferencePct: null,
   tempAnomaly: null, heatDays: null, vpd: null, gdd: 0, solar: null, etoDaily: null,
   etoMatchedRainMm: null, waterBalance: null, etoValidDays: 0, etoCandidateDays: 0,
   baselineAvailable: false, periodStart: '', periodEnd: '', validDays: 0, expectedDays: 0, dailyObservations: [],
@@ -172,11 +172,14 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   },0)
   const temperatureAnomaly=baselineAvailable?[...totalsByMonth].reduce((sum,[month,value])=>sum+(value.temperature/value.days-normals!.T2M[climatologyMonthNames[month]])*value.days,0)/days.length:null
   const solarRows=days.map(([date])=>solar[date]).filter(valid)
+  // This is a product contrast: recent daily rain is GPM IMERG (~0.1°),
+  // while the 2001–2020 climatology reference is MERRA-2 (~0.5°).
+  // Do not describe the percentage as a same-product rainfall anomaly.
   const result: ClimateSnapshot = {
     rain,temp:days.reduce((sum,[date])=>sum+temperature[date],0)/days.length,
     dry:days.filter(([,value])=>value<1).length,longestDrySpellDays,monthly,rootWetness,rootWetnessNormal,
     rootWetnessMonth:`${monthNames[end.getMonth()]} ${end.getFullYear()}`,normalRain,
-    rainAnomaly:normalRain&&normalRain>0?(rain-normalRain)/normalRain*100:null,
+    rainReferenceDifferencePct:normalRain&&normalRain>0?(rain-normalRain)/normalRain*100:null,
     tempAnomaly:temperatureAnomaly,
     heatDays:heatRows.length>=days.length*.8?heatRows.filter(value=>value>=35).length:null,
     vpd:vpdRows.length>=days.length*.8?vpdRows.reduce((sum,value)=>sum+value,0)/vpdRows.length:null,gdd,
