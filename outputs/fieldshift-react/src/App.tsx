@@ -41,12 +41,12 @@ function precipitationReviewSummary(history: PowerClimateHistory) {
   return `Potential unusual annual precipitation values against the ${review.baselineStartYear}–${review.baselineEndYear} median/MAD: ${flagged}. This exploratory flag does not establish an error; values remain included in the chart and OLS slope. Compare with station observations and the NASA POWER release guide before interpreting the rainfall trend.`
 }
 
-function RegionalEventsCard({ events, status }: { events: RegionalEvent[]; status: RegionalEventStatus }) {
+function RegionalEventsCard({ events, status, matchedCount, responseAtQueryLimit }: { events: RegionalEvent[]; status: RegionalEventStatus; matchedCount:number|null; responseAtQueryLimit:boolean }) {
   const emptyMessage = status === 'loading' ? 'Checking NASA EONET for nearby open events…'
     : status === 'unavailable' ? 'NASA EONET is unavailable right now; event context could not be checked.'
     : status === 'invalid-location' ? 'Enter valid coordinates to check the surrounding region.'
-    : 'No matching open EONET events in the surrounding region.'
-  return <div className="eonet-box"><b>Regional NASA natural-event context · past 30 days</b>{events.length ? <ul>{events.map(event=><li key={event.id}><span>{event.category}</span>{event.title}</li>)}</ul> : <p>{emptyMessage} This is not a farm-level warning service.</p>}</div>
+    : 'This successful query returned no matching open events in its search window; that does not establish hazard absence.'
+  return <div className="eonet-box"><b>Regional NASA natural-event context · past 30 days</b>{events.length ? <><p>API response: {matchedCount ?? '—'} matching event record(s){responseAtQueryLimit ? ` (query limit reached at 100; total may be higher)` : ''}. Showing up to 4 below. Regional context only; not a field alert.</p><ul>{events.map(event=><li key={event.id}><span>{event.category}</span>{event.title}</li>)}</ul></> : <p>{emptyMessage} This is not a farm-level warning service.</p>}</div>
 }
 
 function NexClimateCard({ data, status }: { data:NexClimateHorizon|null; status:'loading'|'ready'|'unavailable'|'no-data'|'invalid-location' }) {
@@ -112,6 +112,8 @@ type SatelliteWorkspaceProps = {
   ecostressStatus: 'loading'|'ready'|'no-data'|'unavailable'|'invalid-location'
   regionalEvents: RegionalEvent[]
   regionalStatus: RegionalEventStatus
+  regionalMatchedCount: number|null
+  regionalResponseAtQueryLimit: boolean
   smapCollection: NasaCollection | null
   climate: ClimateSnapshot
 }
@@ -224,7 +226,7 @@ function SatelliteWorkspace(props: SatelliteWorkspaceProps) {
         <div className="signal-card"><div className="signal-icon blue"><Waves size={15}/></div><div><b>Root-zone moisture</b><span>SMAP L4 · 9 km · model + satellite</span></div><span className="signal-status">MAP</span></div>
         <div className="signal-card"><div className="signal-icon ochre"><CloudSun size={15}/></div><div><b>Heat + water balance</b><span>POWER · daily + climatology</span></div><span className="signal-status">DATA</span></div>
         <div className="signal-takeaway"><span className="takeaway-kicker">WHAT THIS MEANS FOR YOUR ROTATION</span><p>{rainfallTakeaway}</p><span>Climate signal is a screening cue, not a field diagnosis.</span></div>
-        <RegionalEventsCard events={props.regionalEvents} status={props.regionalStatus}/>
+        <RegionalEventsCard events={props.regionalEvents} status={props.regionalStatus} matchedCount={props.regionalMatchedCount} responseAtQueryLimit={props.regionalResponseAtQueryLimit}/>
         <a className="source-link" href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noreferrer">NASA GIBS catalog <ArrowUpRight size={12}/></a>
         <a className="source-link" href="https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/VIIRS_NOAA21_Thermal_Anomalies_375m_All.json" target="_blank" rel="noreferrer">VIIRS active-fire layer metadata <ArrowUpRight size={12}/></a>
         <a className="source-link" href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noreferrer">EONET API docs <ArrowUpRight size={12}/></a>
@@ -425,6 +427,8 @@ function App() {
   const [advisorOutputMode, setAdvisorOutputMode] = useState<'ai'|'local'|null>(null)
   const [regionalEvents, setRegionalEvents] = useState<RegionalEvent[]>([])
   const [regionalStatus, setRegionalStatus] = useState<RegionalEventStatus>('loading')
+  const [regionalMatchedCount, setRegionalMatchedCount] = useState<number|null>(null)
+  const [regionalResponseAtQueryLimit, setRegionalResponseAtQueryLimit] = useState(false)
   const [smapCollection, setSmapCollection] = useState<NasaCollection|null>(null)
   const [hlsPointSample, setHlsPointSample] = useState<HlsPointSample|null>(null)
   const [hlsStatus, setHlsStatus] = useState<HlsStatus>('loading')
@@ -598,10 +602,10 @@ function App() {
   },[mapLayer])
   useEffect(() => {
     const coordinates=parseCoordinates(lat,lon)
-    if (!coordinates) {setRegionalEvents([]);setRegionalStatus('invalid-location');return}
-    setRegionalEvents([]);setRegionalStatus('loading')
+    if (!coordinates) {setRegionalEvents([]);setRegionalMatchedCount(null);setRegionalResponseAtQueryLimit(false);setRegionalStatus('invalid-location');return}
+    setRegionalEvents([]);setRegionalMatchedCount(null);setRegionalResponseAtQueryLimit(false);setRegionalStatus('loading')
     const controller=new AbortController()
-    const timer=window.setTimeout(()=>{fetchRegionalEvents(coordinates.latitude,coordinates.longitude,controller.signal).then(events=>{setRegionalEvents(events);setRegionalStatus('loaded')}).catch(()=>{if(!controller.signal.aborted){setRegionalEvents([]);setRegionalStatus('unavailable')}})},350)
+    const timer=window.setTimeout(()=>{fetchRegionalEvents(coordinates.latitude,coordinates.longitude,controller.signal).then(result=>{setRegionalEvents(result.events);setRegionalMatchedCount(result.matchedEventCountInResponse);setRegionalResponseAtQueryLimit(result.responseAtQueryLimit);setRegionalStatus('loaded')}).catch(()=>{if(!controller.signal.aborted){setRegionalEvents([]);setRegionalMatchedCount(null);setRegionalResponseAtQueryLimit(false);setRegionalStatus('unavailable')}})},350)
     return ()=>{window.clearTimeout(timer);controller.abort()}
   },[lat,lon])
   useEffect(() => {
@@ -720,7 +724,7 @@ function App() {
       ...(nexHorizon?.available ? [{id:'nasa-nex',label:'NASA NEX-GDDP-CMIP6 scenarios',url:'https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/',evidence:`0.25° cell threshold years: SSP2-4.5 ${nexHorizon.scenarios.find(item=>item.id==='ssp245')?.crossingYear ?? 'unavailable'}, SSP5-8.5 ${nexHorizon.scenarios.find(item=>item.id==='ssp585')?.crossingYear ?? 'unavailable'}; ${nexHorizon.models.join(' + ')} subset relative to ${nexHorizon.baseline}. Not a local forecast.`}] : []),
       ...(nisarCoverage?.available ? [{id:'nisar-cmr',label:'NISAR SME2 · CMR footprint metadata',url:'https://nisar-docs.asf.alaska.edu/sme2/',evidence:`CMR tile footprint date ${nisarCoverage.observedAt}; no soil-moisture pixel was sampled. Product is provisional.`}] : []),
       ...(ecostressCoverage?.available ? [{id:'ecostress-cmr',label:'NASA ECOSTRESS · CMR footprint metadata',url:'https://data.nasa.gov/dataset/ecostress-tiled-evaporative-stress-index-pt-jpl-instantaneous-l4-global-70-m-v003',evidence:`CMR tile footprint date ${ecostressCoverage.observedAt}; no ESI pixel was sampled. The product is an instantaneous model estimate.`}] : []),
-      ...(regionalStatus==="loaded" ? [{id:'nasa-eonet',label:'NASA EONET regional events',url:'https://eonet.gsfc.nasa.gov/docs/v3',evidence:`${regionalEvents.length} matching curated open-event record(s) in the broad search area over the prior 30 days; this is not a farm alert.`}] : []),
+      ...(regionalStatus==="loaded" ? [{id:'nasa-eonet',label:'NASA EONET regional events',url:'https://eonet.gsfc.nasa.gov/docs/v3',evidence:`${regionalMatchedCount ?? 0} matching curated open-event record(s) in the API response for the broad search area over the prior 30 days; up to 100 records are queried and only four are displayed.${regionalResponseAtQueryLimit?' The API response reached its 100-record limit, so the total may be higher.':''} This is not a farm alert.`}] : []),
       ...(pathway?.salinityFit ? [{id:'fao-salinity',label:'FAO crop salinity reference + coverage',url:'https://www.fao.org/4/Y4263E/y4263e0e.htm',evidence:`Farmer-entered ECe ${measuredECe} dS/m · ${pathway.salinityFit.coveragePct}% of selected crop phases have quantitative reference coverage · FieldShift screening score ${pathway.salinityFit.score}/100, not predicted yield.`}] : []),
     ]
   }
@@ -770,7 +774,7 @@ function App() {
           ? `NASA CMR lists a matching ECOSTRESS PT-JPL ESI v003 70 m tile footprint dated ${ecostressCoverage.observedAt}; this is archive metadata only, not a sampled ESI pixel. The product estimates instantaneous actual-to-potential ET and is not a field diagnosis; raster access requires Earthdata Login.`
           : 'No ECOSTRESS ESI pixel value is included; the archive footprint search has no match or is unavailable.'
         const mapNote = `NASA GIBS ${getGibsLayerId(mapLayer)} on ${mapObservationDate}: ${getMapLayerNote(mapLayer)}`
-        const eonetNote = regionalStatus === "loaded" ? "NASA EONET returned " + regionalEvents.length + " matching open event(s) in the broad search region over 30 days; curated regional context, not a farm alert." : "NASA EONET results unavailable or still loading; no event count is included."
+        const eonetNote = regionalStatus === "loaded" ? `NASA EONET returned ${regionalMatchedCount ?? 0} matching open-event record(s) in the broad search region over 30 days; query limit 100, with up to four displayed.${regionalResponseAtQueryLimit?' The response reached the limit, so the total may be higher.':''} Curated regional context, not a farm alert; zero results do not establish hazard absence.` : "NASA EONET results unavailable or still loading; no event count is included."
         setAdvisorAnswer(`The selected pathway is ${p?.name ?? 'unavailable'} (${sequence}) for a ${farmSystem === 'dryland' ? 'rainfed' : 'irrigated'} farm with ${soil.toLowerCase()} soil and ${water.toLowerCase()} water availability. Relative screening scores are water ${p?.values[0] ?? '-'}, diversity ${p?.values[1] ?? '-'}, and balance ${p?.values[2] ?? '-'}; these are rules-based heuristics, not yield or soil-health predictions. Regional evidence: ${p?.evidence ?? 'not available'}. ${climateNote} ${climateHistoryNote} ${soilNote} ${hlsNote} ${hlsStatus==='archive' ? `The HLS response is an archived snapshot verified ${TASHKENT_HLS_SNAPSHOT_VERIFIED_ON}; the current refresh did not return usable data.` : ''} ${hlsFieldNote} ${hlsCatalogNote} ${nisarNote} ${ecostressNote} ${eonetNote} ${mapNote}`)
         setAdvisorChecks([
           soilContext?.available ? 'Compare the regional SoilGrids backdrop with a representative field composite soil test, including laboratory ECe if salinity matters.' : 'Collect a representative soil sample and confirm texture, pH, organic carbon, and laboratory ECe where salinity is a concern.',
@@ -812,7 +816,8 @@ function App() {
         nisarArchiveGranuleId:nisarCoverage?.available?nisarCoverage.granuleId:null,
         ecostressArchiveObservationDate:ecostressCoverage?.available?ecostressCoverage.observedAt:null,
         ecostressArchiveGranuleId:ecostressCoverage?.available?ecostressCoverage.granuleId:null,
-        eonetOpenEventCount:regionalStatus==="loaded"?regionalEvents.length:null,
+        eonetOpenEventCount:regionalStatus==="loaded"?regionalMatchedCount:null,
+        eonetResponseAtQueryLimit:regionalStatus==="loaded"?regionalResponseAtQueryLimit:null,
         recentRainMm:live?Math.round(climate.rain):null,
         powerPairedValidDays:live?climate.validDays:null,
         powerPairedExpectedDays:live?climate.expectedDays:null,
@@ -962,7 +967,8 @@ function App() {
     lines.splice(lines.indexOf('## NASA GIBS imagery'), 0, ...ecostressSection)
     const eonetSection = [
       '## NASA EONET · broad-region event context',
-      `- Query result: ${regionalStatus === 'loaded' ? `${regionalEvents.length} matching open event(s) in the broad search region` : `unavailable (${regionalStatus})`}`,
+      `- Query result: ${regionalStatus === 'loaded' ? `${regionalMatchedCount ?? 0} matching open-event record(s) in the API response; ${regionalEvents.length} displayed of up to 4${regionalResponseAtQueryLimit ? '; response reached the 100-record API limit, so the total may be higher' : ''}` : `unavailable (${regionalStatus})`}`,
+      '- The API returns at most 100 records for this request; event totals beyond that cap are unknown.',
       '- The query covers curated open wildfire, severe-storm, drought, and flood event records over the prior 30 days.',
       '- Regional context only, not a field alert or hazard assessment; zero matches do not establish that hazards are absent.',
       '- NASA EONET v3 API: https://eonet.gsfc.nasa.gov/docs/v3',
@@ -1113,7 +1119,7 @@ function App() {
     })
     if(regionalStatus==='loaded') {
       features.push({type:'Feature',geometry:null,properties:{
-        featureType:'NASA EONET regional query summary',responseStatus:'loaded',returnedEventCount:regionalEvents.length,
+        featureType:'NASA EONET regional query summary',responseStatus:'loaded',matchedEventCountInResponse:regionalMatchedCount,displayedEventCount:regionalEvents.length,queryLimit:100,displayLimit:4,responseAtQueryLimit:regionalResponseAtQueryLimit,totalCountMayBeHigher:regionalResponseAtQueryLimit,
         searchScope:'Broad region around selected point; prior 30 days.',
         zeroResultsInterpretation:'A successful query with zero returned events does not establish that no hazard exists or that the farm is safe.',
         sourceUrl:'https://eonet.gsfc.nasa.gov/docs/v3',
@@ -1231,7 +1237,7 @@ function App() {
             <small>{advisorStatus==='ready'?'When submitted, your question and aggregate field context go to OpenAI. Exact coordinates are omitted and their values are redacted; leave other sensitive details out. API charges may apply. OpenAI may retain API content in abuse-monitoring logs for up to 30 days. Review the output with a local expert.':advisorStatus==='checking'?'The AI key, if configured, stays on the server.':''}{advisorStatus==='unconfigured'?'Generative AI is not configured; the offline brief remains available, and no question or coordinates are sent. Set OPENAI_API_KEY server-side to enable AI.':''}{advisorStatus==='unavailable'?'The AI endpoint is unavailable; the offline brief remains available without sending your question.':''}</small>
           </section>
         </section></div>
-        <SatelliteWorkspace mapLayer={mapLayer} setMapLayer={setMapLayer} mapPickMode={mapPickMode} setMapPickMode={setMapPickMode} fieldCoordinates={fieldCoordinates} selectMapLocation={selectMapLocation} gibsMonthDates={gibsMonthDates} gibsMonthIndex={gibsMonthIndex} setGibsMonthIndex={setGibsMonthIndex} gibsTimelineStatus={gibsTimelineStatus} mapObservationDate={mapObservationDate} gibsLayerDateStatus={gibsLayerDateStatus} hlsStatus={hlsStatus} hlsPointSample={hlsPointSample} fieldBoundary={fieldBoundary} hlsFieldSample={hlsFieldSample} hlsFieldStatus={hlsFieldStatus} onBoundaryChange={selectFieldBoundary} onSampleBoundary={sampleFieldBoundary} hlsCatalog={hlsCatalog} hlsCatalogStatus={hlsCatalogStatus} nexHorizon={nexHorizon} nexStatus={nexStatus} nisarCoverage={nisarCoverage} nisarStatus={nisarStatus} ecostressCoverage={ecostressCoverage} ecostressStatus={ecostressStatus} regionalEvents={regionalEvents} regionalStatus={regionalStatus} smapCollection={smapCollection} climate={climate}/>
+        <SatelliteWorkspace mapLayer={mapLayer} setMapLayer={setMapLayer} mapPickMode={mapPickMode} setMapPickMode={setMapPickMode} fieldCoordinates={fieldCoordinates} selectMapLocation={selectMapLocation} gibsMonthDates={gibsMonthDates} gibsMonthIndex={gibsMonthIndex} setGibsMonthIndex={setGibsMonthIndex} gibsTimelineStatus={gibsTimelineStatus} mapObservationDate={mapObservationDate} gibsLayerDateStatus={gibsLayerDateStatus} hlsStatus={hlsStatus} hlsPointSample={hlsPointSample} fieldBoundary={fieldBoundary} hlsFieldSample={hlsFieldSample} hlsFieldStatus={hlsFieldStatus} onBoundaryChange={selectFieldBoundary} onSampleBoundary={sampleFieldBoundary} hlsCatalog={hlsCatalog} hlsCatalogStatus={hlsCatalogStatus} nexHorizon={nexHorizon} nexStatus={nexStatus} nisarCoverage={nisarCoverage} nisarStatus={nisarStatus} ecostressCoverage={ecostressCoverage} ecostressStatus={ecostressStatus} regionalEvents={regionalEvents} regionalStatus={regionalStatus} regionalMatchedCount={regionalMatchedCount} regionalResponseAtQueryLimit={regionalResponseAtQueryLimit} smapCollection={smapCollection} climate={climate}/>
         <footer className="footer"><span>FIELD<span className="footer-dot">·</span>SHIFT <i>Built for resilient farms</i></span><span>*Days with under 1 mm precipitation <b>NASA EARTH OBSERVATIONS</b></span></footer>
       </div>
     </main>

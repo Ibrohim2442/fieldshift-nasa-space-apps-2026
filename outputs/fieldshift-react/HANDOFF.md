@@ -3,7 +3,16 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v41 (30 September 2026)
+## Latest verified state - v42 (30 September 2026)
+
+- NASA EONET count handling now distinguishes all valid matching event records in the API response from the four-item UI display. The client requests up to 100 records, reports when that cap is reached (the full total may be higher), and preserves a successful zero result as “no matches in this query,” never as hazard clearance. The advisor, downloaded brief, UI, and GeoJSON carry the same distinction.
+- NASA EONET v3 documentation defines `limit` as the number of events returned: https://eonet.gsfc.nasa.gov/docs/v3 . This supports the explicit 100-response cap disclosure.
+- TypeScript compilation and the Vite 6.4.3 production build passed with 1,645 modules. The new entry asset is `dist/assets/index-DaFnBV70.js` (214,780 bytes); existing CSS and map-vendor assets are retained. Build output is saved in `dist/`.
+- The project's `server/index.mjs` is running on port 4177 with the current `dist/` build and the app's `/api/*` handlers (advisor, HLS point/field sampling, NEX climate, SoilGrids, and POWER history). Startup logged `FieldShift listening on http://localhost:4177`; refresh the existing tab to load `assets/index-DaFnBV70.js`. Browser visual verification remains unavailable because the user's saved browser permission blocks this local page.
+- Team feedback is not available yet; pitch v13 remains the latest deck and no unsupported team preference has been assumed.
+- Checkpoint v42 is packaged and independently verified with its archive/sidecar digest, exact manifest paths, per-file hashes and sizes, required-artifact coverage, and forbidden-path checks. Verify it with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v42.mjs`.
+
+## Previous verified state - v41 (30 September 2026)
 
 - Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
 - Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-BQrgyHcf.js` (213,304 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation, updated Uzbek tour wording, the canola species-coverage correction, the standalone salinity interpretation in downloaded briefs, and explicit evidence-export statuses.
