@@ -21,7 +21,7 @@ pnpm dev
 
 Run the local behavior and mocked-load checks with `pnpm test:functional` and `pnpm test:load`. Current results and their limits are recorded in `FUNCTIONAL_VALIDATION_2026-10-01.md` and `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 
-For a production build, run `pnpm build`, then `pnpm start` to serve the application and its same-origin NASA data endpoints at `http://localhost:4175`. The default avoids colliding with Vite preview's port 4173. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in the server environment to enable the optional AI brief. The Vite development server exposes the same endpoint at `/api/advisor`. Keep the API key server-side; never use a `VITE_` key. OpenAI API usage may incur separate charges.
+For a production build, run `pnpm build`, then `pnpm start` to serve the application and its same-origin NASA data endpoints at `http://localhost:4175`. The default avoids colliding with Vite preview's port 4173. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in the server environment to enable the optional AI brief. The Vite development server exposes the same six same-origin API routes. Keep the API key server-side; never use a `VITE_` key. OpenAI API usage may incur separate charges.
 
 ## Production deployment
 

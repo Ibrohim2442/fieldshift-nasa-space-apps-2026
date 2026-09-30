@@ -9,6 +9,7 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 - FAO-56 ET₀ guards: plausible weather returns a finite estimate; invalid humidity, latitude, and missing data are rejected.
 - NASA GIBS metadata: NDVI product, tile matrix, requested/default dates, and VIIRS layer configuration.
 - API guards: invalid inputs return 400 and unsupported methods return 405 for POWER, SoilGrids, HLS point/field, and NEX routes. Advisor status does not require an OpenAI request.
+- Route parity: all six same-origin API paths are registered in both the production Node server and Vite development server; an ephemeral local Vite server returned the expected status for every route without contacting NASA.
 - Proxy handling: forwarded addresses are ignored by default; explicitly trusted hops use validated IP addresses.
 - Static deployment policy: `/healthz` GET/HEAD, static GET/HEAD, SPA fallback, missing-asset 404, encoded traversal rejection, method 405, HTML revalidation, fingerprinted asset caching, and baseline security headers.
 - The running local production server on port 4177 returned HTTP 200 for `/healthz` and `/`; both responses referenced the newly built CSS/JS assets.

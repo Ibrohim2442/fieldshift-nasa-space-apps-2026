@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { handleAdvisor } from './server/advisor.mjs'
 import { handleHlsSample } from './server/hls.mjs'
+import { handleHlsFieldSample } from './server/hls-field.mjs'
 import { handleNexClimateHorizon } from './server/nex.mjs'
 import { handleSoilGridsContext } from './server/soilgrids.mjs'
 import { handlePowerHistory } from './server/power-history.mjs'
@@ -14,6 +15,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), { name: 'fieldshift-api', configureServer(server) {
       server.middlewares.use('/api/advisor', (req, res) => { void handleAdvisor(req, res, advisorEnv) })
       server.middlewares.use('/api/hls-sample', (req, res) => { void handleHlsSample(req, res) })
+      server.middlewares.use('/api/hls-field-sample', (req, res) => { void handleHlsFieldSample(req, res) })
       server.middlewares.use('/api/nex-climate-horizon', (req, res) => { void handleNexClimateHorizon(req, res) })
       server.middlewares.use('/api/soilgrids-context', (req, res) => { void handleSoilGridsContext(req, res) })
       server.middlewares.use('/api/power-climate-history', (req, res) => { void handlePowerHistory(req, res) })

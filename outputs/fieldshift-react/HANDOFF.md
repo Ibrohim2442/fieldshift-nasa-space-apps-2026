@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v53 (1 October 2026)
+## Latest verified state - v54 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v54.zip` from the verified v53 archive. The package includes the complete app and previous NASA/pitch evidence, updated tests/docs, and the new Vite development route plus its TypeScript declaration. Its packager validates manifest hashes/sizes and forbidden secret/dependency paths and writes a SHA-256 sidecar; run `node work/fieldshift-pitch-v8-build/package_checkpoint_v54.mjs` to recreate it.
+- Source audit found Vite development mode had no `/api/hls-field-sample` mapping although production handled it. Added the missing middleware and declaration; the functionality suite now checks all six route registrations in both routers and sends local no-NASA requests through every Vite route. All expected statuses pass.
+- After that route fix, TypeScript + Vite production build passed; `pnpm test:functional` passed with zero external API calls; `pnpm test:load` passed with 1,000 mocked requests per endpoint and 32 maximum concurrent upstream fetches. The app remains served on port 4177.
+- The current feature set and mobile CSS improvements from v53 are preserved. No NASA data/scoring/export behavior changed.
+- Remaining staging gates are unchanged: clean frozen-lockfile install, browser visual/accessibility check, selected-host TLS/proxy/secrets validation, live low-volume API smoke checks, and multi-replica capacity testing.
+
+## Previous verified state - v53 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v53.zip` from the hash-verified v52 archive, preserving NASA research/evidence, pitch decks v3–v13, and the full React app. The packager reopens the archive, validates each manifest SHA-256 and size, checks the entry count, and rejects `.env`, `node_modules`, or `.git`; it also writes a SHA-256 sidecar. Recreate/verify with `node work/fieldshift-pitch-v8-build/package_checkpoint_v53.mjs`.
 - `pnpm build`, `pnpm test:functional`, `pnpm test:load`, and `node --check` for every server module passed after the CSS-only responsive update. The local production server on port 4177 returned HTTP 200 for `/healthz` and `/` and served the rebuilt bundle.

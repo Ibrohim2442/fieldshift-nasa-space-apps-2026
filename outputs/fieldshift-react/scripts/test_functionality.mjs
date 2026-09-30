@@ -159,6 +159,45 @@ assert.equal((await healthResponse('HEAD')).body, '')
 assert.equal((await healthResponse('POST')).status, 405)
 checks.push('Deployment HTTP behavior: /healthz GET/HEAD; HTML revalidation; fingerprinted asset immutable caching; SPA fallback; missing-asset 404; path traversal rejection; static method 405; security headers.')
 
+const routeNames = ['advisor', 'hls-sample', 'hls-field-sample', 'nex-climate-horizon', 'soilgrids-context', 'power-climate-history']
+const productionRouter = await fs.readFile(path.join(appRoot, 'server/index.mjs'), 'utf8')
+const devRouter = await fs.readFile(path.join(appRoot, 'vite.config.ts'), 'utf8')
+for (const name of routeNames) {
+  assert.ok(productionRouter.includes(`/api/${name}`), `Production server should dispatch /api/${name}`)
+  assert.ok(devRouter.includes(`/api/${name}`), `Vite development server should dispatch /api/${name}`)
+}
+checks.push('API route parity: all six same-origin API routes are registered in both production and Vite development servers.')
+
+const { createServer: createViteServer } = await import('vite')
+const devServer = await createViteServer({
+  configFile: path.join(appRoot, 'vite.config.ts'),
+  root: appRoot,
+  logLevel: 'silent',
+  server: { host: '127.0.0.1', port: 0, strictPort: true },
+})
+try {
+  await devServer.listen()
+  const address = devServer.httpServer?.address()
+  assert.ok(address && typeof address === 'object', 'Vite development server should bind an ephemeral local port')
+  const origin = `http://127.0.0.1:${address.port}`
+  const devRouteChecks = [
+    ['/api/advisor', 200],
+    ['/api/hls-sample?latitude=91&longitude=0', 400],
+    ['/api/hls-field-sample', 405],
+    ['/api/nex-climate-horizon?latitude=91&longitude=0', 400],
+    ['/api/soilgrids-context?latitude=91&longitude=0', 400],
+    ['/api/power-climate-history?latitude=91&longitude=0', 400],
+  ]
+  for (const [route, expected] of devRouteChecks) {
+    const response = await fetch(new URL(route, origin))
+    assert.equal(response.status, expected, `Vite dev route ${route} should return ${expected}, got ${response.status}`)
+    await response.arrayBuffer()
+  }
+} finally {
+  await devServer.close()
+}
+checks.push('Vite dev HTTP routing: every API endpoint returns its expected status for a local no-NASA smoke request.')
+
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')
 await fs.mkdir(reportDir, { recursive: true })
