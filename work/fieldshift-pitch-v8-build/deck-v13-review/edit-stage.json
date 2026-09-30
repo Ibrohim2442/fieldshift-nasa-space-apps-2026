@@ -1,0 +1,12 @@
+{
+  "candidatePath": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-09-28\\hullas-biza-jamoamiza-bilan-nasa-hacatonda\\work\\fieldshift-pitch-v8-build\\candidate-v13-chartfix.pptx",
+  "sourceSha256": "dab0d15ade42006a936cab0efac6ed8529552fb2715ba6549e4d89a23cc2dbb4",
+  "slideCount": 8,
+  "changedSlide": 5,
+  "unchangedSlides": [1, 2, 3, 4, 6, 7, 8],
+  "layoutGeometryUnchanged": true,
+  "visibleSourceLabel": "POWER MONTHLY · MERRA-2 · 2001-25",
+  "visibleMethodCaption": "POWER Monthly MERRA-2 (2001–25). Daily IMERG is a separate product. Linear fits describe the record.",
+  "speakerNoteCorrectionVerified": true,
+  "baselineSlides": "final-render-v12/slide-1.png through slide-8.png"
+}
