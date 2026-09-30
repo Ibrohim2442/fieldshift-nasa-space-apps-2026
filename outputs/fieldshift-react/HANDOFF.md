@@ -3,7 +3,14 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v46 (30 September 2026)
+## Latest verified state - v47 (30 September 2026)
+
+- Verified the live NASA Space Apps 2026 schedule and selected Field Shift challenge. The global event is 14–15 November; an official 2026 local-event guide says full challenge statements/resources release 28 October and instructs teams to develop the intended competition solution during the event, while allowing general preparation and tool/data exploration. Sources are linked in `NASA_DATA_ROADMAP.md`.
+- Because the team’s selected Local Event or Universal Event is not yet known, the current app/deck are explicitly treated as a research/presentation sandbox pending confirmation from the selected Local Lead about reuse of pre-event solution code. Do not present this existing app as developed during the event.
+- No app source or production build changed in v47. v46's unit-validated NASA POWER parser and production bundle remain current.
+- Checkpoint v47 records this event eligibility gate and is independently verified; run `node work/fieldshift-pitch-v8-build/verify_checkpoint_v47.mjs`.
+
+## Previous verified state - v46 (30 September 2026)
 
 - NASA POWER Daily API response was checked live for nine AG parameters at the Tashkent demo coordinate (1–3 August 2025): HTTP 200, API v2.10.0. All reported units matched expected metadata (`PRECTOTCORR` mm/day, temperature C, RH %, wind m/s, shortwave MJ/m^2/day, pressure kPa, GWETROOT 1); response source list and fill value are captured with the response.
 - The POWER parser now checks units before using each parameter. Missing/changed core rainfall or temperature units stop the summary; mismatched optional parameter units omit only that signal. Monthly comparisons are only used when the climatology response declares January 2001–December 2020.

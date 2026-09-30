@@ -1,14 +1,14 @@
-FieldShift portable checkpoint v46
+FieldShift portable checkpoint v47
 Created: 30 September 2026 (Asia/Tashkent)
 Extract at the workspace root; archive paths preserve the workspace tree.
-Contents: current React + TypeScript source and last saved production dist; explicit NASA POWER 2001-2020 climatology provenance and recent GPM IMERG versus MERRA-2 cross-product rainfall context; bilingual judge brief with 2026 criterion crosswalk, paired-day coverage cue, and NASA POWER recency guidance; pitch decks v3-v13; NASA HLS probes and saved raw point response; exact-pin HLS and POWER archive fallback implementations; null-safe NASA POWER processing with separate paired-day and complete ET0-input coverage plus a same-date rain-minus-ET0 balance; NASA GMAO-grounded GWETROOT relative-saturation interpretation with valid/expected-day reporting and an 80% monthly coverage guard shared by recent mean and matched climatology; NASA POWER parameter-unit validation with fail-closed core weather handling and a dated live API metadata capture; v12-v13 deck sources, same-date ET0 and MERRA-2 / IMERG note verification, finalization receipts, v11-v12 and v12-v13 same-renderer slide comparison evidence, and all v12-v13 slide renders; v15-v46 research, app, and pitch receipts; source chart workbooks. The minified production dist contains the audited cross-product rainfall caveat and the corrected advisor prompt; build receipt v33 records compiler, bundler, asset, and browser-access evidence.
+Contents: current React + TypeScript source and last saved production dist; explicit NASA POWER 2001-2020 climatology provenance and recent GPM IMERG versus MERRA-2 cross-product rainfall context; bilingual judge brief with 2026 criterion crosswalk, paired-day coverage cue, and NASA POWER recency guidance; pitch decks v3-v13; NASA HLS probes and saved raw point response; exact-pin HLS and POWER archive fallback implementations; null-safe NASA POWER processing with separate paired-day and complete ET0-input coverage plus a same-date rain-minus-ET0 balance; NASA GMAO-grounded GWETROOT relative-saturation interpretation with valid/expected-day reporting and an 80% monthly coverage guard shared by recent mean and matched climatology; NASA POWER parameter-unit validation with fail-closed core weather handling and a dated live API metadata capture; NASA Space Apps 2026 dates, challenge identity, and pre-event solution-development gate documented pending Local Lead confirmation; v12-v13 deck sources, same-date ET0 and MERRA-2 / IMERG note verification, finalization receipts, v11-v12 and v12-v13 same-renderer slide comparison evidence, and all v12-v13 slide renders; v15-v47 research, app, event-readiness, and pitch receipts; source chart workbooks. The minified production dist contains the audited cross-product rainfall caveat and the corrected advisor prompt; build receipt v33 records compiler, bundler, asset, and browser-access evidence.
 NASA HLS fallback: the original saved 29 September 2026 successful response for 41.300000, 69.240000, preserved intact (two paired point observations in four scenes; two no-pair scenes; zero request failures). It is a historical point snapshot, only shown after the live point request fails, and never used for field polygons or rotation scores. A successful live no-clear response remains no-clear.
 NASA POWER fallback: exact-pin 2001-2025 values rechecked at display precision against the direct NASA response captured 30 September 2026; the raw 325-period response (12 monthly plus annual period 13) and capture script are included. It is not current weather and is not used for other locations or rotation inputs.
 Direct Node fetch to the NASA POWER monthly endpoint returned HTTP 200 on 30 September; the prior local API 502 record describes only that earlier preview run and is not evidence of a NASA outage.
 Current minified production assets: index-C3PVDqlH.js (217,530 bytes), index-D3qofuTK.css (46,741 bytes), map-vendor-SUIWnIc-.js (297,428 bytes), map-vendor-CIGW-MKW.css (15,607 bytes).
 Excludes: .env files, node_modules, and .git metadata.
 Pitch deck v13 SHA-256: 72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100
-Archive file count including this manifest: 322
+Archive file count including this manifest: 326
 Per-file SHA-256, byte count, and archive path (manifest excludes its own self-hash):
 28130602fb9ff713cbc1d0ad3eb98ca7fd0ee019af8baa41de5d62f89ba89e1c  23906  outputs/FieldShift_Judge_Brief_UZ_EN.md
 f150a3bc3ca861973f9626e262b180538f5b251531ec203b2b8bf66e1b8768ac  2437379  outputs/FieldShift_NASA_Space_Apps_Pitch_v10.pptx
@@ -47,9 +47,9 @@ e0a0bde3ceae02f44b02b469640924220f8aef2a728b6e079ca21ad11e70b1bc  46741  outputs
 fcd9fbeec3e87013f776847f0e76395d4d7eba07d982964933a41bd07503e6fe  15607  outputs/fieldshift-react/dist/assets/map-vendor-CIGW-MKW.css
 711c25d941cb00211778913c4b4fea1dcad123184f259deda44abb17c9a39bcb  297428  outputs/fieldshift-react/dist/assets/map-vendor-SUIWnIc-.js
 5968d7d2c2c27097267a4442662c0cab241288a4abf957a471e7f83c3143e0ac  720  outputs/fieldshift-react/dist/index.html
-c4d8ebf52a135b777e122df4ef9288c2866ac1430ad5141245411a8949c2f2bf  42046  outputs/fieldshift-react/HANDOFF.md
+b1dfc477542d694fb7741f4fb9588d002450ff74ad7c344a9ebff5848d7134cd  43107  outputs/fieldshift-react/HANDOFF.md
 620d21238fbd1ff98e17ee7fc84bc98262fe04722b0ae0d159ad7e45f9aedc6e  465  outputs/fieldshift-react/index.html
-7a73363978bc7a70de4eb879e9ec78d9de9bd2e86833c35656f333634c213e91  44698  outputs/fieldshift-react/NASA_DATA_ROADMAP.md
+67842c6150695fe36b1181b6d947b379ea0c7ed965f7496c668d0ca5cace66fb  46844  outputs/fieldshift-react/NASA_DATA_ROADMAP.md
 c003b19ddc09581696835321742a1c0a0a17357441bdb4f103134659c0d2b50d  684  outputs/fieldshift-react/package.json
 98cb1cc8f9df6c3e02b6a3058949c6823fb36ef8f47086ea59144edee0e322f9  41669  outputs/fieldshift-react/pnpm-lock.yaml
 d6d0c24446d91ef762d37c6ba801bb516e65d7055aa9f8027fcd457409a97ce1  50  outputs/fieldshift-react/pnpm-workspace.yaml
@@ -141,6 +141,7 @@ c24e51e2c527937ee697229d2961a84d3279b8967ac5b5e11c7338ca34bbce46  1818  work/fie
 30f2cb2813d5922f67b94e7719df0919a7f5ed870252910a206662dee8da7684  1837  work/fieldshift-pitch-v8-build/2026-09-30-validation-v44.md
 fb997690c74d30d22d0b1aca43960b1acdbbb1b5cb70c4cd70f41a2b2f35198b  1705  work/fieldshift-pitch-v8-build/2026-09-30-validation-v45.md
 e9c4077858e4d1c461dede51dfae282c0f6bd73973739e95b54463550f501091  1590  work/fieldshift-pitch-v8-build/2026-09-30-validation-v46.md
+efe48d4c9f91fa998a45d808bceb986e53af13672abe7d10d6a87257b4d08c33  1379  work/fieldshift-pitch-v8-build/2026-09-30-validation-v47.md
 643b0f5f0dc1cdef649fae27c14333760c73e366292cd394066c345507255a24  2194  work/fieldshift-pitch-v8-build/2026-09-30-validation.md
 a7776c26ad6909d259d44b9f5d6c878e659e0dc6601092fd8742e994255a2cf6  2139  work/fieldshift-pitch-v8-build/capture_power_daily_units.mjs
 1d3e325b5f0cc67160c245165bfc1a7786920a4a712ce1781306ca72f2afeb9b  3194  work/fieldshift-pitch-v8-build/capture_power_monthly_demo.mjs
@@ -267,6 +268,7 @@ cb26982e56f7fdc1148d52969b43398fd5b04242476d66db8c6169c510ba0247  13003  work/fi
 94dbf930ed195366ca74e323b52930136db6637030b74df06bf11802e48813b3  13697  work/fieldshift-pitch-v8-build/package_checkpoint_v44.mjs
 5f8b6951f02e6a14a2f31d0d2af1fa6c694a9db60ebfdce44b85e6f080b4f534  13872  work/fieldshift-pitch-v8-build/package_checkpoint_v45.mjs
 bc2b199825160c9f4cc2f4b2a796cf8548a439c32875a865f86ecc7dac8bf95e  14198  work/fieldshift-pitch-v8-build/package_checkpoint_v46.mjs
+c04a5ec64caa4e0779a135f4ea97c647b96819cd0ef2eaa67e2dbaf7e63e3331  14476  work/fieldshift-pitch-v8-build/package_checkpoint_v47.mjs
 437f55e4bc3a294bdd2b372c5e8ce5c5c714e24a12570f0fc96d1239b25308bb  2423  work/fieldshift-pitch-v8-build/power-daily-units-capture-2026-09-30.json
 6231a45f978b39d9de6ba47fe21a745c8c4aa328034cc57f0ed95f9763f7a253  18813  work/fieldshift-pitch-v8-build/power-monthly-demo-capture-2026-09-30.json
 c1c49ad6d7fc4d4dab15f4c1b676830aaa4114962391cb558c37a0886a32f032  6038  work/fieldshift-pitch-v8-build/prepare_checkpoint_v30.mjs
@@ -286,6 +288,7 @@ e2bff2309bcc775068cc78e5bec16953ece3ccb1cf0b9066ac699d6c356bcfe5  4900  work/fie
 75116bf26475085990a53a6e390de56111e34c519856089bd4ebcf6bd47b7b5a  3802  work/fieldshift-pitch-v8-build/prepare_checkpoint_v44.mjs
 73c53b37796f0d553a2ee04a77e0e4b189e6033502cb6d147cee2234e707cae1  3716  work/fieldshift-pitch-v8-build/prepare_checkpoint_v45.mjs
 47b01db407e6d501dd809961626b133bb9a8c5d8ef8bae692a0458b46e5be883  4361  work/fieldshift-pitch-v8-build/prepare_checkpoint_v46.mjs
+31ce565159b31d5c8aa27be53eeecdcc76aba317fc4a62251c055a11b1efee2d  3549  work/fieldshift-pitch-v8-build/prepare_checkpoint_v47.mjs
 286da22c04471a21a71816438d39b1c31d9f6e3782de36bc30af6788014285ae  1013  work/fieldshift-pitch-v8-build/README.md
 a36321aa348500430bfb5db425f80a7d5d0c2a4ee817fb2531a7f86566bb8542  1009  work/fieldshift-pitch-v8-build/render_deck_v12.mjs
 bc85341dad9a86ad09520b22604bb30eadd1983d5ff69db697d6a20320c3b734  4758  work/fieldshift-pitch-v8-build/update_handoff_v30.mjs
@@ -322,6 +325,7 @@ bea2c493c0676846881e4196dabf5d8a66855747696449a946bd1471b1749a5e  11156  work/fi
 34d8df31724f7cfa11aafbfd638f815020af8aba12c8aa9f17a0f7e17c4fa935  12061  work/fieldshift-pitch-v8-build/verify_checkpoint_v44.mjs
 5f2ecb7106a366811bdf47b06767a888e530e85f86c3e43d6700499b99951455  12314  work/fieldshift-pitch-v8-build/verify_checkpoint_v45.mjs
 0e7026db5369677420f6cda7b51baff1583332af0c24e912735d1fd8274229b3  12711  work/fieldshift-pitch-v8-build/verify_checkpoint_v46.mjs
+072611591cba58429447a756ab7d1f0797c3c8c74bbb384e1b1ba3d88b34d661  12964  work/fieldshift-pitch-v8-build/verify_checkpoint_v47.mjs
 39b54d99dcf3e2b6d2aaff0ab64cd460c102f0f3e2f69eb12af6219cfca9f023  908  work/fieldshift-pitch-v8-build/verify_deck_render_v10.mjs
 9960060344bdca12050ed28ab8547404974eae97a0861f0f5e8dee04dc6f77a5  1005  work/fieldshift-pitch-v8-build/verify_deck_render_v11.mjs
 bbb6cc5ddc794b570b7870c42dbd4e90d95e21d53adf5f4e91d467ac1badf413  1086  work/fieldshift-pitch-v8-build/verify_deck_render_v12.mjs
