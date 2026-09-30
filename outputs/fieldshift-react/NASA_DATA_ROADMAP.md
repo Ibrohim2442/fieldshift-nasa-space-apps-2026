@@ -16,7 +16,7 @@ The current candidate rotation library is grounded in field studies from Karshi,
 
 ### Daily POWER paired-day coverage
 
-The recent daily climate panel requires paired, in-period UTC dates with nonnegative precipitation and a plausible mean temperature. It reports the paired count against calendar days and includes that coverage in the pathway's water-fit rationale, local evidence brief, AI context, and GeoJSON summary. The 300-valid-day availability guard remains a minimum-data check, not a completeness claim; coverage exposes missing dates above that floor. Coverage applies to the paired rain/mean-temperature series, not to completeness of every optional POWER parameter used for ET₀, VPD, solar, or heat calculations.
+The recent daily climate panel requires paired, in-period UTC dates with nonnegative precipitation and a plausible mean temperature. It reports the paired count against calendar days and includes that coverage in the pathway's water-fit rationale, local evidence brief, AI context, and GeoJSON summary. The 300-valid-day availability guard remains a minimum-data check, not a completeness claim; coverage exposes missing dates above that floor. Coverage applies to the paired rain/mean-temperature series, not to completeness of every optional POWER parameter used for ET₀, VPD, solar, or heat calculations. ET₀ now has a separate valid/candidate-day count. Its summary is withheld below 80% coverage; when available, the rain-minus-ET₀ balance sums rainfall and estimated ET₀ over exactly the same valid UTC dates, and the pathway deficit factor uses that same matched-date rainfall total. This prevents the mean ET₀ for a subset from being multiplied across a larger rain/temperature sample.
 
 ### Recent data versus climate-trend windows
 

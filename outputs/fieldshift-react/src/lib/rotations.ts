@@ -60,17 +60,21 @@ export function rankPathways(input: {
   water: WaterAvailability
   previousCrop: string
   horizon: number
-  precipitationMm: number
+  rainMatchedEt0Mm: number | null
   precipitationMinusEt0Mm: number | null
   heatDays: number | null
   precipitationValidDays: number
   precipitationExpectedDays: number
+  etoValidDays: number
+  etoCandidateDays: number
   salinityECe: number | null
 }) {
   const previousFamily = ({ Cotton:'Malvaceae', 'Winter wheat':'Poaceae', Maize:'Poaceae', Pulses:'Fabaceae' } as Record<string,string>)[input.previousCrop]
-  const et0Estimate = input.precipitationMinusEt0Mm === null ? null : input.precipitationMm - input.precipitationMinusEt0Mm
-  const aridity = et0Estimate && et0Estimate > 0
-    ? clamp((et0Estimate - input.precipitationMm) / et0Estimate, 0, 1)
+  const et0Estimate = input.precipitationMinusEt0Mm === null || input.rainMatchedEt0Mm === null
+    ? null
+    : input.rainMatchedEt0Mm - input.precipitationMinusEt0Mm
+  const aridity = et0Estimate && et0Estimate > 0 && input.rainMatchedEt0Mm !== null
+    ? clamp((et0Estimate - input.rainMatchedEt0Mm) / et0Estimate, 0, 1)
     : null
 
   const ranked = regionalRotationLibrary.filter(p => p.system === input.system).map(pathway => {
@@ -95,9 +99,9 @@ export function rankPathways(input: {
     const signed = (value: number) => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(1)}`
     const climateReason = aridity === null || et0Estimate === null
       ? 'NASA POWER rain–ET₀ deficit factor unavailable; baseline demand multiplier 3 is used.'
-      : `NASA POWER 12-month rain ${Math.round(input.precipitationMm)} mm vs estimated reference ET₀ ${Math.round(et0Estimate)} mm gives a ${Math.round(aridity * 100)}% deficit factor.`
+      : `On ${input.etoValidDays} matched UTC days with complete ET₀ inputs, NASA POWER rain totals ${Math.round(input.rainMatchedEt0Mm!)} mm vs estimated reference ET₀ ${Math.round(et0Estimate)} mm, giving a ${Math.round(aridity * 100)}% deficit factor.`
     const climateCoverage = input.precipitationExpectedDays > 0
-      ? `Rain and temperature were paired on ${input.precipitationValidDays}/${input.precipitationExpectedDays} expected UTC days (${Math.round(input.precipitationValidDays / input.precipitationExpectedDays * 100)}% coverage).`
+      ? `Rain and mean temperature were paired on ${input.precipitationValidDays}/${input.precipitationExpectedDays} expected UTC days (${Math.round(input.precipitationValidDays / input.precipitationExpectedDays * 100)}% coverage). Complete ET₀ inputs were available on ${input.etoValidDays}/${input.etoCandidateDays} of those paired days; the rain–ET₀ comparison uses only those matched dates${input.etoCandidateDays > 0 && input.etoValidDays < input.etoCandidateDays * 0.8 ? ' and is withheld below the 80% completeness threshold' : ''}.`
       : 'NASA POWER daily paired-day coverage is unavailable.'
     const heatReason = input.heatDays === null
       ? 'Heat context unavailable; heat penalty omitted.'

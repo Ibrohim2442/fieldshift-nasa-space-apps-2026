@@ -20,7 +20,10 @@ export type ClimateSnapshot = {
   gdd: number
   solar: number | null
   etoDaily: number | null
+  etoMatchedRainMm: number | null
   waterBalance: number | null
+  etoValidDays: number
+  etoCandidateDays: number
   baselineAvailable: boolean
   periodStart: string
   periodEnd: string
@@ -33,7 +36,8 @@ export const emptyClimate: ClimateSnapshot = {
   rain: 0, temp: 0, dry: 0, longestDrySpellDays: 0, monthly: [], rootWetness: null, rootWetnessNormal: null,
   rootWetnessMonth: '', normalRain: null, rainAnomaly: null,
   tempAnomaly: null, heatDays: null, vpd: null, gdd: 0, solar: null, etoDaily: null,
-  waterBalance: null, baselineAvailable: false, periodStart: '', periodEnd: '', validDays: 0, expectedDays: 0, dailyObservations: [],
+  etoMatchedRainMm: null, waterBalance: null, etoValidDays: 0, etoCandidateDays: 0,
+  baselineAvailable: false, periodStart: '', periodEnd: '', validDays: 0, expectedDays: 0, dailyObservations: [],
 }
 
 const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
@@ -144,10 +148,18 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   const validPressures=days.map(([date])=>pressure[date]).filter(value=>valid(value)&&value>0&&value<120)
   const meanPressure=validPressures.reduce((sum,value)=>sum+value,0)/Math.max(1,validPressures.length)
   const inferredElevation=44330*(1-Math.pow(meanPressure/101.3,1/5.255))
-  const et0Rows=days.map(([date])=>estimateReferenceEt0({
-    date,tempMean:temperature[date],tempMax:maximum[date],tempMin:minimum[date],relativeHumidity:humidity[date],wind2m:wind[date],solarRadiation:solar[date],surfacePressure:pressure[date],
-  },latitude,inferredElevation)).filter((value):value is number=>value!==null)
-  const etoDaily=et0Rows.length>=days.length*.8?et0Rows.reduce((sum,value)=>sum+value,0)/et0Rows.length:null
+  const et0Rows=days.flatMap(([date,precipitationMm])=>{
+    const et0Mm=estimateReferenceEt0({
+      date,tempMean:temperature[date],tempMax:maximum[date],tempMin:minimum[date],relativeHumidity:humidity[date],wind2m:wind[date],solarRadiation:solar[date],surfacePressure:pressure[date],
+    },latitude,inferredElevation)
+    return et0Mm===null?[]:[{precipitationMm,et0Mm}]
+  })
+  const etoValidDays=et0Rows.length
+  const etoCandidateDays=days.length
+  const etoCoverageSufficient=etoValidDays>=etoCandidateDays*.8
+  const etoDaily=etoCoverageSufficient?et0Rows.reduce((sum,row)=>sum+row.et0Mm,0)/etoValidDays:null
+  const etoMatchedRainMm=etoCoverageSufficient?et0Rows.reduce((sum,row)=>sum+row.precipitationMm,0):null
+  const waterBalance=etoCoverageSufficient?et0Rows.reduce((sum,row)=>sum+row.precipitationMm-row.et0Mm,0):null
   const vpdRows=days.map(([date])=>{
     const rh=humidity[date],temp=temperature[date]
     return valid(rh)&&rh>=0&&rh<=100?0.6108*Math.exp(17.27*temp/(temp+237.3))*(1-rh/100):null
@@ -169,7 +181,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     heatDays:heatRows.length>=days.length*.8?heatRows.filter(value=>value>=35).length:null,
     vpd:vpdRows.length>=days.length*.8?vpdRows.reduce((sum,value)=>sum+value,0)/vpdRows.length:null,gdd,
     solar:solarRows.length>=days.length*.8?solarRows.reduce((sum,value)=>sum+Math.max(0,value),0)/solarRows.length:null,
-    etoDaily,waterBalance:etoDaily===null?null:rain-etoDaily*days.length,baselineAvailable,
+    etoDaily,etoMatchedRainMm,waterBalance,etoValidDays,etoCandidateDays,baselineAvailable,
     periodStart:startKey,periodEnd:endKey,validDays:days.length,expectedDays,
     dailyObservations:days.filter(([date,precipitationMm])=>/^\d{8}$/.test(date)&&precipitationMm>=0&&temperature[date]>=-80&&temperature[date]<=65).map(([date,precipitationMm])=>({
       date:`${date.slice(0,4)}-${date.slice(4,6)}-${date.slice(6,8)}`,
