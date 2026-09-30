@@ -13,6 +13,12 @@ When the climate panel says NASA POWER data are ready, point to the paired rain-
 
 **O'zbekcha eslatma:** NASA POWER ma'lumoti tayyor bo'lsa, yog'in va o'rtacha harorat birga mavjud bo'lgan kunlar sonini ko'rsatamiz. Yetishmagan yoki shubhali qiymatlar nolga aylantirilmaydi; qamrov ko'rsatkichi faqat shu juft ko'rsatkichlarga tegishli. Ma'lumot kelmasa, iqlim qiymatini ko'rsatmaymiz.
 
+### Precipitation freshness cue
+
+NASA POWER's daily IMERG series can mix Late and Final Run values in its recent tail; NASA recommends ending precipitation climate-trend analysis about 3.5 months behind near-real-time. The demo's 12-month daily view is for recent-condition screening. Multi-year descriptive slopes come from the separate Monthly API. NASA gives a separate two-month trend cutoff for meteorological data. [NASA POWER source timing](https://power.larc.nasa.gov/docs/methodology/data/sources/)
+
+**O'zbekcha eslatma:** So'nggi IMERG yomg'in ma'lumotlari Late va Final Run qiymatlarini aralashtirishi mumkin. NASA yomg'in trendi uchun so'nggi taxminan 3.5 oyni chiqarishni tavsiya qiladi. Ilovadagi 12 oylik panel yaqindagi sharoitni ko'rib chiqish uchun; ko'p yillik trend alohida Monthly API dan olinadi.
+
 ## Judge-scorecard crosswalk
 
 The 2026 Field Shift challenge asks for a decision-support tool that joins NASA Earth observations with local soil information, crop characteristics, and farmer priorities. An official 2026 local-event page lists Impact, Creativity, Validity, Relevance, and Presentation as the five core criteria. The detailed judging document linked below is the 2025 guide; check the 2026 submission materials and your local-event instructions again when they are published. Use this table to rehearse the evidence, not to assume a score.

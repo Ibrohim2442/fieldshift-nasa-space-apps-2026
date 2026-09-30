@@ -12,6 +12,8 @@ FieldShift then compares research-informed crop sequences against the farmer's s
 
 The goal is to make NASA observations easier to discuss alongside field tests and local farming knowledge, while being clear about what each satellite pixel or climate grid can and cannot tell us.
 
+NASA's precipitation source documentation says recent daily IMERG can combine Late and Final Run values, and recommends a roughly 3.5-month cutoff when analyzing precipitation trends. Meteorological data have a different MERRA-2/GEOS-IT handoff and a roughly two-month trend cutoff. FieldShift therefore presents the latest 12 complete months as recent-condition screening and keeps multi-year retrospective trends in a separate POWER Monthly view. [NASA POWER source timing](https://power.larc.nasa.gov/docs/methodology/data/sources/)
+
 ## Live demo flow
 
 **30 September 2026 preview refresh:** The local HLS point and POWER-history routes both returned HTTP 502. This records a failure at the preview boundary, not proof that NASA services were down; no newer HLS pixel or POWER history was verified. Before the event, refresh the app and use its dates/status only after successful responses. If requests still fail, state which feed did not return and continue with only the date-labeled archive evidence.

@@ -14,6 +14,10 @@ The strongest judging story is not "we use every NASA API." NASA offers many ser
 
 The recent daily climate panel requires paired, in-period UTC dates with nonnegative precipitation and a plausible mean temperature. It reports the paired count against calendar days and includes that coverage in the pathway's water-fit rationale, local evidence brief, AI context, and GeoJSON summary. The 300-valid-day availability guard remains a minimum-data check, not a completeness claim; coverage exposes missing dates above that floor. Coverage applies to the paired rain/mean-temperature series, not to completeness of every optional POWER parameter used for ET₀, VPD, solar, or heat calculations.
 
+### Recent data versus climate-trend windows
+
+NASA POWER Daily precipitation is 0.1° IMERG and its recent UTC tail can contain a mixture of Late and Final Run data. NASA recommends ending precipitation trend analysis 3.5 months behind near-real-time. Meteorological parameters instead combine MERRA-2 with GEOS-IT near the current date, and NASA recommends ending meteorological trend analysis two months behind near-real-time. FieldShift's prior-12-complete-month daily view is a recent-condition screen, not a finalized climate trend; its longer descriptive slopes use the separate Monthly API. [NASA POWER data sources and latency guidance](https://power.larc.nasa.gov/docs/methodology/data/sources/)
+
 ## What the prototype currently connects
 
 | Source | Role in FieldShift | Honest interpretation |
