@@ -6,11 +6,12 @@
 - Work that cannot enter the bounded queue is rejected with HTTP 503 and `Retry-After: 2`; aborted waiting work is removed from the queue.
 - Added same-key upstream request coalescing to NASA POWER monthly history. Cached responses bypass the upstream per-IP limit, and simultaneous cold reads of one location share a single upstream response.
 - Rate-limit state now has a strict per-endpoint key cap and periodic expiry cleanup; cached POWER and SoilGrids reads do not consume the uncached-request budget.
+- Forwarded client addresses are ignored by default. An optional trusted-proxy hop count is available for firewalled deployments, with IPv4/IPv6 validation.
 - Configured Node's request/header/keep-alive timeouts and maximum header count for the deployment server.
 
 ## Automated checks
 
-`work/fieldshift-pitch-v8-build/test_load_resilience_2026-09-30.mjs` ran with all external calls replaced by a local synthetic `fetch` response. No NASA or OpenAI requests were made.
+`pnpm test:load` ran with all external calls replaced by a local synthetic `fetch` response. No NASA or OpenAI requests were made.
 
 - 1,000 simultaneous unique NASA POWER history reads: 1,000 × HTTP 200, peak mock upstream concurrency 32, 488 ms in this local run.
 - 1,000 simultaneous cold reads of the same coordinate: 1,000 × HTTP 200, exactly one mock upstream call.
@@ -20,6 +21,7 @@
 - `node --check` passed for every `server/*.mjs` module.
 - TypeScript project build passed.
 - Vite 6.4.3 production build passed (1,647 modules); map remains a deferred dynamic chunk.
+- Core behavior and API input/method checks are recorded in `FUNCTIONAL_VALIDATION_2026-09-30.md`.
 
 ## Operational scope
 

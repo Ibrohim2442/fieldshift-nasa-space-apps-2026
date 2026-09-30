@@ -202,4 +202,8 @@ Open `http://localhost:4178/#top`. Do not put NASA or AI credentials in frontend
 - Node request/header/keep-alive timeouts and header count are set explicitly.
 - `SERVER_LOAD_VALIDATION_2026-09-30.md` records the mocked 1,000-request results and deployment limitations. No live NASA or OpenAI endpoint was stress-tested.
 - Verification passed: all server modules `node --check`; TypeScript build; Vite production build; mocked tests for 1,000 unique POWER reads, 1,000 duplicate cold reads, 1,000 warm reads, 10,000 rate-limit keys, queue saturation, and cancellation.
+- Core functional checks passed for coordinates, rotation ranking/scoring, FAO-56 ET₀ validity, GIBS layer metadata, and API method/input guards; no external calls. See `FUNCTIONAL_VALIDATION_2026-09-30.md`.
 - The updated local server process is listening on port 4177. Production limits are per process; deployment still needs a platform/API gateway budget and multi-replica load validation.
+- Production static delivery now has `/healthz`, method/path handling, fingerprinted-asset caching, HTML revalidation, and security headers. `DEPLOYMENT_CHECKLIST.md` separates completed local checks from staging/release gates.
+- `FIELDSHIFT_TRUSTED_PROXY_HOPS` defaults to 0, so forwarded client-IP headers are ignored unless a firewalled, trusted proxy chain is explicitly configured.
+- Validation scripts now live in the app package and can be rerun with `pnpm test:functional` and `pnpm test:load`; both passed after the deployment-serving changes.

@@ -1,5 +1,5 @@
 import { fromArrayBuffer } from 'geotiff'
-import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
+import { consumeRateLimit, guardedFetch, requestClientKey, sendUpstreamCapacity } from './upstream-gate.mjs'
 
 const service = 'https://maps.isric.org/mapserv'
 const layers = [
@@ -18,7 +18,7 @@ function send(res, status, body) {
 }
 
 function limited(req) {
-  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 6, windowMs: 10 * 60_000, maxKeys: 500 })
+  return consumeRateLimit(requestWindows, requestClientKey(req), { limit: 6, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 function median(values) {

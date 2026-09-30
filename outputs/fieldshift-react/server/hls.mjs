@@ -1,4 +1,4 @@
-import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
+import { consumeRateLimit, guardedFetch, requestClientKey, sendUpstreamCapacity } from './upstream-gate.mjs'
 import { discoverHlsScenes, hlsServices } from './hls-scene-discovery.mjs'
 import { parseHlsPixelValue } from './hls-values.mjs'
 
@@ -17,7 +17,7 @@ function cacheResult(key, value) {
 }
 
 function limited(req) {
-  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 10, windowMs: 10 * 60_000, maxKeys: 500 })
+  return consumeRateLimit(requestWindows, requestClientKey(req), { limit: 10, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 async function requestIdentify(service, params, signal) {

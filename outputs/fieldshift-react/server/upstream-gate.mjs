@@ -1,3 +1,5 @@
+import { isIP } from 'node:net'
+
 const configured = (value, fallback, maximum) => {
   const parsed = Number(value)
   return Number.isInteger(parsed) && parsed > 0 ? Math.min(parsed, maximum) : fallback
@@ -5,6 +7,7 @@ const configured = (value, fallback, maximum) => {
 
 const maxConcurrent = configured(process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY, 32, 128)
 const maxQueued = configured(process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT, 2_048, 20_000)
+const trustedProxyHops = configured(process.env.FIELDSHIFT_TRUSTED_PROXY_HOPS, 0, 8)
 let active = 0
 const pending = []
 let rateLimitCalls = 0
@@ -24,6 +27,15 @@ export function consumeRateLimit(windows, address, { limit, windowMs, maxKeys = 
     }
   }
   return limited
+}
+
+export function requestClientKey(req) {
+  const socketAddress = req.socket?.remoteAddress || 'unknown'
+  if (!trustedProxyHops) return socketAddress
+  const forwarded = req.headers?.['x-forwarded-for']
+  if (typeof forwarded !== 'string') return socketAddress
+  const addresses = forwarded.split(',').map(value => value.trim()).filter(value => isIP(value) !== 0)
+  return addresses[Math.max(0, addresses.length - trustedProxyHops)] || socketAddress
 }
 
 export class UpstreamCapacityError extends Error {

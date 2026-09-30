@@ -6,7 +6,7 @@
     "statusCounts": {
       "200": 1000
     },
-    "elapsedMs": 488,
+    "elapsedMs": 443,
     "peakMockUpstreamRequests": 32,
     "configuredMaxConcurrent": 32,
     "warmCacheHits": 1000,

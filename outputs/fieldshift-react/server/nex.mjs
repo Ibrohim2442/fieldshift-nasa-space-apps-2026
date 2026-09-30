@@ -1,5 +1,5 @@
 import { fromArrayBuffer } from 'geotiff'
-import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
+import { consumeRateLimit, guardedFetch, requestClientKey, sendUpstreamCapacity } from './upstream-gate.mjs'
 
 const scenarios = [
   { id: 'ssp245', label: 'SSP2-4.5', url: 'https://nex-gddp-cmip6-cog.s3.us-west-2.amazonaws.com/crossing/tas_CrossingYear_CMIP6_ssp245.tif' },
@@ -13,7 +13,7 @@ const cacheTtlMs = 6 * 60 * 60_000
 const maxCacheEntries = 2_000
 
 function limited(req) {
-  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 10, windowMs: 10 * 60_000, maxKeys: 500 })
+  return consumeRateLimit(requestWindows, requestClientKey(req), { limit: 10, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 function abortError() {

@@ -3,8 +3,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const buildDir = path.dirname(fileURLToPath(import.meta.url))
-const appRoot = path.resolve(buildDir, '../../outputs/fieldshift-react')
+const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+const appRoot = path.resolve(scriptDir, '..')
 const nodeCount = 1_000
 let activeFetches = 0
 let peakFetches = 0
@@ -141,7 +141,9 @@ try {
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
     backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued },
   }
-  await fs.writeFile(path.join(buildDir, 'load-test-report-2026-09-30.json'), `${JSON.stringify(report, null, 2)}\n`)
+  const reportDir = path.join(appRoot, 'validation-results')
+  await fs.mkdir(reportDir, { recursive: true })
+  await fs.writeFile(path.join(reportDir, 'load-test-2026-09-30.json'), `${JSON.stringify(report, null, 2)}\n`)
   console.log(JSON.stringify(report, null, 2))
 } finally {
   globalThis.fetch = originalFetch

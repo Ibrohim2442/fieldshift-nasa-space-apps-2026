@@ -3,11 +3,16 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build --configLoader runner",
     "preview": "vite preview",
-    "start": "node --env-file-if-exists=.env server/index.mjs"
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "test:functional": "node scripts/test_functionality.mjs",
+    "test:load": "node scripts/test_load.mjs"
   },
   "dependencies": {
     "geotiff": "^3.0.5",

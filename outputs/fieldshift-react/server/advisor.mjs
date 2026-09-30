@@ -1,4 +1,4 @@
-import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
+import { consumeRateLimit, guardedFetch, requestClientKey, sendUpstreamCapacity } from './upstream-gate.mjs'
 
 const maxBodyBytes = 12_000
 const requestWindows = new Map()
@@ -49,7 +49,7 @@ const claimGroundingInstructions = `The output schema is authoritative and repla
 const hlsFieldSamplingInstructions = 'hlsFieldObservations are separate paired, cloud-screened NDVI and derived NDMI summaries across systematic sample sites inside a user-supplied boundary. They are sparse 30 m site samples, not a complete raster, area-weighted field mean, or valid-area percentage. Report their sample-site spread and valid-sample count only as supplied; do not infer crop health or stress causality.'
 
 function rateLimited(req) {
-  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 15, windowMs: 10 * 60_000, maxKeys: 1_000 })
+  return consumeRateLimit(requestWindows, requestClientKey(req), { limit: 15, windowMs: 10 * 60_000, maxKeys: 1_000 })
 }
 
 export async function handleAdvisor(req, res, environment = process.env) {

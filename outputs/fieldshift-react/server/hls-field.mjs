@@ -1,4 +1,4 @@
-import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
+import { consumeRateLimit, guardedFetch, requestClientKey, sendUpstreamCapacity } from './upstream-gate.mjs'
 import { discoverHlsScenes, hlsServices } from './hls-scene-discovery.mjs'
 import { parseHlsPixelValue } from './hls-values.mjs'
 
@@ -16,7 +16,7 @@ function send(res, status, body) {
 }
 
 function limited(req) {
-  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 5, windowMs: 10 * 60_000, maxKeys: 500 })
+  return consumeRateLimit(requestWindows, requestClientKey(req), { limit: 5, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 function readJson(req, limit = 12_000) {

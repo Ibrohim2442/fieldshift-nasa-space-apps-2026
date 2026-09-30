@@ -1,0 +1,166 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { PassThrough } from 'node:stream'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+const appRoot = path.resolve(scriptDir, '..')
+const ts = await import(pathToFileURL(path.join(appRoot, 'node_modules/typescript/lib/typescript.js')).href)
+const checks = []
+
+async function importTypeScript(relativePath) {
+  const source = await fs.readFile(path.join(appRoot, relativePath), 'utf8')
+  const { outputText, diagnostics } = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+    reportDiagnostics: true,
+  })
+  const errors = diagnostics.filter(item => item.category === ts.DiagnosticCategory.Error)
+  assert.deepEqual(errors, [], `${relativePath} should transpile without errors`)
+  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+}
+
+function responseCapture() {
+  const output = { status: 0, headers: {}, body: '' }
+  return {
+    output,
+    res: {
+      headersSent: false,
+      destroyed: false,
+      writableEnded: false,
+      writeHead(status, headers = {}) { output.status = status; output.headers = headers; this.headersSent = true },
+      end(body) { output.body = String(body); this.writableEnded = true },
+    },
+  }
+}
+
+async function routeStatus(handler, method, url = '/', extra = {}) {
+  const capture = responseCapture()
+  await handler({ method, url, socket: { remoteAddress: 'functionality-test' }, ...extra }, capture.res)
+  return { ...capture.output, body: JSON.parse(capture.output.body || 'null') }
+}
+
+const { parseCoordinates } = await importTypeScript('src/lib/coordinates.ts')
+assert.deepEqual(parseCoordinates('0', '0'), { latitude: 0, longitude: 0 })
+assert.deepEqual(parseCoordinates('-90', '180'), { latitude: -90, longitude: 180 })
+for (const point of [['', '0'], ['0', ''], ['91', '0'], ['0', '181'], ['NaN', '1'], ['Infinity', '1']]) {
+  assert.equal(parseCoordinates(...point), null, `Invalid coordinates must be rejected: ${point.join(',')}`)
+}
+checks.push('Coordinate parser: zero and geographic boundaries accepted; blank/out-of-range/non-finite rejected.')
+
+const { rankPathways } = await importTypeScript('src/lib/rotations.ts')
+const baseInput = {
+  system: 'dryland', priority: 'Save water', soil: 'Loam', water: 'Limited',
+  previousCrop: 'Cotton', horizon: 5, rainMatchedEt0Mm: 200, precipitationMinusEt0Mm: -100,
+  heatDays: 50, precipitationValidDays: 350, precipitationExpectedDays: 365,
+  etoValidDays: 300, etoCandidateDays: 350, salinityECe: 8,
+}
+const ranking = rankPathways(baseInput)
+assert.ok(ranking.length >= 3, 'Dryland rankings should retain multiple pathway alternatives')
+assert.ok(ranking.every(pathway => pathway.system === 'dryland' && pathway.values.length === 3 && pathway.values.every(score => score >= 30 && score <= 90)))
+assert.ok(ranking.every(pathway => pathway.scoreReasons?.length === 3))
+assert.ok(ranking.some(pathway => pathway.salinityFit?.coveragePct > 0), 'Measured ECe should produce covered salinity references for supported crops')
+for (const [priority, index] of [['Save water', 0], ['Build soil', 1], ['Avoid repeated families', 2]]) {
+  const sorted = rankPathways({ ...baseInput, priority })
+  assert.ok(sorted.every((pathway, position) => position === 0 || sorted[position - 1].values[index] >= pathway.values[index]), `${priority} must sort by its corresponding score`)
+}
+const unknownSalinity = rankPathways({ ...baseInput, priority: 'Manage salinity', salinityECe: null })
+assert.ok(unknownSalinity.every(pathway => pathway.salinityFit === null), 'Missing lab ECe must not produce a salinity score')
+checks.push('Rotation planner: alternatives, score bounds, score explanations, priority ordering, and missing-salinity behavior.')
+
+const { estimateReferenceEt0 } = await importTypeScript('src/lib/eto.ts')
+const weatherDay = { date: '20260701', tempMean: 25, tempMax: 33, tempMin: 17, relativeHumidity: 50, wind2m: 2, solarRadiation: 20, surfacePressure: 100 }
+const et0 = estimateReferenceEt0(weatherDay, 41.3, 450)
+assert.ok(Number.isFinite(et0) && et0 >= 0 && et0 < 20, `Plausible FAO-56 ET0 should be finite and bounded, got ${et0}`)
+assert.equal(estimateReferenceEt0({ ...weatherDay, relativeHumidity: 101 }, 41.3, 450), null)
+assert.equal(estimateReferenceEt0(weatherDay, 91, 450), null)
+assert.equal(estimateReferenceEt0({ ...weatherDay, tempMean: -999 }, 41.3, 450), null)
+checks.push('FAO-56 ET0: plausible-day calculation and invalid humidity, latitude, and missing-data guards.')
+
+const { getGibsLayerId, getGibsLayerConfig, getGibsObservationDate, getGibsTileMatrixSet } = await importTypeScript('src/lib/gibsLayers.ts')
+assert.equal(getGibsLayerId('ndvi'), 'MODIS_Terra_NDVI_8Day')
+assert.equal(getGibsTileMatrixSet('ndvi'), 'GoogleMapsCompatible_Level9')
+assert.equal(getGibsObservationDate('ndvi', '2026-09-01'), '2026-09-01')
+assert.equal(getGibsObservationDate('ndvi').length, 10)
+assert.ok(getGibsLayerConfig('fires-viirs').maxZoom > 0)
+checks.push('NASA GIBS layer catalog: NDVI product, matrix, explicit date, fallback date, and VIIRS configuration.')
+
+const routes = [
+  ['power history', 'server/power-history.mjs', 'handlePowerHistory', 'GET', '/?latitude=91&longitude=0', 400],
+  ['power history method', 'server/power-history.mjs', 'handlePowerHistory', 'POST', '/', 405],
+  ['SoilGrids', 'server/soilgrids.mjs', 'handleSoilGridsContext', 'GET', '/?latitude=91&longitude=0', 400],
+  ['SoilGrids method', 'server/soilgrids.mjs', 'handleSoilGridsContext', 'POST', '/', 405],
+  ['HLS point', 'server/hls.mjs', 'handleHlsSample', 'GET', '/?latitude=91&longitude=0', 400],
+  ['HLS point method', 'server/hls.mjs', 'handleHlsSample', 'POST', '/', 405],
+  ['HLS field method', 'server/hls-field.mjs', 'handleHlsFieldSample', 'GET', '/', 405],
+  ['NEX', 'server/nex.mjs', 'handleNexClimateHorizon', 'GET', '/?latitude=91&longitude=0', 400],
+  ['NEX method', 'server/nex.mjs', 'handleNexClimateHorizon', 'POST', '/', 405],
+]
+for (const [name, file, exportName, method, url, expectedStatus] of routes) {
+  const module = await import(pathToFileURL(path.join(appRoot, file)).href)
+  const response = await routeStatus(module[exportName], method, url)
+  assert.equal(response.status, expectedStatus, `${name} should return ${expectedStatus} for this invalid request`)
+}
+const advisor = await import(pathToFileURL(path.join(appRoot, 'server/advisor.mjs')).href)
+const advisorStatus = await routeStatus(advisor.handleAdvisor, 'GET', '/', { socket: { remoteAddress: 'advisor-test' } })
+assert.equal(advisorStatus.status, 200)
+assert.equal(advisorStatus.body.available, Boolean(process.env.OPENAI_API_KEY))
+checks.push('Server API input/method checks: expected 400/405 for invalid or unsupported POWER, SoilGrids, HLS, and NEX requests; advisor status responds without calling OpenAI.')
+
+const defaultGate = await import(pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href)
+assert.equal(defaultGate.requestClientKey({ socket: { remoteAddress: 'proxy-address' }, headers: { 'x-forwarded-for': '203.0.113.8' } }), 'proxy-address', 'Forwarded headers must be ignored by default')
+process.env.FIELDSHIFT_TRUSTED_PROXY_HOPS = '1'
+const trustedGate = await import(`${pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href}?trusted-proxy-test=1`)
+assert.equal(trustedGate.requestClientKey({ socket: { remoteAddress: 'proxy-address' }, headers: { 'x-forwarded-for': '203.0.113.8, 198.51.100.12' } }), '198.51.100.12')
+assert.equal(trustedGate.requestClientKey({ socket: { remoteAddress: 'proxy-address' }, headers: { 'x-forwarded-for': 'not-an-ip' } }), 'proxy-address')
+checks.push('Proxy identity: X-Forwarded-For is ignored by default; configured trusted hop selects a valid address and invalid forwarding falls back to the socket.')
+
+const { handleStatic } = await import(pathToFileURL(path.join(appRoot, 'server/static.mjs')).href)
+const { handleHealthCheck } = await import(pathToFileURL(path.join(appRoot, 'server/http-policy.mjs')).href)
+async function staticResponse(method, pathname) {
+  const res = new PassThrough()
+  const output = { status: 0, headers: {}, body: Buffer.alloc(0) }
+  const chunks = []
+  res.writeHead = (status, headers = {}) => { output.status = status; output.headers = headers; res.headersSent = true }
+  res.on('data', chunk => chunks.push(chunk))
+  const finished = new Promise((resolve, reject) => { res.once('finish', resolve); res.once('error', reject) })
+  await handleStatic({ method }, res, pathname, path.join(appRoot, 'dist'))
+  await finished
+  output.body = Buffer.concat(chunks)
+  return output
+}
+async function healthResponse(method) {
+  const capture = responseCapture()
+  handleHealthCheck({ method }, capture.res)
+  return capture.output
+}
+const rootPage = await staticResponse('GET', '/')
+assert.equal(rootPage.status, 200)
+assert.equal(rootPage.headers['Cache-Control'], 'no-cache')
+assert.equal(rootPage.headers['X-Frame-Options'], 'DENY')
+const assetName = (await fs.readdir(path.join(appRoot, 'dist/assets'))).find(name => /^index-.+\.js$/.test(name))
+assert.ok(assetName)
+const asset = await staticResponse('GET', `/assets/${assetName}`)
+assert.equal(asset.status, 200)
+assert.match(asset.headers['Cache-Control'], /immutable/)
+assert.match(asset.headers['Content-Type'], /javascript/)
+assert.ok(asset.body.length > 1_000)
+const head = await staticResponse('HEAD', `/assets/${assetName}`)
+assert.equal(head.status, 200)
+assert.equal(head.body.length, 0)
+assert.equal((await staticResponse('GET', '/planner')).status, 200)
+assert.equal((await staticResponse('GET', '/assets/not-built.js')).status, 404)
+assert.equal((await staticResponse('GET', '/%2e%2e%2f.env')).status, 404)
+assert.equal((await staticResponse('POST', '/')).status, 405)
+const healthy = await healthResponse('GET')
+assert.equal(healthy.status, 200)
+assert.deepEqual(JSON.parse(healthy.body), { status: 'ok' })
+assert.equal((await healthResponse('HEAD')).body, '')
+assert.equal((await healthResponse('POST')).status, 405)
+checks.push('Deployment HTTP behavior: /healthz GET/HEAD; HTML revalidation; fingerprinted asset immutable caching; SPA fallback; missing-asset 404; path traversal rejection; static method 405; security headers.')
+
+const report = { date: '2026-09-30', externalNetworkCalls: 0, checks }
+const reportDir = path.join(appRoot, 'validation-results')
+await fs.mkdir(reportDir, { recursive: true })
+await fs.writeFile(path.join(reportDir, 'core-functionality-2026-09-30.json'), `${JSON.stringify(report, null, 2)}\n`)
+console.log(JSON.stringify(report, null, 2))

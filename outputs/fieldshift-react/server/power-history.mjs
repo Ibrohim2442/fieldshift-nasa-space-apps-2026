@@ -1,4 +1,4 @@
-import { coalescedFetch, consumeRateLimit, sendUpstreamCapacity } from './upstream-gate.mjs'
+import { coalescedFetch, consumeRateLimit, requestClientKey, sendUpstreamCapacity } from './upstream-gate.mjs'
 
 const firstYear = 2001
 const precipitationBaselineStartYear = 2001
@@ -82,7 +82,7 @@ function reviewPrecipitation(years) {
 }
 
 function limited(req) {
-  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 30, windowMs: 10 * 60_000, maxKeys: 1_000 })
+  return consumeRateLimit(requestWindows, requestClientKey(req), { limit: 30, windowMs: 10 * 60_000, maxKeys: 1_000 })
 }
 
 export async function handlePowerHistory(req, res) {
