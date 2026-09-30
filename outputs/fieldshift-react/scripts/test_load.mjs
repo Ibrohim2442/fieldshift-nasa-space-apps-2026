@@ -224,6 +224,14 @@ try {
   assert.deepEqual(await Promise.all(streamingResponses.map(response => response.text())), ['okay', 'okay'])
   assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 })
 
+  const abortDuringBody = new AbortController()
+  globalThis.fetch = async () => new Response(new ReadableStream({ start(controller) { delayedBodies.push(controller) } }), { status: 200 })
+  const abortingStream = isolatedGate.guardedFetch('https://mock.invalid/abort-body', { signal: abortDuringBody.signal })
+  await waitFor(() => delayedBodies.length === 4, 'abort test response body')
+  abortDuringBody.abort(new DOMException('Synthetic stream cancellation.', 'AbortError'))
+  await assert.rejects(abortingStream, error => error.name === 'AbortError')
+  assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 }, 'Aborting a streaming response must cancel its reader and release the slot')
+
   globalThis.fetch = async () => new Response('12345', { status: 200 })
   await assert.rejects(isolatedGate.guardedFetch('https://mock.invalid/too-large'), error => error.code === 'FIELDSHIFT_UPSTREAM_RESPONSE_TOO_LARGE')
   assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 }, 'Oversized bodies must release their gate slot')
@@ -244,7 +252,7 @@ try {
     },
     proxiedServiceOutageLoad: { perEndpointRequests: nodeCount, allExternalResponsesMockedAs503: true, maxConfiguredUpstreamConcurrency: upstreamGateSnapshot().maxConcurrent, soilGrids: soilGridLoad, hlsPoint: hlsPointLoad, hlsField: hlsFieldLoad, nex: nexLoad },
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
-    backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued, streamingResponsesHoldConcurrencyPermitsUntilDrained: true, streamingResponseChecks: streaming.length, maxResponseBytes: 4, oversizedResponseRejected: true },
+    backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued, streamingResponsesHoldConcurrencyPermitsUntilDrained: true, streamingResponseChecks: streaming.length, streamingAbortReleasesPermit: true, maxResponseBytes: 4, oversizedResponseRejected: true },
   }
   const reportDir = path.join(appRoot, 'validation-results')
   await fs.mkdir(reportDir, { recursive: true })

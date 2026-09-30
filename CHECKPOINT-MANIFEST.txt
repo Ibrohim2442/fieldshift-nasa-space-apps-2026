@@ -1,8 +1,8 @@
-FieldShift portable checkpoint v55
+FieldShift portable checkpoint v56
 Created: 1 October 2026 (Asia/Tashkent)
 Extract at the workspace root; archive paths preserve the workspace tree.
-Preserves checkpoint v54 NASA evidence, pitch decks v3-v13, and all existing application features. Adds bounded upstream response-body buffering under concurrency permits, a configurable 2 MB default/16 MB maximum body cap, coordinate guards, bounded HLS-field cache coverage, updated deployment docs, and fresh clean-install/build/functional/load validation. Mocked tests cover 1,000 concurrent request batches, queue saturation, slow streaming bodies, oversized responses, and cache coalescing. No NASA or OpenAI requests were made by tests.
-File count (excluding this manifest): 366
+Preserves checkpoint v55 NASA evidence, pitch decks v3-v13, and all existing application features. Adds final mocked verification that aborting during a streaming response cancels the reader and releases the upstream permit. Mocked tests cover 1,000 concurrent request batches, queue saturation, slow streaming bodies, aborts, oversized responses, and cache coalescing. No NASA or OpenAI requests were made by tests.
+File count (excluding this manifest): 367
 SHA-256  SIZE  PATH
 28130602fb9ff713cbc1d0ad3eb98ca7fd0ee019af8baa41de5d62f89ba89e1c 23906 outputs/FieldShift_Judge_Brief_UZ_EN.md
 f150a3bc3ca861973f9626e262b180538f5b251531ec203b2b8bf66e1b8768ac 2437379 outputs/FieldShift_NASA_Space_Apps_Pitch_v10.pptx
@@ -56,7 +56,7 @@ ffc94a265cde02ad2e304df26b9ae16d9082e690a5c6880ced529ac79d8265d7 2171 outputs/fi
 66cec3e83e923a1605cbbd21795be3be54317a4431c7e41630c5e7f0f77e93a4 720 outputs/fieldshift-react/dist/index.html
 5030b1c50f8c29f80dbc107fa7118ffb42eafb89db500de47f1d1c6935b95d60 1940 outputs/fieldshift-react/FUNCTIONAL_VALIDATION_2026-09-30.md
 975208ecc39bcaf27a9df56409dc452a6a90a8d8f75bb44846dded006b334ba2 2646 outputs/fieldshift-react/FUNCTIONAL_VALIDATION_2026-10-01.md
-50548f85a0a7f950f470b9cf839592612efeb3f317661afc6a4599bcca8eefef 52661 outputs/fieldshift-react/HANDOFF.md
+c1121a341146c5bd77395544982694a8943120ff8d6ef241df582346bfde8f16 53631 outputs/fieldshift-react/HANDOFF.md
 620d21238fbd1ff98e17ee7fc84bc98262fe04722b0ae0d159ad7e45f9aedc6e 465 outputs/fieldshift-react/index.html
 c1d63d3621ed062309d1944e3a2df145b99f7ae909737dafcdcbdd9bc0d54904 1550 outputs/fieldshift-react/MAP_STARTUP_VALIDATION_2026-09-30.md
 b160990d0654136d36a5dcc5bb854174142ec38cabf11053dcbd469d01860cf1 47129 outputs/fieldshift-react/NASA_DATA_ROADMAP.md
@@ -67,9 +67,9 @@ aeb3e5484185bc4da90e1584b8f05a73c267e114fec01a47ca6a2a169a8e38bb 20692 outputs/f
 2349d6c2214e249a5efd52a3796af5f3f2d59fb6565eaa6b8bb6803d0c83fd14 38359 outputs/fieldshift-react/README.md
 08312393915c0662fccc6605c00416e92296b94fa847a5b0172dc0ec5dad71d9 6800 outputs/fieldshift-react/ROTATION_EVIDENCE_AUDIT.md
 3bc7cb7315b4536c4ee6240fa1f61ba7d92a7cdd778ad02d3918a7bd242328d0 15329 outputs/fieldshift-react/scripts/test_functionality.mjs
-e882f29dd55d630bae65565d8dfb45afc89686742a25c98fe0188eca07fcb6af 14815 outputs/fieldshift-react/scripts/test_load.mjs
+163e1f1753c21aa265c87f322a01b766a14345bd8c549e748175019fdf53c7fc 15599 outputs/fieldshift-react/scripts/test_load.mjs
 779d6982849a0b9cc08ec256a23249ea29ba3966613db944edbdff916233f570 2793 outputs/fieldshift-react/SERVER_LOAD_VALIDATION_2026-09-30.md
-ce230f2e8c5b54efed35d2ef14b46f32d2e1ea915a8c6ab8b927a1bcb3652eab 2313 outputs/fieldshift-react/SERVER_LOAD_VALIDATION_2026-10-01.md
+f7863277fa9092db83471c28893abefc8b992f509e2e7d53aa39389014f63ad3 2427 outputs/fieldshift-react/SERVER_LOAD_VALIDATION_2026-10-01.md
 d37acdf4285db916d2e9e343790fa1971705a7617a13ecdf6e4084274a59e57d 203 outputs/fieldshift-react/server/advisor.d.mts
 74bf1ac697399e932408edb3a3ca9044ae592eccb9f57762284f94a91089ea9f 29980 outputs/fieldshift-react/server/advisor.mjs
 852687e7bc07a9166c27b3049b68205e2e37c8a8617ec5770c8ec00f3035f105 160 outputs/fieldshift-react/server/hls-field.d.mts
@@ -123,7 +123,7 @@ a6c1cc6f56011fb112fed5543a2b2b646fda4f607dafffd44fb478a7580166fb 7549 outputs/fi
 d85384bffc4851b1e35d4ac0a4c8f34e7df60d131d247d16ac7a8d4c71848744 1051 outputs/fieldshift-react/validation-results/core-functionality-2026-09-30.json
 edb50de9cc8509a58da94072b3c2e246a7e7402dbb10e040b1e1cf62bc56ef4b 1442 outputs/fieldshift-react/validation-results/core-functionality-2026-10-01.json
 10542c3646e0732c487e3b65212cf0125f3dffb6619f8bbc70cc5d437960ed7c 1795 outputs/fieldshift-react/validation-results/load-test-2026-09-30.json
-19b62530114246c67cc3349ace8d7362cdf76b4e5914067813b180870148e8a5 1959 outputs/fieldshift-react/validation-results/load-test-2026-10-01.json
+36ef08dc487aa667083ff859478baea58a2ef177c1793b4a696299038fb425b2 2002 outputs/fieldshift-react/validation-results/load-test-2026-10-01.json
 39908bc26f33cdb2b63647a7264cd69c6f2f33cacac3f2102a77c3058f1bacdf 1725 outputs/fieldshift-react/vite.config.ts
 f556714c6073e762115247fc4c4e0b69615207192715dc047a17583d674e0137 802 work/fieldshift-pitch-v4-build/hls-snapshot-41.3-69.24.json
 f9e0a04eea2c9b202489cc932978ce002cb6b4ae1a7989490d32bb5b33caec8f 3598 work/fieldshift-pitch-v7-build/appeears_hls_metadata_probe.mjs
@@ -302,6 +302,7 @@ ffe5eb2e1058c7d8fd0333fa9d37be774bd4442fcb0f42dfdeb5ff56dcb0dd30 4621 work/field
 8f1846773ad06e53bc12e312dbbb9d4c306eb6f67a5682437059bb66acf184e7 4654 work/fieldshift-pitch-v8-build/package_checkpoint_v53.mjs
 2dddd79a935a904d6363d93f3b4122774484f1e68c6e75a6f8ae126079d7d2df 4663 work/fieldshift-pitch-v8-build/package_checkpoint_v54.mjs
 aa7b9fbde8f4e8d878bbf21112bea49370217f26360dfb5ac48dc1414ec1c565 4711 work/fieldshift-pitch-v8-build/package_checkpoint_v55.mjs
+89f25265a1ac97008ce5f6a8063e5c367d90157ae6d51248831bb1d29e020451 4584 work/fieldshift-pitch-v8-build/package_checkpoint_v56.mjs
 437f55e4bc3a294bdd2b372c5e8ce5c5c714e24a12570f0fc96d1239b25308bb 2423 work/fieldshift-pitch-v8-build/power-daily-units-capture-2026-09-30.json
 6231a45f978b39d9de6ba47fe21a745c8c4aa328034cc57f0ed95f9763f7a253 18813 work/fieldshift-pitch-v8-build/power-monthly-demo-capture-2026-09-30.json
 c1c49ad6d7fc4d4dab15f4c1b676830aaa4114962391cb558c37a0886a32f032 6038 work/fieldshift-pitch-v8-build/prepare_checkpoint_v30.mjs

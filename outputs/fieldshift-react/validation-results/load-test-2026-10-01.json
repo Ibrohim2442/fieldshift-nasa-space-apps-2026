@@ -6,7 +6,7 @@
     "statusCounts": {
       "200": 1000
     },
-    "elapsedMs": 370,
+    "elapsedMs": 335,
     "peakMockUpstreamRequests": 32,
     "configuredMaxConcurrent": 32,
     "warmCacheHits": 1000,
@@ -24,7 +24,7 @@
         "502": 694,
         "503": 306
       },
-      "elapsedMs": 948,
+      "elapsedMs": 990,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -34,7 +34,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 980,
+      "elapsedMs": 1031,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -44,7 +44,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 1035,
+      "elapsedMs": 1083,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -72,6 +72,7 @@
     "abortedQueueEntriesRemoved": 1,
     "streamingResponsesHoldConcurrencyPermitsUntilDrained": true,
     "streamingResponseChecks": 3,
+    "streamingAbortReleasesPermit": true,
     "maxResponseBytes": 4,
     "oversizedResponseRejected": true
   }

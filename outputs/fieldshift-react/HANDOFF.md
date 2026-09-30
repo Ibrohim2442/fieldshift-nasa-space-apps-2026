@@ -3,12 +3,18 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v55 (1 October 2026)
+## Latest verified state - v56 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v56.zip` from hash-verified v55. v56 adds the final streaming-abort load check and refreshed report; the v55 implementation and prior NASA/pitch evidence are preserved.
+- `pnpm test:load` passed after adding a held-open body cancellation check: aborting during upstream streaming cancels the reader and releases the concurrency permit. The same run rechecked 1,000 POWER reads (all 200, peak 32), 1,000 mocked outage requests per SoilGrids/HLS point/HLS field/NEX route, response-size rejection, queue saturation, and bounded cache/rate-limit behavior.
+- No runtime feature changes were made after v55; the updated test and report are recorded in v56. Browser visual/accessibility review, live low-volume API smoke checks, chosen-host TLS/proxy/secrets checks, and multi-replica capacity remain deployment gates.
+
+## Previous verified state - v55 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v55.zip` from hash-verified v54. The new archive adds the bounded upstream response-body implementation, current functional/load reports, updated deployment settings, and this handoff. See the v55 packager under `work/fieldshift-pitch-v8-build` for reproducible packaging and integrity checks.
 - Upstream concurrency permits now remain held until each response body is fully buffered, with a 2,000,000-byte default cap per response (configurable to 16,000,000). This prevents an apparently idle fetch slot from allowing unlimited response streams; it does not remove NASA data paths or frontend features.
 - Functional suite passed with zero external API calls. It now covers missing/blank HLS and NEX coordinates plus bounded LRU behavior for successful no-scene field searches. All server modules passed syntax checks.
-- Mocked load suite passed: 1,000 unique POWER requests all returned 200; duplicate cache misses shared one upstream call; 1,000 outage requests per SoilGrids, HLS point, HLS field, and NEX route remained bounded; streaming bodies retained permits; oversized bodies were rejected; rate-limit keys and queue stayed bounded. No NASA/OpenAI requests were made.
+- Mocked load suite passed: 1,000 unique POWER requests all returned 200; duplicate cache misses shared one upstream call; 1,000 outage requests per SoilGrids, HLS point, HLS field, and NEX route remained bounded; streaming bodies retained permits; oversized bodies were rejected; rate-limit keys and queue stayed bounded. No NASA/OpenAI requests were made. A follow-up v56 run also verifies abort during streaming.
 - Fresh source-only install passed with `pnpm install --frozen-lockfile --offline`, then build, functional tests, and load tests all passed from that clean copy.
 - Responsive fixes preserve the full feature set: mobile GeoJSON export remains visible, Rotation Planner navigation scrolls to the planner, form focus remains visible, and the station CSV chooser works with keyboard focus. Browser visual/accessibility review has not been performed.
 - Remaining staging gates: browser visual/accessibility check, selected-host TLS/proxy/secrets validation, small live API smoke checks, and multi-replica capacity testing. Do not stress-test public NASA services.
