@@ -12,12 +12,14 @@ For the bilingual judge brief and evidence-safe answers, see [FieldShift_Judge_B
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22.12+.
+Requires Node.js 22.9+.
 
 ```sh
 pnpm install
 pnpm dev
 ```
+
+Run the local behavior and mocked-load checks with `pnpm test:functional` and `pnpm test:load`. Current results and their limits are recorded in `FUNCTIONAL_VALIDATION_2026-10-01.md` and `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 
 For a production build, run `pnpm build`, then `pnpm start` to serve the application and its same-origin NASA data endpoints at `http://localhost:4175`. The default avoids colliding with Vite preview's port 4173. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in the server environment to enable the optional AI brief. The Vite development server exposes the same endpoint at `/api/advisor`. Keep the API key server-side; never use a `VITE_` key. OpenAI API usage may incur separate charges.
 
@@ -28,7 +30,6 @@ For a production build, run `pnpm build`, then `pnpm start` to serve the applica
 - Serve behind an HTTPS-terminating reverse proxy or hosting platform. Configure its global/IP rate limits, request compression, and health check at `/healthz`. FieldShift sets application security headers and cache policy for hashed assets; the hosting layer should add HSTS only when HTTPS is enforced.
 - `FIELDSHIFT_UPSTREAM_CONCURRENCY` (default 32; max 128) and `FIELDSHIFT_UPSTREAM_QUEUE_LIMIT` (default 2,048; max 20,000) bound each Node process. Queue saturation returns 503 with `Retry-After: 2`; uncached endpoints retain their existing per-network limits. These are process-local controls: multi-replica deployments need a platform-wide upstream budget/rate limit, and can make independent NASA calls from each replica.
 - Browser clients still use several public NASA APIs directly (for example imagery, event context, and daily POWER data); this server-side gate covers the Node proxy routes only. Before public high-traffic launch, validate those services' terms/capacity and consider a cache/CDN or same-origin proxy where NASA policies permit. Do not stress-test NASA endpoints.
-- Per-network limits use the direct socket address by default. Set `FIELDSHIFT_TRUSTED_PROXY_HOPS` only when the origin is firewalled so all traffic must pass through the stated proxy chain and its edge proxy overwrites/appends a valid `X-Forwarded-For` chain. Never enable it on a directly reachable server; arbitrary forwarded headers are untrusted.
 - Per-network limits use the direct socket address by default. Set `FIELDSHIFT_TRUSTED_PROXY_HOPS` only when the origin is firewalled so all traffic must pass through the stated proxy chain and its edge proxy overwrites/appends a valid `X-Forwarded-For` chain. Never enable it on a directly reachable server; arbitrary forwarded headers are untrusted.
 - The bundled load checks are mocked, single-process tests. Verify HTTPS, proxy identity/rate-limit configuration, secret injection, and multi-replica load in the selected host before launch.
 

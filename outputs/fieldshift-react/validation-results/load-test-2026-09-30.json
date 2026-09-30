@@ -6,13 +6,57 @@
     "statusCounts": {
       "200": 1000
     },
-    "elapsedMs": 443,
+    "elapsedMs": 455,
     "peakMockUpstreamRequests": 32,
     "configuredMaxConcurrent": 32,
     "warmCacheHits": 1000,
     "coalescedSameKeyCacheMisses": 1000,
     "upstreamRequestsForCoalescedMisses": 1,
     "additionalUpstreamRequestsForWarmCacheHits": 0
+  },
+  "proxiedServiceOutageLoad": {
+    "perEndpointRequests": 1000,
+    "allExternalResponsesMockedAs503": true,
+    "maxConfiguredUpstreamConcurrency": 32,
+    "soilGrids": {
+      "requests": 1000,
+      "statuses": {
+        "502": 694,
+        "503": 306
+      },
+      "elapsedMs": 1025,
+      "mockedUpstreamCalls": 2080,
+      "peakMockUpstreamConcurrency": 32
+    },
+    "hlsPoint": {
+      "requests": 1000,
+      "statuses": {
+        "502": 520,
+        "503": 480
+      },
+      "elapsedMs": 1090,
+      "mockedUpstreamCalls": 2080,
+      "peakMockUpstreamConcurrency": 32
+    },
+    "hlsField": {
+      "requests": 1000,
+      "statuses": {
+        "502": 520,
+        "503": 480
+      },
+      "elapsedMs": 1084,
+      "mockedUpstreamCalls": 2080,
+      "peakMockUpstreamConcurrency": 32
+    },
+    "nex": {
+      "requests": 1000,
+      "statuses": {
+        "502": 1000
+      },
+      "elapsedMs": 49,
+      "mockedUpstreamCalls": 2,
+      "peakMockUpstreamConcurrency": 32
+    }
   },
   "rateLimitBookkeeping": {
     "uniqueAddresses": 10000,

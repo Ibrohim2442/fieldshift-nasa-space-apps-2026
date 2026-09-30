@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-01",
+  "upstream": "fully mocked; no NASA/OpenAI requests were made",
+  "powerHistory": {
+    "concurrentUniqueRequests": 1000,
+    "statusCounts": {
+      "200": 1000
+    },
+    "elapsedMs": 296,
+    "peakMockUpstreamRequests": 32,
+    "configuredMaxConcurrent": 32,
+    "warmCacheHits": 1000,
+    "coalescedSameKeyCacheMisses": 1000,
+    "upstreamRequestsForCoalescedMisses": 1,
+    "additionalUpstreamRequestsForWarmCacheHits": 0
+  },
+  "proxiedServiceOutageLoad": {
+    "perEndpointRequests": 1000,
+    "allExternalResponsesMockedAs503": true,
+    "maxConfiguredUpstreamConcurrency": 32,
+    "soilGrids": {
+      "requests": 1000,
+      "statuses": {
+        "502": 694,
+        "503": 306
+      },
+      "elapsedMs": 1022,
+      "mockedUpstreamCalls": 2080,
+      "peakMockUpstreamConcurrency": 32
+    },
+    "hlsPoint": {
+      "requests": 1000,
+      "statuses": {
+        "502": 520,
+        "503": 480
+      },
+      "elapsedMs": 1065,
+      "mockedUpstreamCalls": 2080,
+      "peakMockUpstreamConcurrency": 32
+    },
+    "hlsField": {
+      "requests": 1000,
+      "statuses": {
+        "502": 520,
+        "503": 480
+      },
+      "elapsedMs": 1131,
+      "mockedUpstreamCalls": 2080,
+      "peakMockUpstreamConcurrency": 32
+    },
+    "nex": {
+      "requests": 1000,
+      "statuses": {
+        "502": 1000
+      },
+      "elapsedMs": 35,
+      "mockedUpstreamCalls": 2,
+      "peakMockUpstreamConcurrency": 32
+    }
+  },
+  "rateLimitBookkeeping": {
+    "uniqueAddresses": 10000,
+    "retainedEntries": 256,
+    "configuredMaxKeys": 256
+  },
+  "backpressure": {
+    "configuredConcurrency": 2,
+    "configuredQueue": 3,
+    "overCapacityRejected": 15,
+    "queueSaturationResponse": 503,
+    "retryAfterSeconds": "2",
+    "abortedQueueEntriesRemoved": 1
+  }
+}

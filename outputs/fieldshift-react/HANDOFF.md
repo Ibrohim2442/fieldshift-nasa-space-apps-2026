@@ -1,9 +1,19 @@
 # FieldShift · continuation checkpoint
 
-**Saved:** 30 September 2026 (Asia/Tashkent)  
-**Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
+**Saved:** 1 October 2026 (Asia/Tashkent)  
+**Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v48 (30 September 2026)
+## Latest verified state - v53 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v53.zip` from the hash-verified v52 archive, preserving NASA research/evidence, pitch decks v3–v13, and the full React app. The packager reopens the archive, validates each manifest SHA-256 and size, checks the entry count, and rejects `.env`, `node_modules`, or `.git`; it also writes a SHA-256 sidecar. Recreate/verify with `node work/fieldshift-pitch-v8-build/package_checkpoint_v53.mjs`.
+- `pnpm build`, `pnpm test:functional`, `pnpm test:load`, and `node --check` for every server module passed after the CSS-only responsive update. The local production server on port 4177 returned HTTP 200 for `/healthz` and `/` and served the rebuilt bundle.
+- Mock tests used no NASA/OpenAI calls. 1,000 distinct POWER requests all returned 200, peak upstream concurrency was 32, 1,000 duplicate cache misses coalesced into one upstream fetch, and 1,000 warm reads added none. Under mocked 503 service outages, SoilGrids, HLS point, HLS field, and NEX each handled 1,000 simultaneous requests with bounded 502/503 responses; the upstream queue drained after each batch. Details: `SERVER_LOAD_VALIDATION_2026-10-01.md` and `validation-results/load-test-2026-10-01.json`.
+- Mobile navigation now becomes a bottom bar on screens up to 680 px; the top bar wraps at 420 px; touch targets and keyboard focus are clearer; body layout supports 320 px widths and device safe areas. This was a CSS-only presentation change. Scoring, routes, requests, NASA evidence, and exports are unchanged.
+- Production entry assets: initial JS 217.74 kB (64.85 kB gzip); the Leaflet map vendor remains deferred at 297.43 kB (90.87 kB gzip), and the map entry chunk is 2.17 kB (1.17 kB gzip). This is bundle-size evidence, not a browser RAM/NPU measurement.
+- Browser-driven screenshot/accessibility review, clean frozen-lockfile installation, live NASA smoke checks, deployed HTTPS/proxy setup, and multi-replica load remain staging gates; public NASA APIs were not stress-tested.
+- Validation details: `FUNCTIONAL_VALIDATION_2026-10-01.md`, `SERVER_LOAD_VALIDATION_2026-10-01.md`, and `DEPLOYMENT_CHECKLIST.md`.
+
+## Previous verified state - v48 (30 September 2026)
 
 - Added a team-facing NASA Space Apps 2026 preparation checklist with official dates, event/Local Lead confirmation fields, 28 October challenge-package review steps, allowed pre-event preparation boundaries, hackathon evidence logging, final submission checks, and a team-feedback log. Linked it from the NASA research roadmap.
 - The current FieldShift app remains a pre-event research sandbox pending confirmation of selected event rules on prebuilt code reuse; the checklist explicitly separates prior sandbox from event-window implementation.

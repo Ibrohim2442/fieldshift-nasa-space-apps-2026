@@ -159,8 +159,8 @@ assert.equal((await healthResponse('HEAD')).body, '')
 assert.equal((await healthResponse('POST')).status, 405)
 checks.push('Deployment HTTP behavior: /healthz GET/HEAD; HTML revalidation; fingerprinted asset immutable caching; SPA fallback; missing-asset 404; path traversal rejection; static method 405; security headers.')
 
-const report = { date: '2026-09-30', externalNetworkCalls: 0, checks }
+const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')
 await fs.mkdir(reportDir, { recursive: true })
-await fs.writeFile(path.join(reportDir, 'core-functionality-2026-09-30.json'), `${JSON.stringify(report, null, 2)}\n`)
+await fs.writeFile(path.join(reportDir, 'core-functionality-2026-10-01.json'), `${JSON.stringify(report, null, 2)}\n`)
 console.log(JSON.stringify(report, null, 2))

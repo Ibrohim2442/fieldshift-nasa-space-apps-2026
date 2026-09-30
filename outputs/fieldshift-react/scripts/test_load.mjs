@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { Readable } from 'node:stream'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(scriptDir, '..')
@@ -24,6 +25,7 @@ const payload = JSON.stringify({
 })
 
 const originalFetch = globalThis.fetch
+const originalConsoleError = console.error
 globalThis.fetch = async (_url, options = {}) => {
   if (options.signal?.aborted) throw options.signal.reason
   activeFetches++
@@ -36,6 +38,7 @@ globalThis.fetch = async (_url, options = {}) => {
 
 function responseCapture() {
   const output = { status: 0, headers: {}, body: '' }
+  const listeners = new Map()
   return {
     output,
     res: {
@@ -44,6 +47,8 @@ function responseCapture() {
       writableEnded: false,
       writeHead(status, headers) { output.status = status; output.headers = headers; this.headersSent = true },
       end(body) { output.body = String(body); this.writableEnded = true },
+      once(event, listener) { listeners.set(event, [...(listeners.get(event) || []), listener]); return this },
+      removeListener(event, listener) { listeners.set(event, (listeners.get(event) || []).filter(item => item !== listener)); return this },
     },
   }
 }
@@ -97,6 +102,68 @@ try {
   for (let index = 0; index < 10_000; index++) consumeRateLimit(rateMap, `address-${index}`, { limit: 4, windowMs: 600_000, maxKeys: 256 })
   assert.ok(rateMap.size <= 256, 'Rate-limit address storage must remain bounded')
 
+  const { handleSoilGridsContext } = await import(pathToFileURL(path.join(appRoot, 'server/soilgrids.mjs')).href)
+  const { handleHlsSample } = await import(pathToFileURL(path.join(appRoot, 'server/hls.mjs')).href)
+  const { handleHlsFieldSample } = await import(pathToFileURL(path.join(appRoot, 'server/hls-field.mjs')).href)
+  const { handleNexClimateHorizon } = await import(pathToFileURL(path.join(appRoot, 'server/nex.mjs')).href)
+  console.error = () => {}
+  let unavailableActive = 0
+  let unavailablePeak = 0
+  let unavailableFetches = 0
+  globalThis.fetch = async (_url, options = {}) => {
+    if (options.signal?.aborted) throw options.signal.reason
+    unavailableActive++
+    unavailablePeak = Math.max(unavailablePeak, unavailableActive)
+    unavailableFetches++
+    await new Promise(resolve => setTimeout(resolve, 2))
+    unavailableActive--
+    return new Response('synthetic upstream unavailable', { status: 503, headers: { 'Content-Type': 'text/plain' } })
+  }
+
+  async function runUnavailableBatch(name, handler, requestForIndex, allowedStatuses) {
+    const fetchesBefore = unavailableFetches
+    const started = performance.now()
+    const outputs = await Promise.all(Array.from({ length: nodeCount }, async (_, index) => {
+      const capture = responseCapture()
+      await handler(requestForIndex(index), capture.res)
+      return capture.output
+    }))
+    for (let attempt = 0; attempt < 100 && (upstreamGateSnapshot().active || upstreamGateSnapshot().queued); attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 5))
+    }
+    const elapsed = Math.round(performance.now() - started)
+    const counts = outputs.reduce((result, item) => (result[item.status] = (result[item.status] || 0) + 1, result), {})
+    assert.ok(outputs.every(item => allowedStatuses.includes(item.status)), `${name} should return bounded service errors during mocked NASA outage; got ${JSON.stringify(counts)}`)
+    assert.ok(unavailablePeak <= upstreamGateSnapshot().maxConcurrent, `${name} exceeded global upstream concurrency`)
+    assert.equal(upstreamGateSnapshot().active, 0, `${name} should leave no active upstream tasks`)
+    assert.equal(upstreamGateSnapshot().queued, 0, `${name} should drain its bounded queue`)
+    return { requests: outputs.length, statuses: counts, elapsedMs: elapsed, mockedUpstreamCalls: unavailableFetches - fetchesBefore, peakMockUpstreamConcurrency: unavailablePeak }
+  }
+
+  const soilGridLoad = await runUnavailableBatch('SoilGrids', handleSoilGridsContext, index => {
+    const latitude = 30 + index * 0.0001, longitude = -100 + index * 0.0001
+    return { method: 'GET', url: `/?latitude=${latitude}&longitude=${longitude}`, socket: { remoteAddress: `soil-client-${index}` } }
+  }, [502, 503])
+  const hlsPointLoad = await runUnavailableBatch('HLS point', handleHlsSample, index => {
+    const latitude = 30 + index * 0.0001, longitude = -100 + index * 0.0001
+    return { method: 'GET', url: `/?latitude=${latitude}&longitude=${longitude}`, socket: { remoteAddress: `hls-client-${index}` } }
+  }, [502, 503])
+  const hlsFieldLoad = await runUnavailableBatch('HLS field', handleHlsFieldSample, index => {
+    const latitude = 30 + index * 0.0001, longitude = -100 + index * 0.0001
+    const points = [
+      { latitude, longitude },
+      { latitude: latitude + 0.0001, longitude },
+      { latitude, longitude: longitude + 0.0001 },
+    ]
+    const req = Readable.from([Buffer.from(JSON.stringify({ points }))])
+    Object.assign(req, { method: 'POST', url: '/', socket: { remoteAddress: `hls-field-client-${index}` } })
+    return req
+  }, [502, 503])
+  const nexLoad = await runUnavailableBatch('NEX', handleNexClimateHorizon, index => {
+    const latitude = 30 + index * 0.0001, longitude = -100 + index * 0.0001
+    return { method: 'GET', url: `/?latitude=${latitude}&longitude=${longitude}`, socket: { remoteAddress: `nex-client-${index}` } }
+  }, [502, 503])
+
   process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY = '2'
   process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT = '3'
   const isolatedGate = await import(`${pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href}?capacity-test=1`)
@@ -125,7 +192,7 @@ try {
   assert.equal(overloadedResponse.output.headers['Retry-After'], '2')
 
   const report = {
-    date: '2026-09-30',
+    date: '2026-10-01',
     upstream: 'fully mocked; no NASA/OpenAI requests were made',
     powerHistory: {
       concurrentUniqueRequests: nodeCount,
@@ -138,13 +205,15 @@ try {
       upstreamRequestsForCoalescedMisses: afterDuplicateMiss - beforeDuplicateMiss,
       additionalUpstreamRequestsForWarmCacheHits: fetchCount - callsAfterWarm,
     },
+    proxiedServiceOutageLoad: { perEndpointRequests: nodeCount, allExternalResponsesMockedAs503: true, maxConfiguredUpstreamConcurrency: upstreamGateSnapshot().maxConcurrent, soilGrids: soilGridLoad, hlsPoint: hlsPointLoad, hlsField: hlsFieldLoad, nex: nexLoad },
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
     backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued },
   }
   const reportDir = path.join(appRoot, 'validation-results')
   await fs.mkdir(reportDir, { recursive: true })
-  await fs.writeFile(path.join(reportDir, 'load-test-2026-09-30.json'), `${JSON.stringify(report, null, 2)}\n`)
+  await fs.writeFile(path.join(reportDir, 'load-test-2026-10-01.json'), `${JSON.stringify(report, null, 2)}\n`)
   console.log(JSON.stringify(report, null, 2))
 } finally {
   globalThis.fetch = originalFetch
+  console.error = originalConsoleError
 }

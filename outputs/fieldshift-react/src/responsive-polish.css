@@ -1,0 +1,115 @@
+body {
+  min-width: 320px;
+}
+
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid #87a763;
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .sidebar {
+    inset: auto 0 0;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px #26372a0d;
+  }
+
+  .brand,
+  .side-label,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .side-item,
+  .side-item.active,
+  .side-item:not(.active) {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 6px 3px;
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .side-icon {
+    height: 17px;
+  }
+
+  .main {
+    margin-left: 0;
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    gap: 8px;
+  }
+
+  .crumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .top-actions {
+    gap: 7px;
+  }
+
+  .top-actions .export-button,
+  .icon-button {
+    min-height: 40px;
+  }
+
+  .tour-trigger {
+    min-height: 40px;
+    padding-inline: 8px;
+  }
+
+  .content {
+    padding-top: 22px;
+  }
+
+  .welcome h1 {
+    font-size: clamp(31px, 8vw, 38px);
+    letter-spacing: -1.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar {
+    height: auto;
+    min-height: 55px;
+    flex-wrap: wrap;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    gap: 5px;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .demo-tour {
+    top: 105px;
+    max-height: calc(100dvh - 176px);
+  }
+}
