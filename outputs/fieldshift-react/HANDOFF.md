@@ -3,7 +3,14 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Workspace and preview
+## Latest verified state — v33 (30 September 2026)
+
+- Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
+- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-6ROTMeOQ.js` (211,837 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation.
+- The existing preview at `http://localhost:4177/#top` was left running. Its served page was not refreshed or visually inspected because the user's saved browser permission rejected local-page automation; refresh the existing tab to load the new asset names. No live NASA request was made in this build update.
+- Checkpoint v32 remains verified. Checkpoint v33 is independently verified: 226 archive entries, 225 per-file checksum/size checks, 88 required artifacts, and zero forbidden paths. Its current SHA-256 is in `../FieldShift-checkpoint-2026-09-30-v33.zip.sha256`.
+
+## Workspace and preview at v32 (superseded by v33 status above)
 
 - React + TypeScript app: this folder; production bundle: `dist/`.
 - Current preview: `http://localhost:4177/#top`. On 30 September, the root returned HTTP 200 and referenced the saved production asset `assets/index-5ddPQcKC.js` (211,055 bytes), plus the expected CSS/map assets. The POWER monthly-history and HLS point proxy routes returned HTTP 502 during that check; no NASA outage is inferred. The browser page itself was not visually inspected.
@@ -32,7 +39,7 @@
 - The NASA HLS point card now has an exact-coordinate offline fallback from the raw successful point response saved at `../../work/fieldshift-pitch-v4-build/hls-snapshot-41.3-69.24.json`. It preserves the complete 29 September response: two paired L30 observations (25 May and 10 June), two no-pair scenes, and zero request failures. The UI marks it ARCHIVE and records the verification date in advisor/brief/GeoJSON evidence. A successful live response takes precedence; a successful no-clear response stays no-clear. The fallback never goes to another coordinate, a field polygon, or the rotation ranker.
 - Added an NSIDC-backed soil-moisture explainer across the research roadmap and judge materials: SMAP L4 browse imagery, POWER MERRA-2 `GWETROOT`, and optional SoilGrids remain distinct signals; the SMAP 9 km grid and active 2026 reprocessing notice are explicit. Numeric SMAP remains a future Earthdata-authenticated, quality-flagged route.
 
-## Latest implementation and verification
+## Earlier implementation and verification (chronological notes; v33 above is current)
 - NASA POWER climatology source audit: NASA metadata identifies the meteorology reference as 2001–2020 on a 0.5° grid; recent daily GPM IMERG rain is about 0.1°. Updated the app, advisor context, brief, README, presentation guide, and roadmap to label the rain percentage as a cross-product contrast, not a like-for-like anomaly or standalone crop recommendation. Water-fit ranking still uses the matched-date rain-minus-ET₀ balance. These source changes have not been production-built; `dist/` remains the last saved version. Browser policy prevented a visual refresh of the open app.
 - Corrected the recent POWER rain-minus-ET₀ balance: ET₀ is estimated per date only when all required weather inputs are valid; the rainfall total, ET₀ total, balance, and ranking deficit factor now use exactly those matched dates. The app separately reports ET₀ valid/candidate-day coverage and withholds the summary below its 80% completeness guard. Ranking rationale, advisor context, Markdown brief, GeoJSON, English/Uzbek judge tour, README, presentation guide, and roadmap explain the matched-date basis.
 - Added FAO-56 input plausibility checks for impossible radiation, pressure, and inconsistent temperatures. The daily mean-RH approximation is now labeled as the less-preferred FAO-56 Eq. 19 method; missing or suspect rows stay omitted.
