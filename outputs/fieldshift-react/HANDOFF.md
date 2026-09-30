@@ -3,10 +3,10 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v37 (30 September 2026)
+## Latest verified state - v38 (30 September 2026)
 
 - Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
-- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-6ROTMeOQ.js` (211,837 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation.
+- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-CuYh2M0e.js` (211,883 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation and updated Uzbek tour wording for estimated gridded precipitation.
 - Pitch v13 corrects slide 5: the visible label identifies the 2001–2025 POWER Monthly MERRA-2 series, and its footnote says recent daily IMERG is a separate product. Uzbek speaker notes distinguish the roughly 0.5° × 0.625° MERRA-2 meteorology grid from daily ~0.1° IMERG and explain the cross-product limit. All 8 slides remain; only slide 5 changed, its layout geometry stayed fixed, and the other 7 rendered slides match v12. The finalizer found 0 integrity/layout findings and retained both editable charts and workbooks. Native PowerPoint opening is not verified.
 - Final deck: `../FieldShift_NASA_Space_Apps_Pitch_v13.pptx` (8 slides; SHA-256 `72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100`).
 - The production preview was started at `http://localhost:4177/#top`; a live HTTP HEAD request returned 200 and the preview session remained active at handoff. The existing browser tab is open, but page automation is blocked by the user's saved browser permission; refresh the tab manually to load the current asset names. No live NASA request was made in this build update.
@@ -15,6 +15,8 @@
 - The app's production Node server (rather than Vite's static preview) serves both `dist/` and `/api/*`; its current port is 4177. Generative AI is unconfigured without the optional server-side key; the rules-based offline brief remains available.
 - Judge brief deck reference corrected from v11 to pitch v13. The HLS recheck cue now identifies the v13 slide 5 POWER Monthly/MERRA-2 series label and states that recent daily IMERG is a separate product.
 - Checkpoint v36 verified with 260 archive entries, 259 per-file hash/size checks, 119 required artifacts, and zero forbidden paths. Checkpoint v37 includes the corrected judge brief and v37 reproducible packaging/verifier scripts; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v37.mjs`.
+- The in-app Uzbek tour now describes rainfall as a NASA POWER gridded estimate and uses correct Uzbek wording for the 3.5-month precipitation-trend cutoff. TypeScript compilation passed; the minified production build passed with 1,645 transformed modules. New entry bundle: `dist/assets/index-CuYh2M0e.js` (211,883 bytes).
+- Checkpoint v38 captures the updated source, production build, and handoff; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v38.mjs`.
 
 ## Workspace and preview at v32 (superseded by v33 status above)
 
