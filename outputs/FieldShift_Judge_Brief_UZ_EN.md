@@ -105,7 +105,7 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 | POWER Daily + Climatology + Monthly | Daily climate context and normals; completed-year rainfall and temperature history | Rain and meteorology have different grid sizes; neither is a farm station. Long-term trends are descriptive and do not alter rotation ranks. |
 | HLS L30/S30 + CMR | Cloud-screened 30 m point NDVI and derived NDMI; optional sample-site summaries; separate catalog metadata | Point pixels and sampled sites only. CMR granule metadata are not numeric pixel observations. |
 | GIBS | Browse imagery and time-varying map layers | Regional visual context, not measurements read from the field pin. |
-| NEX-GDDP-CMIP6 | Two-model, two-scenario temperature-threshold context | A roughly 25 km grid-cell subset, not the full model ensemble or a local forecast. |
+| NEX-GDDP-CMIP6 | Two-model, two-scenario temperature-threshold context | A roughly 25 km grid-cell subset with no ensemble-spread estimate, not the full model ensemble or a local forecast. NASA recommends qualified-expert consultation for non-research uses; treat it as context only. [NASA use guidance](https://www.nasa.gov/nasa-earth-exchange-nex/gddp/downscaled-climate-projections-nex-gddp-cmip6/) |
 | SMAP, GPM, VIIRS, MODIS | Map-layer context for soil wetness, rainfall, fire detections, and vegetation | SMAP L4 is about 9 km; GPM IMERG is about 10 km; VIIRS fire detections are nominally 375 m; MODIS NDVI is 250 m. Map colors are not point samples. |
 | CMR matches for ECOSTRESS and NISAR; EONET | Archive-footprint or regional-event metadata | No ECOSTRESS or NISAR raster value is sampled; EONET is not a farm-level alert. |
 
