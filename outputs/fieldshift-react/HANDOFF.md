@@ -3,14 +3,14 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state — v33 (30 September 2026)
+## Latest verified state - v34 (30 September 2026)
 
 - Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
 - Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-6ROTMeOQ.js` (211,837 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation.
 - Pitch v13 corrects slide 5: the visible label identifies the 2001–2025 POWER Monthly MERRA-2 series, and its footnote says recent daily IMERG is a separate product. Uzbek speaker notes distinguish the roughly 0.5° × 0.625° MERRA-2 meteorology grid from daily ~0.1° IMERG and explain the cross-product limit. All 8 slides remain; only slide 5 changed, its layout geometry stayed fixed, and the other 7 rendered slides match v12. The finalizer found 0 integrity/layout findings and retained both editable charts and workbooks. Native PowerPoint opening is not verified.
 - Final deck: `../FieldShift_NASA_Space_Apps_Pitch_v13.pptx` (8 slides; SHA-256 `72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100`).
-- The existing preview at `http://localhost:4177/#top` was left running. Its served page was not refreshed or visually inspected because the user's saved browser permission rejected local-page automation; refresh the existing tab to load the new asset names. No live NASA request was made in this build update.
-- Checkpoint v33 remains verified. Checkpoint v34 is independently verified with 252 archive entries, 251 per-file checksum/size checks, 111 required artifacts, and zero forbidden paths. Its archive digest is recorded in the adjacent `.sha256` sidecar.
+- The production preview was started at `http://localhost:4177/#top`; a live HTTP HEAD request returned 200 and the preview session remained active at handoff. The existing browser tab is open, but page automation is blocked by the user's saved browser permission; refresh the tab manually to load the current asset names. No live NASA request was made in this build update.
+- Checkpoint v33 remains verified. Checkpoint v34 is independently verified with 252 archive entries, 251 per-file checksum/size checks, 111 required artifacts, and zero forbidden paths. Its archive digest is recorded in the adjacent `.sha256` sidecar. Checkpoint v35 captures this handoff correction; use `node work/fieldshift-pitch-v8-build/verify_checkpoint_v35.mjs` to verify its archive and sidecar.
 
 ## Workspace and preview at v32 (superseded by v33 status above)
 
