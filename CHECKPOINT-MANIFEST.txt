@@ -1,14 +1,14 @@
-FieldShift portable checkpoint v35
+FieldShift portable checkpoint v36
 Created: 30 September 2026 (Asia/Tashkent)
 Extract at the workspace root; archive paths preserve the workspace tree.
-Contents: current React + TypeScript source and last saved production dist; explicit NASA POWER 2001-2020 climatology provenance and recent GPM IMERG versus MERRA-2 cross-product rainfall context; bilingual judge brief with 2026 criterion crosswalk, paired-day coverage cue, and NASA POWER recency guidance; pitch decks v3-v13; NASA HLS probes and saved raw point response; exact-pin HLS and POWER archive fallback implementations; null-safe NASA POWER processing with separate paired-day and complete ET0-input coverage plus a same-date rain-minus-ET0 balance; v12-v13 deck sources, same-date ET0 and MERRA-2 / IMERG note verification, finalization receipts, v11-v12 and v12-v13 same-renderer slide comparison evidence, and all v12-v13 slide renders; v15-v35 research, app, and pitch receipts; source chart workbooks. The minified production dist contains the audited cross-product rainfall caveat and the corrected advisor prompt; build receipt v33 records compiler, bundler, asset, and browser-access evidence.
+Contents: current React + TypeScript source and last saved production dist; explicit NASA POWER 2001-2020 climatology provenance and recent GPM IMERG versus MERRA-2 cross-product rainfall context; bilingual judge brief with 2026 criterion crosswalk, paired-day coverage cue, and NASA POWER recency guidance; pitch decks v3-v13; NASA HLS probes and saved raw point response; exact-pin HLS and POWER archive fallback implementations; null-safe NASA POWER processing with separate paired-day and complete ET0-input coverage plus a same-date rain-minus-ET0 balance; v12-v13 deck sources, same-date ET0 and MERRA-2 / IMERG note verification, finalization receipts, v11-v12 and v12-v13 same-renderer slide comparison evidence, and all v12-v13 slide renders; v15-v36 research, app, and pitch receipts; source chart workbooks. The minified production dist contains the audited cross-product rainfall caveat and the corrected advisor prompt; build receipt v33 records compiler, bundler, asset, and browser-access evidence.
 NASA HLS fallback: the original saved 29 September 2026 successful response for 41.300000, 69.240000, preserved intact (two paired point observations in four scenes; two no-pair scenes; zero request failures). It is a historical point snapshot, only shown after the live point request fails, and never used for field polygons or rotation scores. A successful live no-clear response remains no-clear.
 NASA POWER fallback: verified chart-workbook values for 2001-2025 at display precision; available only at the exact demo pin and labeled as a 29 September 2026 snapshot. It is not current weather and is not used for other locations or rotation inputs.
 Most recent local API recheck on 30 September: HLS sample and POWER history proxy returned HTTP 502; this only means these preview routes did not deliver a fresh response.
 Current minified production assets: index-6ROTMeOQ.js (211,837 bytes), index-D3qofuTK.css (46,741 bytes), map-vendor-SUIWnIc-.js (297,428 bytes), map-vendor-CIGW-MKW.css (15,607 bytes).
 Excludes: .env files, node_modules, and .git metadata.
 Pitch deck v12 SHA-256: 72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100
-Archive file count including this manifest: 256
+Archive file count including this manifest: 260
 Per-file SHA-256, byte count, and archive path (manifest excludes its own self-hash):
 a475317b7313169f220f90fe6583533ad0280d6e61c5ebf16f930b7095c0167b  22457  outputs/FieldShift_Judge_Brief_UZ_EN.md
 f150a3bc3ca861973f9626e262b180538f5b251531ec203b2b8bf66e1b8768ac  2437379  outputs/FieldShift_NASA_Space_Apps_Pitch_v10.pptx
@@ -29,7 +29,7 @@ e0a0bde3ceae02f44b02b469640924220f8aef2a728b6e079ca21ad11e70b1bc  46741  outputs
 fcd9fbeec3e87013f776847f0e76395d4d7eba07d982964933a41bd07503e6fe  15607  outputs/fieldshift-react/dist/assets/map-vendor-CIGW-MKW.css
 711c25d941cb00211778913c4b4fea1dcad123184f259deda44abb17c9a39bcb  297428  outputs/fieldshift-react/dist/assets/map-vendor-SUIWnIc-.js
 fe97af72c9b06acf2951437d568ae21b933668dc0b89c4e61e0b9d65cf71fb66  720  outputs/fieldshift-react/dist/index.html
-cfb1130c73eaab08658001187153347d0157a6f46c4b846b6268e36b12500852  30531  outputs/fieldshift-react/HANDOFF.md
+b368f3d7eee1922703394529d452546443e0cc17bea11c085e0111a788ca4a89  31422  outputs/fieldshift-react/HANDOFF.md
 620d21238fbd1ff98e17ee7fc84bc98262fe04722b0ae0d159ad7e45f9aedc6e  465  outputs/fieldshift-react/index.html
 e68baae256a86bedc7b799a10ad82405ae66354e0ea025ce2641816bea1c9e4f  43605  outputs/fieldshift-react/NASA_DATA_ROADMAP.md
 c003b19ddc09581696835321742a1c0a0a17357441bdb4f103134659c0d2b50d  684  outputs/fieldshift-react/package.json
@@ -112,6 +112,7 @@ b357616eb5892014cf570d61e812558a3329e78e0b91b88376b1cc8f1a475dbe  3087  work/fie
 9a94383e910908bb88ef0a58432bb2a3bd4ec4ccb38b4d9b4b7dca9f2d6b7629  3053  work/fieldshift-pitch-v8-build/2026-09-30-validation-v33.md
 bee685e65478b63fe28401ec26544adeaa6e8e2b40f1eb92d26c90f2680b6a78  2878  work/fieldshift-pitch-v8-build/2026-09-30-validation-v34.md
 a05b1cc2ccce30fd6c2b09af0e0f6fb522639db40e7f7bd33af585aaf5e6fcd8  571  work/fieldshift-pitch-v8-build/2026-09-30-validation-v35.md
+709e8d42452b572db884d1c7343562d284f28154913302765f8f8354fb05c91b  1157  work/fieldshift-pitch-v8-build/2026-09-30-validation-v36.md
 643b0f5f0dc1cdef649fae27c14333760c73e366292cd394066c345507255a24  2194  work/fieldshift-pitch-v8-build/2026-09-30-validation.md
 29c042137b324ac1c525270601d1b14cc03e235bd0689169b4a0bfa23ed9fb4e  1763  work/fieldshift-pitch-v8-build/chart-1.xlsx
 80d259ab1d4374005cc1a24a94299ca4fe087787ca55b413c5dd3e142443a361  1760  work/fieldshift-pitch-v8-build/chart-2.xlsx
@@ -225,12 +226,14 @@ a56804ece400c5277503adbd25581d7565d37c1e4cb4b9081c4d1ad6cec10b73  9142  work/fie
 1fc9ca1023ba800d0146632a899ac65234a699e0eb997dd6fc71277b8bdda981  11296  work/fieldshift-pitch-v8-build/package_checkpoint_v33.mjs
 a2f572174a1b1ca5583a788f0e15e2c85bd9584e857eb915dec2380a893e2e23  12100  work/fieldshift-pitch-v8-build/package_checkpoint_v34.mjs
 db81f2d355de32488ee646f9a6d1515e65fbe3000b6f1a24fa7714f3e428f975  12229  work/fieldshift-pitch-v8-build/package_checkpoint_v35.mjs
+1e55b33e91e897a17658b6783e1a4da91bcebee4c2f565925de8d63bbf8f1ce8  12358  work/fieldshift-pitch-v8-build/package_checkpoint_v36.mjs
 c1c49ad6d7fc4d4dab15f4c1b676830aaa4114962391cb558c37a0886a32f032  6038  work/fieldshift-pitch-v8-build/prepare_checkpoint_v30.mjs
 ed312dff09d0d0334d1d42c3a0b247908eb54a13204e7a25e32d4a0e7ac4c5c3  2729  work/fieldshift-pitch-v8-build/prepare_checkpoint_v31.mjs
 7963cce042fc92f95a22b63da2d9391096039ed9dedbeddbf36068399a18551a  3825  work/fieldshift-pitch-v8-build/prepare_checkpoint_v32.mjs
 3bdcb7e14bd24c4d519debcfe22d195f925ecf3e6d2c7a05ee8fbbe391b2d8de  4344  work/fieldshift-pitch-v8-build/prepare_checkpoint_v33.mjs
 09b6a5b506cbdad8f2bac5c880d8d7f3fc3862798d362063353116e357a204c5  6345  work/fieldshift-pitch-v8-build/prepare_checkpoint_v34.mjs
 a27b75f89bf4b24f9d31f9efeb52793d7736893f8941479208c02585d173574b  3087  work/fieldshift-pitch-v8-build/prepare_checkpoint_v35.mjs
+bfe32041bb6b47493bcb311605bf6c342f1f1860e6a073e15c6d7e8f1d938a3c  2740  work/fieldshift-pitch-v8-build/prepare_checkpoint_v36.mjs
 286da22c04471a21a71816438d39b1c31d9f6e3782de36bc30af6788014285ae  1013  work/fieldshift-pitch-v8-build/README.md
 a36321aa348500430bfb5db425f80a7d5d0c2a4ee817fb2531a7f86566bb8542  1009  work/fieldshift-pitch-v8-build/render_deck_v12.mjs
 bc85341dad9a86ad09520b22604bb30eadd1983d5ff69db697d6a20320c3b734  4758  work/fieldshift-pitch-v8-build/update_handoff_v30.mjs
@@ -256,6 +259,7 @@ a7a252c63298548bc95e12cd01e64184e16be7815bd2de98fbdbb8ad79b8f489  7148  work/fie
 332714118f871e1c83d7d1eb774bbf94338cdef3441b9aa7fc92dc8a14316077  8204  work/fieldshift-pitch-v8-build/verify_checkpoint_v33.mjs
 5ffe4b45b3cec6416b8246eb2aadc7116d6727a8f0cf90092b288d3375aee2f3  9385  work/fieldshift-pitch-v8-build/verify_checkpoint_v34.mjs
 76efb44078d6ecd87765c1af34f446cf7063c829f5c76d2c70e206d23f08b43f  9638  work/fieldshift-pitch-v8-build/verify_checkpoint_v35.mjs
+27115023d11ed14623f6ddd7863ff2ba32933030157adbe12bc22dd09c74842f  9891  work/fieldshift-pitch-v8-build/verify_checkpoint_v36.mjs
 39b54d99dcf3e2b6d2aaff0ab64cd460c102f0f3e2f69eb12af6219cfca9f023  908  work/fieldshift-pitch-v8-build/verify_deck_render_v10.mjs
 9960060344bdca12050ed28ab8547404974eae97a0861f0f5e8dee04dc6f77a5  1005  work/fieldshift-pitch-v8-build/verify_deck_render_v11.mjs
 bbb6cc5ddc794b570b7870c42dbd4e90d95e21d53adf5f4e91d467ac1badf413  1086  work/fieldshift-pitch-v8-build/verify_deck_render_v12.mjs

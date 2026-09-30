@@ -3,7 +3,7 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v34 (30 September 2026)
+## Latest verified state - v36 (30 September 2026)
 
 - Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
 - Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-6ROTMeOQ.js` (211,837 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation.
@@ -11,6 +11,9 @@
 - Final deck: `../FieldShift_NASA_Space_Apps_Pitch_v13.pptx` (8 slides; SHA-256 `72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100`).
 - The production preview was started at `http://localhost:4177/#top`; a live HTTP HEAD request returned 200 and the preview session remained active at handoff. The existing browser tab is open, but page automation is blocked by the user's saved browser permission; refresh the tab manually to load the current asset names. No live NASA request was made in this build update.
 - Checkpoint v33 remains verified. Checkpoint v34 is independently verified with 252 archive entries, 251 per-file checksum/size checks, 111 required artifacts, and zero forbidden paths. Its archive digest is recorded in the adjacent `.sha256` sidecar. Checkpoint v35 captures this handoff correction; use `node work/fieldshift-pitch-v8-build/verify_checkpoint_v35.mjs` to verify its archive and sidecar.
+- Runtime check on 30 September: the existing app server returned HTTP 200 for the production page. A request to its NASA POWER monthly-history proxy returned HTTP 502 with a generic upstream-unavailable message; this does not identify a NASA-side outage. The exact-demo-pin 2001-2025 verified archive remains the UI fallback, clearly labeled as a snapshot and never reused at other coordinates. Browser visual inspection remains blocked by the saved local-page permission.
+- The app's production Node server (rather than Vite's static preview) serves both `dist/` and `/api/*`; its current port is 4177. Generative AI is unconfigured without the optional server-side key; the rules-based offline brief remains available.
+- Checkpoint v36 includes this updated handoff and reproducible packaging/verifier scripts. Verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v36.mjs`.
 
 ## Workspace and preview at v32 (superseded by v33 status above)
 
