@@ -1,4 +1,5 @@
 import { fromArrayBuffer } from 'geotiff'
+import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
 
 const scenarios = [
   { id: 'ssp245', label: 'SSP2-4.5', url: 'https://nex-gddp-cmip6-cog.s3.us-west-2.amazonaws.com/crossing/tas_CrossingYear_CMIP6_ssp245.tif' },
@@ -12,12 +13,7 @@ const cacheTtlMs = 6 * 60 * 60_000
 const maxCacheEntries = 2_000
 
 function limited(req) {
-  const now = Date.now(), key = req.socket?.remoteAddress || 'unknown', windowMs = 10 * 60_000
-  const recent = (requestWindows.get(key) || []).filter(time => now - time < windowMs)
-  if (recent.length >= 10) { requestWindows.set(key, recent); return true }
-  recent.push(now); requestWindows.set(key, recent)
-  if (requestWindows.size > 500) for (const [ip, values] of requestWindows) if (!values.some(time => now - time < windowMs)) requestWindows.delete(ip)
-  return false
+  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 10, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 function abortError() {
@@ -42,7 +38,7 @@ async function getImage(scenario, signal) {
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 15_000)
     const pending = (async () => {
-      const response = await fetch(scenario.url, { signal: controller.signal, headers: { Accept: 'image/tiff, application/octet-stream' } })
+      const response = await guardedFetch(scenario.url, { signal: controller.signal, headers: { Accept: 'image/tiff, application/octet-stream' } })
       if (!response.ok) throw new Error(`NASA NEX raster returned ${response.status}.`)
       const bytes = await response.arrayBuffer()
       if (bytes.byteLength > 2_000_000) throw new Error('NASA NEX crossing raster exceeded the expected size.')
@@ -118,6 +114,7 @@ export async function handleNexClimateHorizon(req, res) {
     }
     return send(200, value)
   } catch (error) {
+    if (error?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY') return sendUpstreamCapacity(res, 'NASA scenario-data capacity is busy. Retry this request shortly.')
     if (error?.name === 'AbortError') return send(504, { error: 'NASA climate scenario sampling timed out.' })
     console.error('FieldShift NASA NEX error:', error?.message || 'unknown')
     return send(502, { error: 'NASA climate scenario data is temporarily unavailable.' })

@@ -25,5 +25,9 @@ const server = createServer(async (req, res) => {
   res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'X-Content-Type-Options':'nosniff' })
   createReadStream(file).pipe(res)
 })
+server.requestTimeout = Number(process.env.FIELDSHIFT_REQUEST_TIMEOUT_MS) || 75_000
+server.headersTimeout = Number(process.env.FIELDSHIFT_HEADERS_TIMEOUT_MS) || 12_000
+server.keepAliveTimeout = Number(process.env.FIELDSHIFT_KEEP_ALIVE_TIMEOUT_MS) || 5_000
+server.maxHeadersCount = 100
 const port = Number(process.env.PORT || 4175)
 server.listen(port, '0.0.0.0', () => console.log(`FieldShift listening on http://localhost:${port}`))

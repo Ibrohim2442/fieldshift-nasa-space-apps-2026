@@ -1,3 +1,5 @@
+import { guardedFetch } from './upstream-gate.mjs'
+
 export const hlsServices = {
   S30: 'https://gis.earthdata.nasa.gov/portal/rest/services/nasa_lp_daac/HLSS30_v2_Service/ImageServer',
   L30: 'https://gis.earthdata.nasa.gov/portal/rest/services/nasa_lp_daac/HLSL30_v2_Service/ImageServer',
@@ -24,7 +26,7 @@ async function requestCmrSceneNames(sensor, spatial, signal) {
     sort_key: '-start_date',
     page_size: '500',
   })
-  const response = await fetch(`${cmrGranules}?${query}`, { signal, headers: { Accept: 'application/json' } })
+  const response = await guardedFetch(`${cmrGranules}?${query}`, { signal, headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error(`NASA CMR ${sensor} granule search returned ${response.status}.`)
   const body = await response.json()
   if (body.errors) throw new Error(`NASA CMR ${sensor} granule search could not process the sample area.`)
@@ -47,7 +49,7 @@ async function requestCatalogItems(sensor, spatial, signal) {
     returnCatalogItems: 'true',
     f: 'json',
   })
-  const response = await fetch(`${hlsServices[sensor]}/identify?${params}`, {
+  const response = await guardedFetch(`${hlsServices[sensor]}/identify?${params}`, {
     signal,
     headers: { Accept: 'application/json' },
   })

@@ -1,3 +1,4 @@
+import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
 import { discoverHlsScenes, hlsServices } from './hls-scene-discovery.mjs'
 import { parseHlsPixelValue } from './hls-values.mjs'
 
@@ -15,12 +16,7 @@ function send(res, status, body) {
 }
 
 function limited(req) {
-  const now = Date.now(), key = req.socket?.remoteAddress || 'unknown', windowMs = 10 * 60_000
-  const recent = (requestWindows.get(key) || []).filter(time => now - time < windowMs)
-  if (recent.length >= 5) { requestWindows.set(key, recent); return true }
-  recent.push(now); requestWindows.set(key, recent)
-  if (requestWindows.size > 500) for (const [ip, values] of requestWindows) if (!values.some(time => now - time < windowMs)) requestWindows.delete(ip)
-  return false
+  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 5, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 function readJson(req, limit = 12_000) {
@@ -63,7 +59,7 @@ function validPoints(value) {
 }
 
 async function requestJson(url, signal, label) {
-  const response = await fetch(url, { signal, headers: { Accept: 'application/json' } })
+  const response = await guardedFetch(url, { signal, headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error(`${label} returned ${response.status}.`)
   const body = await response.json()
   if (body.error) throw new Error(`${label} could not process the field sample.`)
@@ -230,6 +226,7 @@ export async function handleHlsFieldSample(req, res) {
     }
     return send(res, 200, value)
   } catch (error) {
+    if (error?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY') return sendUpstreamCapacity(res, 'NASA HLS field-sampling capacity is busy. Retry this request shortly.')
     if (error?.name === 'AbortError') return send(res, 504, { error: 'NASA HLS field sampling timed out. Try a smaller boundary or retry later.' })
     console.error('FieldShift HLS field sample error:', error?.message || 'unknown')
     return send(res, 502, { error: 'NASA HLS field sampling is temporarily unavailable.' })

@@ -1,0 +1,148 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const buildDir = path.dirname(fileURLToPath(import.meta.url))
+const appRoot = path.resolve(buildDir, '../../outputs/fieldshift-react')
+const nodeCount = 1_000
+let activeFetches = 0
+let peakFetches = 0
+let fetchCount = 0
+
+const parameters = { PRECTOTCORR: {}, T2M: {} }
+for (let year = 2001; year <= new Date().getUTCFullYear() - 1; year++) {
+  for (let month = 1; month <= 12; month++) {
+    const key = `${year}${String(month).padStart(2, '0')}`
+    parameters.PRECTOTCORR[key] = '2.0'
+    parameters.T2M[key] = '15.0'
+  }
+}
+const payload = JSON.stringify({
+  parameters: { PRECTOTCORR: { units: 'mm/day' }, T2M: { units: 'C' } },
+  properties: { parameter: parameters },
+})
+
+const originalFetch = globalThis.fetch
+globalThis.fetch = async (_url, options = {}) => {
+  if (options.signal?.aborted) throw options.signal.reason
+  activeFetches++
+  peakFetches = Math.max(peakFetches, activeFetches)
+  fetchCount++
+  await new Promise(resolve => setTimeout(resolve, 2))
+  activeFetches--
+  return new Response(payload, { status: 200, headers: { 'Content-Type': 'application/json' } })
+}
+
+function responseCapture() {
+  const output = { status: 0, headers: {}, body: '' }
+  return {
+    output,
+    res: {
+      headersSent: false,
+      destroyed: false,
+      writableEnded: false,
+      writeHead(status, headers) { output.status = status; output.headers = headers; this.headersSent = true },
+      end(body) { output.body = String(body); this.writableEnded = true },
+    },
+  }
+}
+
+try {
+  const { handlePowerHistory } = await import(pathToFileURL(path.join(appRoot, 'server/power-history.mjs')).href)
+  const { consumeRateLimit, upstreamGateSnapshot } = await import(pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href)
+
+  const startedAt = performance.now()
+  const results = await Promise.all(Array.from({ length: nodeCount }, async (_, index) => {
+    const latitude = -70 + index * 0.0001
+    const longitude = -150 + index * 0.0001
+    const capture = responseCapture()
+    await handlePowerHistory({
+      method: 'GET',
+      url: `/?latitude=${latitude.toFixed(4)}&longitude=${longitude.toFixed(4)}`,
+      socket: { remoteAddress: `stress-client-${index}` },
+    }, capture.res)
+    return capture.output
+  }))
+  const elapsedMs = Math.round(performance.now() - startedAt)
+  assert.equal(results.length, nodeCount)
+  assert.ok(results.every(result => result.status === 200), `Expected all ${nodeCount} synthetic POWER reads to succeed; got statuses ${JSON.stringify(results.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {}))}`)
+  assert.ok(peakFetches <= upstreamGateSnapshot().maxConcurrent, `Peak ${peakFetches} exceeded configured upstream limit`)
+  assert.equal(upstreamGateSnapshot().active, 0)
+  assert.equal(upstreamGateSnapshot().queued, 0)
+
+  const beforeDuplicateMiss = fetchCount
+  const duplicateMisses = await Promise.all(Array.from({ length: nodeCount }, async (_, index) => {
+    const capture = responseCapture()
+    await handlePowerHistory({ method: 'GET', url: '/?latitude=41.3&longitude=69.24', socket: { remoteAddress: `duplicate-client-${index}` } }, capture.res)
+    return capture.output
+  }))
+  assert.ok(duplicateMisses.every(result => result.status === 200), 'Same-key cache misses should coalesce into one upstream read')
+  assert.equal(fetchCount - beforeDuplicateMiss, 1, 'Concurrent same-key cache misses must produce one upstream call')
+  const afterDuplicateMiss = fetchCount
+
+  const warm = responseCapture()
+  await handlePowerHistory({ method: 'GET', url: '/?latitude=41.4&longitude=69.34', socket: { remoteAddress: 'cache-warm' } }, warm.res)
+  assert.equal(warm.output.status, 200)
+  const callsAfterWarm = fetchCount
+  const cachedResults = await Promise.all(Array.from({ length: nodeCount }, async () => {
+    const capture = responseCapture()
+    await handlePowerHistory({ method: 'GET', url: '/?latitude=41.4&longitude=69.34', socket: { remoteAddress: 'same-client' } }, capture.res)
+    return capture.output
+  }))
+  assert.ok(cachedResults.every(result => result.status === 200), 'Warm-cache requests should bypass upstream rate limits')
+  assert.equal(fetchCount, callsAfterWarm, 'Warm-cache requests must not call the upstream service')
+
+  const rateMap = new Map()
+  for (let index = 0; index < 10_000; index++) consumeRateLimit(rateMap, `address-${index}`, { limit: 4, windowMs: 600_000, maxKeys: 256 })
+  assert.ok(rateMap.size <= 256, 'Rate-limit address storage must remain bounded')
+
+  process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY = '2'
+  process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT = '3'
+  const isolatedGate = await import(`${pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href}?capacity-test=1`)
+  let isolatedActive = 0
+  let isolatedPeak = 0
+  globalThis.fetch = async () => {
+    isolatedActive++
+    isolatedPeak = Math.max(isolatedPeak, isolatedActive)
+    await new Promise(resolve => setTimeout(resolve, 12))
+    isolatedActive--
+    return { ok: true }
+  }
+  const cancelled = new AbortController()
+  const flood = Array.from({ length: 20 }, (_, index) => isolatedGate.guardedFetch(`https://mock.invalid/${index}`, index === 4 ? { signal: cancelled.signal } : {}))
+  cancelled.abort()
+  const floodResults = await Promise.allSettled(flood)
+  const capacityRejected = floodResults.filter(result => result.status === 'rejected' && result.reason?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY').length
+  const abortedQueued = floodResults.filter(result => result.status === 'rejected' && result.reason?.name === 'AbortError').length
+  assert.equal(isolatedPeak, 2, 'Isolated upstream gate must enforce its concurrency limit')
+  assert.equal(capacityRejected, 15, 'Over-capacity queue must reject promptly instead of growing without bound')
+  assert.equal(abortedQueued, 1, 'Aborted queued work must be removed promptly')
+  assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 })
+  const overloadedResponse = responseCapture()
+  isolatedGate.sendUpstreamCapacity(overloadedResponse.res, 'Synthetic capacity test.')
+  assert.equal(overloadedResponse.output.status, 503)
+  assert.equal(overloadedResponse.output.headers['Retry-After'], '2')
+
+  const report = {
+    date: '2026-09-30',
+    upstream: 'fully mocked; no NASA/OpenAI requests were made',
+    powerHistory: {
+      concurrentUniqueRequests: nodeCount,
+      statusCounts: results.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {}),
+      elapsedMs,
+      peakMockUpstreamRequests: peakFetches,
+      configuredMaxConcurrent: upstreamGateSnapshot().maxConcurrent,
+      warmCacheHits: cachedResults.length,
+      coalescedSameKeyCacheMisses: duplicateMisses.length,
+      upstreamRequestsForCoalescedMisses: afterDuplicateMiss - beforeDuplicateMiss,
+      additionalUpstreamRequestsForWarmCacheHits: fetchCount - callsAfterWarm,
+    },
+    rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
+    backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued },
+  }
+  await fs.writeFile(path.join(buildDir, 'load-test-report-2026-09-30.json'), `${JSON.stringify(report, null, 2)}\n`)
+  console.log(JSON.stringify(report, null, 2))
+} finally {
+  globalThis.fetch = originalFetch
+}

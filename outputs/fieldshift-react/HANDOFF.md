@@ -194,3 +194,12 @@ Open `http://localhost:4178/#top`. Do not put NASA or AI credentials in frontend
 - Verification: `tsc -b` passed; Vite 6.4.3 production build passed using Node `--max-old-space-size=1536`. Initial JS is 217.74 kB (64.85 kB gzip); map vendor remains 297.43 kB (90.87 kB gzip) and is requested with the deferred map module. This is bundle evidence, not a measured browser RAM claim.
 - Stable NASA app behavior, NASA evidence, and pitch v13 are preserved from checkpoint v48. The build failure note from earlier checkpoints is superseded for this build; the limited-heap build succeeded.
 - Next functional-readiness work: inspect API routes for bounded concurrency, duplicate-request coalescing, cache limits, timeouts, and graceful upstream failure. Load-test against mocked NASA responses so stress runs do not burden NASA services. Only then proceed to broader responsive UI/UX work without changing planner or evidence behavior.
+
+## 30 September 2026 — bounded upstream work and load checks
+
+- Server-side NASA and advisor fetches now share a process-wide gate (default 32 active, 2,048 waiting); requests beyond capacity return 503 with `Retry-After: 2`. Aborted queued fetches are removed promptly.
+- NASA POWER monthly reads now coalesce simultaneous same-location cache misses. Warm cache reads bypass the uncached-request limiter. Rate-limit maps are strictly bounded per endpoint.
+- Node request/header/keep-alive timeouts and header count are set explicitly.
+- `SERVER_LOAD_VALIDATION_2026-09-30.md` records the mocked 1,000-request results and deployment limitations. No live NASA or OpenAI endpoint was stress-tested.
+- Verification passed: all server modules `node --check`; TypeScript build; Vite production build; mocked tests for 1,000 unique POWER reads, 1,000 duplicate cold reads, 1,000 warm reads, 10,000 rate-limit keys, queue saturation, and cancellation.
+- The updated local server process is listening on port 4177. Production limits are per process; deployment still needs a platform/API gateway budget and multi-replica load validation.

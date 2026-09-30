@@ -1,0 +1,30 @@
+{
+  "date": "2026-09-30",
+  "upstream": "fully mocked; no NASA/OpenAI requests were made",
+  "powerHistory": {
+    "concurrentUniqueRequests": 1000,
+    "statusCounts": {
+      "200": 1000
+    },
+    "elapsedMs": 488,
+    "peakMockUpstreamRequests": 32,
+    "configuredMaxConcurrent": 32,
+    "warmCacheHits": 1000,
+    "coalescedSameKeyCacheMisses": 1000,
+    "upstreamRequestsForCoalescedMisses": 1,
+    "additionalUpstreamRequestsForWarmCacheHits": 0
+  },
+  "rateLimitBookkeeping": {
+    "uniqueAddresses": 10000,
+    "retainedEntries": 256,
+    "configuredMaxKeys": 256
+  },
+  "backpressure": {
+    "configuredConcurrency": 2,
+    "configuredQueue": 3,
+    "overCapacityRejected": 15,
+    "queueSaturationResponse": 503,
+    "retryAfterSeconds": "2",
+    "abortedQueueEntriesRemoved": 1
+  }
+}

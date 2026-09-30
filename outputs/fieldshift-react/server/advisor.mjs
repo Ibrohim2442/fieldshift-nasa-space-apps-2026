@@ -1,3 +1,5 @@
+import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
+
 const maxBodyBytes = 12_000
 const requestWindows = new Map()
 const allowedValues = {
@@ -47,12 +49,7 @@ const claimGroundingInstructions = `The output schema is authoritative and repla
 const hlsFieldSamplingInstructions = 'hlsFieldObservations are separate paired, cloud-screened NDVI and derived NDMI summaries across systematic sample sites inside a user-supplied boundary. They are sparse 30 m site samples, not a complete raster, area-weighted field mean, or valid-area percentage. Report their sample-site spread and valid-sample count only as supplied; do not infer crop health or stress causality.'
 
 function rateLimited(req) {
-  const now = Date.now(), key = req.socket?.remoteAddress || 'unknown', windowMs = 10 * 60_000
-  const recent = (requestWindows.get(key) || []).filter(timestamp => now - timestamp < windowMs)
-  if (recent.length >= 15) { requestWindows.set(key, recent); return true }
-  recent.push(now); requestWindows.set(key, recent)
-  if (requestWindows.size > 1_000) for (const [address, timestamps] of requestWindows) if (!timestamps.some(timestamp => now - timestamp < windowMs)) requestWindows.delete(address)
-  return false
+  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 15, windowMs: 10 * 60_000, maxKeys: 1_000 })
 }
 
 export async function handleAdvisor(req, res, environment = process.env) {
@@ -164,7 +161,7 @@ export async function handleAdvisor(req, res, environment = process.env) {
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 25_000)
     let upstream
-    try { upstream = await fetch('https://api.openai.com/v1/responses', {
+    try { upstream = await guardedFetch('https://api.openai.com/v1/responses', {
       method: 'POST', signal: controller.signal,
       headers: { Authorization: `Bearer ${environment.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -209,6 +206,7 @@ export async function handleAdvisor(req, res, environment = process.env) {
     const sourceRefs = [...new Set(parsed.evidenceClaims.flatMap(claim => claim.evidenceIds))]
     return send(200, { summary: parsed.summary, fieldChecks: parsed.fieldChecks, evidenceClaims: parsed.evidenceClaims, sourceRefs })
   } catch (error) {
+    if (error?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY') return sendUpstreamCapacity(res, 'Advisor capacity is busy. Retry this request shortly.')
     if (error?.name === 'AbortError') return send(504, { error: 'AI request timed out. Try again.' })
     if (error instanceof SyntaxError) return send(400, { error: 'Could not read the request.' })
     console.error('FieldShift advisor error:', error?.message || 'unknown')

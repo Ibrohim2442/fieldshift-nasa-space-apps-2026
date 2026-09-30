@@ -1,0 +1,110 @@
+const configured = (value, fallback, maximum) => {
+  const parsed = Number(value)
+  return Number.isInteger(parsed) && parsed > 0 ? Math.min(parsed, maximum) : fallback
+}
+
+const maxConcurrent = configured(process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY, 32, 128)
+const maxQueued = configured(process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT, 2_048, 20_000)
+let active = 0
+const pending = []
+let rateLimitCalls = 0
+
+export function consumeRateLimit(windows, address, { limit, windowMs, maxKeys = 1_000 }) {
+  const now = Date.now()
+  const key = address || 'unknown'
+  const recent = (windows.get(key) || []).filter(at => now - at < windowMs)
+  const limited = recent.length >= limit
+  if (!limited) recent.push(now)
+  windows.delete(key)
+  windows.set(key, recent)
+  while (windows.size > maxKeys) windows.delete(windows.keys().next().value)
+  if (++rateLimitCalls % 128 === 0) {
+    for (const [candidate, values] of windows) {
+      if (!values.some(at => now - at < windowMs)) windows.delete(candidate)
+    }
+  }
+  return limited
+}
+
+export class UpstreamCapacityError extends Error {
+  constructor() {
+    super('FieldShift upstream request capacity is full.')
+    this.name = 'UpstreamCapacityError'
+    this.code = 'FIELDSHIFT_UPSTREAM_CAPACITY'
+  }
+}
+
+export function sendUpstreamCapacity(res, message = 'The data service is busy. Retry this request shortly.') {
+  if (res.headersSent || res.destroyed) return
+  res.writeHead(503, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Retry-After': '2',
+    'X-Content-Type-Options': 'nosniff',
+  })
+  res.end(JSON.stringify({ error: message }))
+}
+
+function start(task) {
+  if (task.signal?.aborted) {
+    task.cleanup()
+    task.reject(task.signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
+    return
+  }
+  task.cleanup()
+  active++
+  Promise.resolve()
+    .then(() => globalThis.fetch(task.input, task.options))
+    .then(task.resolve, task.reject)
+    .finally(() => {
+      active--
+      drain()
+    })
+}
+
+function drain() {
+  while (active < maxConcurrent && pending.length) {
+    const task = pending.shift()
+    if (task) start(task)
+  }
+}
+
+export function guardedFetch(input, options = {}) {
+  const signal = options.signal
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
+    const task = { input, options, signal, resolve, reject, abortListener: null, cleanup() {
+      if (task.abortListener) signal?.removeEventListener('abort', task.abortListener)
+      task.abortListener = null
+    } }
+    if (active < maxConcurrent) return start(task)
+    if (pending.length >= maxQueued) return reject(new UpstreamCapacityError())
+    if (signal) {
+      task.abortListener = () => {
+        const index = pending.indexOf(task)
+        if (index < 0) return
+        pending.splice(index, 1)
+        task.cleanup()
+        reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
+        drain()
+      }
+      signal.addEventListener('abort', task.abortListener, { once: true })
+    }
+    pending.push(task)
+  })
+}
+
+export function coalescedFetch(inFlight, key, input, options = {}) {
+  let shared = inFlight.get(key)
+  if (!shared) {
+    shared = guardedFetch(input, options)
+    inFlight.set(key, shared)
+    const clear = () => { if (inFlight.get(key) === shared) inFlight.delete(key) }
+    shared.then(clear, clear)
+  }
+  return shared.then(response => typeof response?.clone === 'function' ? response.clone() : response)
+}
+
+export function upstreamGateSnapshot() {
+  return { active, queued: pending.length, maxConcurrent, maxQueued }
+}

@@ -1,3 +1,4 @@
+import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
 import { discoverHlsScenes, hlsServices } from './hls-scene-discovery.mjs'
 import { parseHlsPixelValue } from './hls-values.mjs'
 
@@ -16,17 +17,12 @@ function cacheResult(key, value) {
 }
 
 function limited(req) {
-  const now = Date.now(), key = req.socket?.remoteAddress || 'unknown', windowMs = 10 * 60_000
-  const recent = (requestWindows.get(key) || []).filter(time => now - time < windowMs)
-  if (recent.length >= 10) { requestWindows.set(key, recent); return true }
-  recent.push(now); requestWindows.set(key, recent)
-  if (requestWindows.size > 500) for (const [ip, values] of requestWindows) if (!values.some(time => now - time < windowMs)) requestWindows.delete(ip)
-  return false
+  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 10, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 async function requestIdentify(service, params, signal) {
   const query = new URLSearchParams({ ...params, f: 'json' })
-  const response = await fetch(`${service}/identify?${query}`, { signal, headers: { Accept: 'application/json' } })
+  const response = await guardedFetch(`${service}/identify?${query}`, { signal, headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error(`NASA HLS image service returned ${response.status}.`)
   const result = await response.json()
   if (result.error) throw new Error('NASA HLS image service could not process this point.')
@@ -151,6 +147,7 @@ export async function handleHlsSample(req, res) {
     if (!incomplete) cacheResult(key, value)
     return send(200, value)
   } catch (error) {
+    if (error?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY') return sendUpstreamCapacity(res, 'NASA HLS capacity is busy. Retry this request shortly.')
     if (error?.name === 'AbortError') {
       console.warn(`FieldShift HLS point request timed out during ${stage} after ${Date.now() - startedAt} ms.`)
       return send(504, { error: 'NASA HLS point sampling timed out.' })

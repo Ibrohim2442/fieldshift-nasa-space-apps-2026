@@ -1,9 +1,12 @@
+import { coalescedFetch, consumeRateLimit, sendUpstreamCapacity } from './upstream-gate.mjs'
+
 const firstYear = 2001
 const precipitationBaselineStartYear = 2001
 const precipitationBaselineEndYear = 2020
 const precipitationReviewThreshold = 3.5
 const cacheTtlMs = 24 * 60 * 60_000
 const cache = new Map()
+const inFlight = new Map()
 const requestWindows = new Map()
 
 function validCoordinate(value, limit) {
@@ -79,21 +82,7 @@ function reviewPrecipitation(years) {
 }
 
 function limited(req) {
-  const now = Date.now()
-  const key = req.socket?.remoteAddress || 'unknown'
-  const recent = (requestWindows.get(key) || []).filter(at => now - at < 10 * 60_000)
-  if (recent.length >= 30) {
-    requestWindows.set(key, recent)
-    return true
-  }
-  recent.push(now)
-  requestWindows.set(key, recent)
-  if (requestWindows.size > 1_000) {
-    for (const [address, times] of requestWindows) {
-      if (!times.some(at => now - at < 10 * 60_000)) requestWindows.delete(address)
-    }
-  }
-  return false
+  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 30, windowMs: 10 * 60_000, maxKeys: 1_000 })
 }
 
 export async function handlePowerHistory(req, res) {
@@ -107,8 +96,6 @@ export async function handlePowerHistory(req, res) {
   }
 
   if (req.method !== 'GET') return send(405, { error: 'Use GET for NASA POWER climate history.' })
-  if (limited(req)) return send(429, { error: 'Climate-history request limit reached. Try again later.' })
-
   const query = new URL(req.url || '/', 'http://localhost').searchParams
   const latitudeText = query.get('latitude')
   const longitudeText = query.get('longitude')
@@ -131,6 +118,7 @@ export async function handlePowerHistory(req, res) {
     return send(200, cached.value, 'private, max-age=3600, stale-while-revalidate=86400')
   }
   if (cached) cache.delete(key)
+  if (!inFlight.has(key) && limited(req)) return send(429, { error: 'Climate-history request limit reached. Try again later.' })
 
   const params = new URLSearchParams({
     parameters: 'PRECTOTCORR,T2M',
@@ -144,7 +132,7 @@ export async function handlePowerHistory(req, res) {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 25_000)
   try {
-    const response = await fetch(`https://power.larc.nasa.gov/api/temporal/monthly/point?${params}`, {
+    const response = await coalescedFetch(inFlight, key, `https://power.larc.nasa.gov/api/temporal/monthly/point?${params}`, {
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     })
@@ -211,6 +199,7 @@ export async function handlePowerHistory(req, res) {
     while (cache.size > 100) cache.delete(cache.keys().next().value)
     return send(200, result, 'private, max-age=3600, stale-while-revalidate=86400')
   } catch (error) {
+    if (error?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY') return sendUpstreamCapacity(res, 'NASA data capacity is busy. Retry this request shortly.')
     if (error?.name === 'AbortError') return send(504, { error: 'NASA POWER monthly history timed out. Try again later.' })
     console.error('FieldShift POWER history error:', error?.message || 'unknown')
     return send(502, { error: 'NASA POWER monthly history is unavailable.' })

@@ -1,4 +1,5 @@
 import { fromArrayBuffer } from 'geotiff'
+import { consumeRateLimit, guardedFetch, sendUpstreamCapacity } from './upstream-gate.mjs'
 
 const service = 'https://maps.isric.org/mapserv'
 const layers = [
@@ -17,12 +18,7 @@ function send(res, status, body) {
 }
 
 function limited(req) {
-  const now = Date.now(), key = req.socket?.remoteAddress || 'unknown', windowMs = 10 * 60_000
-  const recent = (requestWindows.get(key) || []).filter(time => now - time < windowMs)
-  if (recent.length >= 6) { requestWindows.set(key, recent); return true }
-  recent.push(now); requestWindows.set(key, recent)
-  if (requestWindows.size > 500) for (const [ip, values] of requestWindows) if (!values.some(time => now - time < windowMs)) requestWindows.delete(ip)
-  return false
+  return consumeRateLimit(requestWindows, req.socket?.remoteAddress, { limit: 6, windowMs: 10 * 60_000, maxKeys: 500 })
 }
 
 function median(values) {
@@ -56,7 +52,7 @@ function buildCoverageUrl(layer, latitude, longitude) {
 }
 
 async function sampleLayer(layer, latitude, longitude, signal) {
-  const response = await fetch(buildCoverageUrl(layer, latitude, longitude), {
+  const response = await guardedFetch(buildCoverageUrl(layer, latitude, longitude), {
     signal,
     headers: { Accept: 'image/tiff' },
   })
@@ -84,8 +80,6 @@ async function sampleLayer(layer, latitude, longitude, signal) {
 
 export async function handleSoilGridsContext(req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'Use GET to request regional SoilGrids context.' })
-  if (limited(req)) return send(res, 429, { error: 'Soil context limit reached for this network. Try again later.' })
-
   const url = new URL(req.url || '/', 'http://localhost')
   const latitudeText = url.searchParams.get('latitude'), longitudeText = url.searchParams.get('longitude')
   if (latitudeText === null || longitudeText === null || !latitudeText.trim() || !longitudeText.trim()) return send(res, 400, { error: 'Latitude and longitude are required.' })
@@ -99,6 +93,7 @@ export async function handleSoilGridsContext(req, res) {
     return send(res, 200, cached.value)
   }
   if (cached) cache.delete(cacheKey)
+  if (limited(req)) return send(res, 429, { error: 'Soil context limit reached for this network. Try again later.' })
 
   const controller = new AbortController()
   let timedOut = false
@@ -110,6 +105,9 @@ export async function handleSoilGridsContext(req, res) {
     if (controller.signal.aborted) {
       if (timedOut && !res.destroyed) return send(res, 504, { error: 'SoilGrids took too long to return this neighborhood.' })
       return
+    }
+    if (results.every(result => result.status === 'rejected' && result.reason?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY')) {
+      return sendUpstreamCapacity(res, 'Soil-data capacity is busy. Retry this request shortly.')
     }
     const values = {}
     const validCells = {}
@@ -131,6 +129,7 @@ export async function handleSoilGridsContext(req, res) {
     while (cache.size > maxCacheEntries) cache.delete(cache.keys().next().value)
     return send(res, 200, body)
   } catch (error) {
+    if (error?.code === 'FIELDSHIFT_UPSTREAM_CAPACITY') return sendUpstreamCapacity(res, 'Soil-data capacity is busy. Retry this request shortly.')
     if (controller.signal.aborted) {
       if (timedOut && !res.destroyed) return send(res, 504, { error: 'SoilGrids took too long to return this neighborhood.' })
       return
