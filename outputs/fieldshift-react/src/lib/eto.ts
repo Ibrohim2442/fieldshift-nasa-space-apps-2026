@@ -25,11 +25,21 @@ function extraterrestrialRadiation(latitudeRadians: number, dayOfYear: number) {
 /** FAO-56 daily grass-reference ET₀ estimate. Returns null for incomplete input rows. */
 export function estimateReferenceEt0(day: WeatherDay, latitudeDegrees: number, elevationMeters: number): number | null {
   const values = [day.tempMean, day.tempMax, day.tempMin, day.relativeHumidity, day.wind2m, day.solarRadiation, day.surfacePressure]
-  if (values.some(invalid) || day.surfacePressure <= 0 || day.relativeHumidity < 0 || day.relativeHumidity > 100 || day.wind2m < 0) return null
+  const temperaturesPlausible = [day.tempMean,day.tempMax,day.tempMin].every(value=>value>=-90&&value<=65)
+    && day.tempMin<=day.tempMax
+    && day.tempMean>=day.tempMin-1
+    && day.tempMean<=day.tempMax+1
+  if (values.some(invalid)
+    || !Number.isFinite(latitudeDegrees) || Math.abs(latitudeDegrees)>90
+    || !Number.isFinite(elevationMeters)
+    || !temperaturesPlausible
+    || day.surfacePressure<10 || day.surfacePressure>120
+    || day.relativeHumidity<0 || day.relativeHumidity>100
+    || day.wind2m<0 || day.solarRadiation<0) return null
   const dayOfYear = Math.floor((Date.UTC(Number(day.date.slice(0,4)), Number(day.date.slice(4,6))-1, Number(day.date.slice(6,8))) - Date.UTC(Number(day.date.slice(0,4)),0,0)) / 86_400_000)
   const t = day.tempMean, tMax = day.tempMax, tMin = day.tempMin, rh = day.relativeHumidity
   const es = (saturationVaporPressure(tMax) + saturationVaporPressure(tMin)) / 2
-  const ea = es * rh / 100 // Approximation: daily mean RH paired with daily mean saturation pressure.
+  const ea = es * rh / 100 // FAO-56 Eq. 19: daily mean RH; less preferred than separate RHmax/RHmin inputs.
   const delta = 4098 * saturationVaporPressure(t) / ((t + 237.3) ** 2)
   const pressure = day.surfacePressure // NASA POWER PS is in kPa.
   const psychrometric = 0.000665 * pressure

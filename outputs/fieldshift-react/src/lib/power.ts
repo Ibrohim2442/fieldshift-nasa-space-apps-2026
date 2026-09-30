@@ -145,7 +145,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   }))
   const rain=days.reduce((sum,[,value])=>sum+value,0)
   const normalRain=baselineAvailable?monthly.reduce((sum,value)=>sum+value.normal,0):null
-  const validPressures=days.map(([date])=>pressure[date]).filter(value=>valid(value)&&value>0&&value<120)
+  const validPressures=days.map(([date])=>pressure[date]).filter(value=>valid(value)&&value>=10&&value<=120)
   const meanPressure=validPressures.reduce((sum,value)=>sum+value,0)/Math.max(1,validPressures.length)
   const inferredElevation=44330*(1-Math.pow(meanPressure/101.3,1/5.255))
   const et0Rows=days.flatMap(([date,precipitationMm])=>{
