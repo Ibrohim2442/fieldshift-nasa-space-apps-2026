@@ -11,7 +11,7 @@
 - Pitch deck: `../FieldShift_NASA_Space_Apps_Pitch_v9.pptx` - latest 8-slide deck, English slide text, Uzbek speaker notes, and cited sources. Its visual HLS evidence is a dated 29 September snapshot; speaker notes record the 30 September failed local API refresh and explain when the app uses the saved exact-pin response. All slides render pixel-identically to v8.
 - Judge prep: `../FieldShift_Judge_Brief_UZ_EN.md` — short English pitch, Uzbek cue lines, live-demo route, NASA source map, and evidence-safe answers to likely questions.
 - Deck source for future editing: `../../work/fieldshift-pitch-v8-build/edit_deck_v9.mjs`; final rendering and validation are beside it. It imports v8, updates only the HLS speaker note, and preserves both embedded chart workbooks.
-- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-30-v21.zip` (manifest lists file checksums; includes the daily POWER paired-day coverage UI and evidence handling, exact-pin NASA POWER and HLS fallback sources, the updated judge-scorecard crosswalk, v9 deck source, research documents, validation evidence, and current React build). v20 and earlier checkpoints remain preserved.
+- Portable checkpoint bundle: `../FieldShift-checkpoint-2026-09-30-v22.zip` (manifest lists file checksums; includes the daily POWER paired-day coverage UI and English/Uzbek judge-tour cue, evidence handling, exact-pin NASA POWER and HLS fallback sources, the updated judge-scorecard crosswalk, v9 deck source, research documents, validation evidence, and current React build). v21 and earlier checkpoints remain preserved.
 - `.env` was absent when the preview server restarted. The offline evidence advisor works; optional generative AI is not configured. Keep credentials server-side.
 
 ## Product work already in place
@@ -28,7 +28,7 @@
 - Added an NSIDC-backed soil-moisture explainer across the research roadmap and judge materials: SMAP L4 browse imagery, POWER MERRA-2 `GWETROOT`, and optional SoilGrids remain distinct signals; the SMAP 9 km grid and active 2026 reprocessing notice are explicit. Numeric SMAP remains a future Earthdata-authenticated, quality-flagged route.
 
 ## Latest implementation and verification
-- Daily NASA POWER handling now counts valid paired rain/mean-temperature dates inside the exact 12-complete-month UTC window and rejects negative rainfall and implausible mean temperatures. The panel, water-fit score explanation, local/advisor evidence, Markdown brief, and GeoJSON expose paired-day coverage; this is not a claim that optional POWER parameters have the same completeness. Rainfall, mean-temperature, and dry-spell summaries use paired observations only. Latest production bundle is `index-DvKRXrlO.js`; preview root and JS/CSS assets returned HTTP 200 on port 4178.
+- Daily NASA POWER handling now counts valid paired rain/mean-temperature dates inside the exact 12-complete-month UTC window and rejects negative rainfall and implausible mean temperatures. The panel, water-fit score explanation, local/advisor evidence, Markdown brief, and GeoJSON expose paired-day coverage; this is not a claim that optional POWER parameters have the same completeness. Rainfall, mean-temperature, and dry-spell summaries use paired observations only. The 90-second English/Uzbek judge tour names the count when live data are ready. Latest production bundle is `index-cq8yWhh6.js`; preview root and JS/CSS assets returned HTTP 200 on port 4178.
 - Rechecked on 30 September: the 4178 preview root and current JS/CSS assets returned HTTP 200. `/api/hls-sample` and `/api/power-climate-history` returned HTTP 502 again, meaning these local preview routes did not deliver fresh data; this does not establish a NASA service outage. Browser visual review and team feedback are still pending.
 - Rotation pathway cards show a per-score breakdown for water fit, crop diversity, and rotation balance, including raw values and the 30–90 clamp. Explanations expose water access, demand class, NASA POWER rain–ET₀ deficit, heat threshold, soil adjustment, known botanical families, legume/cover bonuses, and family-repeat penalties. Optional salinity fit is a separate 0–100 index with FAO-reference crop coverage. Build soil ranks by crop-family diversity as a proxy only; no soil-health change is estimated. The selected phase horizon is a planning view; repeated phases beyond a source-reported sequence are projections, not trial outcomes.
 - Source audit: the Khorezm study reports a cotton/cover-crop/cotton system but does not identify the cover-crop species; the UI now says “winter cover crop” and leaves its botanical family unknown. Karshi NT1 conflicts internally: the abstract/methods list chickpea while the crop-year results table records barley. The app provisionally follows the crop-year table and surfaces the discrepancy. Karshi and Tashkent treatments combine crop sequences with tillage and residue practices, and the Khorezm experiment also varies nitrogen and irrigation; pathway copy now states that the studies do not isolate sequence effects.
@@ -59,16 +59,17 @@
 - AppEEARS product metadata probe succeeded without credentials: API catalog HTTP 200, 187 product entries, both HLS-VI L30/S30 products available; NDVI/NDMI are 30 m int16, fill -19999, scale 0.0001. The HLS-VI quality endpoint reports no associated QA layers; the original HLS Fmask endpoint returns decoded bit-class metadata. No field pixels or authenticated tasks were requested.
 - Rebuilt the portable checkpoint at `../FieldShift-checkpoint-2026-09-30-v17.zip`. The bundle includes the current React source and production build, verified POWER chart workbooks and raw HLS point response, judge brief with the five-criterion rehearsal crosswalk and both exact-pin fallback explanations, research documents, decks v3-v8, deck edit/finalization scripts, NASA probes, validation receipts, and slide renders. `.env`, `node_modules`, and `.git` are excluded. The packager round-trips and SHA-256 checks every archived file and writes an archive checksum sidecar.
 - Latest portable bundle is `../FieldShift-checkpoint-2026-09-30-v19.zip`; it preserves deck v9 and records the corrected HLS fallback trigger in the research roadmap. It includes the v9 validation receipt and renders, updated handoff and judge brief, and current React build. The manifest, file hashes, required items, exclusions, archive digest, and sidecar were independently verified after creation.
-- Latest portable bundle is `../FieldShift-checkpoint-2026-09-30-v20.zip`; it includes the POWER missing-value hardening, current production build and asset hashes, documentation, and all previous deck/data evidence. The app server was restarted with the updated backend code and the preview root plus all four current assets returned HTTP 200.
+- Earlier portable bundle `../FieldShift-checkpoint-2026-09-30-v20.zip` preserves the POWER missing-value hardening, deck v9, and prior NASA data evidence.
+- Latest portable bundle is `../FieldShift-checkpoint-2026-09-30-v22.zip`; it includes paired-day coverage and the live judge-tour cue, current production assets, updated judge brief, documentation, and all previous deck/data evidence. Its independent verifier checks the manifest hashes, required items, and exclusions.
 
 ## First steps on resume
 
-1. Open the browser preview at `http://localhost:4177/#satellite`. If the server stopped during shutdown, restart it using the commands below, then refresh; the page re-fetches current NASA data.
+1. Open the latest browser preview at `http://localhost:4178/#top`. If it stopped during shutdown, restart it using the commands below, then refresh; the page re-fetches current NASA data.
 2. At the exact Tashkent demo pin, the POWER 2001–2025 card falls back to a dated VERIFIED SNAPSHOT if its live monthly request fails. It has no rainfall-review flags and remains independent of the rotation ranking. Other coordinates do not receive this fallback.
 3. Confirm the rainfall review state after restart. At the candidate Khorezm point (41.55, 60.63), the screen flags 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). POWER Daily and Monthly totals match within 0.3 mm, but there is no station validation and the HLS point request timed out; see NASA_DATA_ROADMAP.md.
 4. Keep the Tashkent point sample labeled ARCHIVE because its latest paired pixel is 112 days old on 30 September; the 29 September CMR/ImageServer catalog mismatch still needs careful explanation.
 5. Field sample is confirmed end-to-end at the API, including per-site rows and paired-null behavior. Do not present the synthetic Tashkent rectangle as a real farm. Recheck with a team-supplied farm polygon or create a clearly labeled Khorezm demo area if useful.
-6. Review `PRESENTATION.md` against live app behavior. Recheck NASA API routes before presenting; the 30 September local preview returned HTTP 502 for HLS and POWER history.
+6. Review `PRESENTATION.md` and the judge brief against live app behavior. Recheck NASA API routes before presenting; the latest 30 September local preview returned HTTP 502 for HLS and POWER history.
 7. Continue targeted NASA data research and gather the team's pitch/product feedback; add new integrations only when they improve a farm decision or the evidence trail.
 
 ## Start the local preview
@@ -77,11 +78,11 @@ From this folder in PowerShell:
 
 ```powershell
 pnpm build
-$env:PORT = '4177'
+$env:PORT = '4178'
 & 'C:\Users\Lenovo\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' --env-file-if-exists=.env server/index.mjs
 ```
 
-Open `http://localhost:4177/#top`. Do not put NASA or AI credentials in frontend code.
+Open `http://localhost:4178/#top`. Do not put NASA or AI credentials in frontend code.
 
 
 

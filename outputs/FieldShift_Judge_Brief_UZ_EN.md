@@ -7,6 +7,12 @@
 
 > Farmers make rotation choices with local soil and water limits, while the climate and satellite evidence they need is spread across datasets with different scales and dates. FieldShift brings NASA climate signals, satellite context, soil information, and farmer priorities into one transparent workspace. It compares crop sequences as screening options, shows where every signal came from, and exports a source-linked evidence brief. The goal is to help farmers and agronomists ask better local questions-not to replace their judgment with a yield forecast.
 
+## Daily POWER coverage cue
+
+When the climate panel says NASA POWER data are ready, point to the paired rain-and-mean-temperature day count and its expected-calendar-day denominator. Say: “We show how many daily pairs support this 12-month summary; missing, sentinel, negative-rain, and implausible-temperature values stay out of the paired statistics.” Clarify that this count describes the rain/temperature pair, not every optional POWER parameter. If the feed is unavailable, show no climate value and do not substitute zero.
+
+**O'zbekcha eslatma:** NASA POWER ma'lumoti tayyor bo'lsa, yog'in va o'rtacha harorat birga mavjud bo'lgan kunlar sonini ko'rsatamiz. Yetishmagan yoki shubhali qiymatlar nolga aylantirilmaydi; qamrov ko'rsatkichi faqat shu juft ko'rsatkichlarga tegishli. Ma'lumot kelmasa, iqlim qiymatini ko'rsatmaymiz.
+
 ## Judge-scorecard crosswalk
 
 The 2026 Field Shift challenge asks for a decision-support tool that joins NASA Earth observations with local soil information, crop characteristics, and farmer priorities. An official 2026 local-event page lists Impact, Creativity, Validity, Relevance, and Presentation as the five core criteria. The detailed judging document linked below is the 2025 guide; check the 2026 submission materials and your local-event instructions again when they are published. Use this table to rehearse the evidence, not to assume a score.
