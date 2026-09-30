@@ -3,7 +3,16 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v42 (30 September 2026)
+## Latest verified state - v43 (30 September 2026)
+
+- A direct NASA POWER Monthly API query at the exact Tashkent demo coordinate returned HTTP 200 through Node `fetch` on 30 September 2026. The response has 325 period keys per parameter: 300 monthly entries (01–12) and 25 annual aggregates (13). Units are PRECTOTCORR `mm/day` and T2M `C`, with no API messages.
+- Recomputing 2001–2025 annual rainfall from only months 01–12 (daily mean rate × calendar days) and day-weighting monthly T2M matched all 25 bundled snapshot pairs at display precision. NASA POWER month-13 annual aggregates are deliberately excluded from the app's calculation. The exact raw response, UTC capture time, query, counts, and response byte length are saved in `../../work/fieldshift-pitch-v8-build/power-monthly-demo-capture-2026-09-30.json`; its SHA-256 is recorded in validation v43.
+- The exact-demo-pin archive verification label now reads 30 September 2026. The live-demo guide, judge brief, data roadmap, and snapshot provenance comment describe the direct-source recheck and distinguish it from a live value for other locations.
+- TypeScript compilation and Vite 6.4.3 production build passed with 1,645 modules. Current entry asset: `dist/assets/index-Bq7HypNf.js` (214,777 bytes); map vendor and CSS assets remain unchanged.
+- Project Node server is running on port 4177 and serves the current `dist/` plus API handlers. The browser's saved local-page permission still prevents visual/runtime UI review. Team feedback remains unavailable; pitch v13 remains unchanged.
+- Checkpoint v43 captures the raw NASA response, reproducible capture script, updated snapshot labels and research/demo documents, current build, and this handoff. It is independently verified with the v43 verifier.
+
+## Previous verified state - v42 (30 September 2026)
 
 - NASA EONET count handling now distinguishes all valid matching event records in the API response from the four-item UI display. The client requests up to 100 records, reports when that cap is reached (the full total may be higher), and preserves a successful zero result as “no matches in this query,” never as hazard clearance. The advisor, downloaded brief, UI, and GeoJSON carry the same distinction.
 - NASA EONET v3 documentation defines `limit` as the number of events returned: https://eonet.gsfc.nasa.gov/docs/v3 . This supports the explicit 100-response cap disclosure.

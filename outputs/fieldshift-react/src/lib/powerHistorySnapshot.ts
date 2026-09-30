@@ -1,9 +1,10 @@
 import type { PowerClimateHistory } from './powerHistory'
 
-export const TASHKENT_POWER_SNAPSHOT_DATE = '2026-09-29'
+export const TASHKENT_POWER_SNAPSHOT_DATE = '2026-09-30'
 
 // Display-precision values transcribed from the embedded workbook in the v7 pitch deck.
-// The workbook records the last successful NASA POWER Monthly point request at 41.3, 69.24.
+// A direct NASA POWER response on 30 September 2026 revalidated all 25 annual values at display precision.
+// The raw request and response are archived in work/fieldshift-pitch-v8-build/power-monthly-demo-capture-2026-09-30.json.
 const tashkentPowerArchive: PowerClimateHistory = {
   available: true,
   startYear: 2001,
