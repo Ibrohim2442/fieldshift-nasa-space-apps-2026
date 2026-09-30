@@ -371,7 +371,8 @@ function HlsAvailabilityCard({ catalog, status, pointSample }: { catalog:HlsCata
       </div>
     })}</div>}
     {newerCmrGranule&&<small className="hls-catalog-gap-note">CMR lists granules newer than the numeric ImageServer catalog. The newest clear point index{pointDate?` is still dated ${pointDate}`:''}; FieldShift has not sampled a pixel from these newer granules.</small>}
-    <small className="hls-catalog-caveat">CMR confirms a granule footprint intersects the selected point; this is archive metadata, not a clear-pixel or vegetation measurement. HLS band downloads require Earthdata Login.</small>
+    <small className="hls-catalog-caveat">NASA reports a nominal 1.7-day HLS delivery latency when Level-1 and auxiliary inputs arrive. This conditional target does not explain this catalog gap. CMR footprints are archive metadata, not clear-pixel measurements; HLS downloads require Earthdata Login.</small>
+    <a href="https://hls.gsfc.nasa.gov/hls-data/" target="_blank" rel="noreferrer">NASA HLS product status + latency <ExternalLink size={10}/></a>
   </div>
 }
 

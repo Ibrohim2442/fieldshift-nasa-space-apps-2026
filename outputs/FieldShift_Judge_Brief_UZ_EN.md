@@ -1,7 +1,7 @@
 # FieldShift · Judge brief
 
-**Snapshot:** 29 September 2026  
-**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), [rotation evidence audit](fieldshift-react/ROTATION_EVIDENCE_AUDIT.md), and [pitch deck v7](FieldShift_NASA_Space_Apps_Pitch_v7.pptx).
+**Snapshot:** 30 September 2026  
+**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), [rotation evidence audit](fieldshift-react/ROTATION_EVIDENCE_AUDIT.md), and [pitch deck v8](FieldShift_NASA_Space_Apps_Pitch_v8.pptx).
 
 ## 35-second pitch (English)
 
@@ -44,7 +44,9 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 
 **Answer:** We show the actual age so an archived value cannot look like current crop status. On the 29 September 2026 check, the latest returned paired point observation was 10 June: NDVI 0.536296 and derived NDMI 0.243368, 111 days old. One of four scenes returned a paired pixel in the latest refresh; three had no valid pair and none failed. An earlier refresh that day returned two of four; the v7 slide shows the latest one-of-four refresh, and its notes explain the earlier result. NASA CMR listed newer granule metadata for the tile, while the public numeric ImageServer reported earlier global date extents. That observed catalog/service mismatch does not tell us why the pixel was unavailable, and metadata does not prove a clear pixel exists. We label the sample ARCHIVE and read current counts from the live app during the demo.
 
-**If asked about latency:** NASA describes typical HLS delivery latency around 2–3 days. Our observation is about this selected public numeric sampling route and point result, not a claim that the HLS archive itself is 111 days behind.
+**30 September recheck:** The same last confirmed 10 June pixel is **112 days old** today. The local HLS route returned HTTP 502, so no newer point value was verified; this does not prove NASA was unavailable. The v8 slide keeps the 29 September evidence snapshot and its speaker notes record this recheck. [NASA HLS status and conditional latency](https://hls.gsfc.nasa.gov/hls-data/)
+
+**If asked about latency:** NASA reports nominal HLS delivery latency of 1.7 days when all Level-1 and auxiliary atmospheric inputs are available. Our selected point result is archived, and the CMR/ImageServer mismatch remains unexplained; this nominal latency does not resolve it. Our observation is about this public numeric sampling route and point result, not a claim that the HLS archive itself is 112 days behind.
 
 ### “Are unusual rainfall years being deleted or called bad data?”
 

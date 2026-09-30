@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a",
-  "byteCount": 2435831,
+  "finalSha256": "993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449",
+  "byteCount": 2436302,
   "packageIntegrity": {
     "chart_count": 2,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -58,7 +58,7 @@
       "Segoe UI"
     ],
     "scriptFonts": {},
-    "referenceSha256": "5afe146492082ca4f39cd13762478581a725b7950198e739b224b616ca276b22",
+    "referenceSha256": "6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a",
     "referenceFontsVerifiedInEncodedText": true,
     "checked_text_script_count": 159,
     "native_font_rendering_verified": false,
@@ -75,7 +75,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 8,
-    "sha256": "6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a",
+    "sha256": "993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449",
     "runtimeNodeModules": "C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules",
     "nodeExecutable": "C:\\Users\\Lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
   },
@@ -114,7 +114,7 @@
     "native_chart_count": 2,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a",
+    "presentation_sha256": "993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449",
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 8,
     "source_text_emitted": false,
@@ -152,8 +152,11 @@
       "failed_slides": [],
       "formal_human_reviewed": false,
       "native_application_open_verified": false,
-      "package_sha256": "6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a",
+      "package_sha256": "993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449",
       "passed": true,
+      "required_embedded_workbook_slides": [
+        5
+      ],
       "results": [
         {
           "approved_source_figure_exception": false,
@@ -192,6 +195,7 @@
       "schema_version": "owner-private.quantitative-chart-native-gate.v1",
       "slide_count": 8,
       "source_attachments_accessed": false,
+      "target_application": "portable",
       "validated_slide_count": 1
     },
     "exitCode": 0,
@@ -199,6 +203,9 @@
     "requiredOwnerSlides": [
       5
     ],
-    "approvedSourceFigureExceptionSlides": []
+    "approvedSourceFigureExceptionSlides": [],
+    "requiredEmbeddedWorkbookChartOwnerSlides": [
+      5
+    ]
   }
 }

@@ -12,6 +12,8 @@ The goal is to make NASA observations easier to discuss alongside field tests an
 
 ## Live demo flow
 
+**30 September 2026 preview refresh:** The local HLS point and POWER-history routes both returned HTTP 502. This records a failure at the preview boundary, not proof that NASA services were down; no newer HLS pixel or POWER history was verified. Before the event, refresh the app and use its dates/status only after successful responses. If requests still fail, state which feed did not return and continue with only the date-labeled archive evidence.
+
 For a guided presentation, open **90-sec judge tour** in the app header. It shows an English line for judges and an Uzbek cue for each of three stops, with the current loaded climate period, selected crop pathway, and HLS sample state. Use its buttons to jump to the matching panel; continue to read changing NASA dates and statuses from the live screen.
 
 The climate panel now contains a **Long-term climate context** chart from NASA POWER Monthly. For the Tashkent demo point, the live request returned 25 complete years (2001–2025); its descriptive OLS slopes are +0.28 mm/year precipitation and +0.138 °C/decade annual mean temperature. Read the current values from the UI during a presentation. The rainfall total is reconstructed from monthly mean daily rates; every displayed year has 12 valid paired months. Explain that rain (~10 km GPM IMERG) and temperature (coarser MERRA-2) have different grid sizes, and that these untested linear slopes are not climate attribution, significance tests, forecasts, or crop-impact predictions.

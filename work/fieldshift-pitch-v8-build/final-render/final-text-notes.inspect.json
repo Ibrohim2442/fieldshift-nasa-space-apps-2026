@@ -1,0 +1,2207 @@
+[
+  {
+    "kind": "textbox",
+    "id": "sh/547294r6",
+    "slide": 1,
+    "name": "cover-title",
+    "text": "FieldShift",
+    "textPreview": "FieldShift",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      78,
+      148,
+      710,
+      94
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/k3yl0zql",
+    "slide": 1,
+    "name": "cover-subtitle",
+    "text": "Plan resilient crop rotations\nwith NASA Earth observations",
+    "textPreview": "Plan resilient crop rotations | with NASA Earth observations",
+    "textChars": 58,
+    "textLines": 2,
+    "bbox": [
+      82,
+      264,
+      760,
+      120
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/65g3298r",
+    "slide": 1,
+    "text": "NASA SPACE APPS CHALLENGE",
+    "textPreview": "NASA SPACE APPS CHALLENGE",
+    "textChars": 25,
+    "textLines": 1,
+    "bbox": [
+      82,
+      455,
+      520,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ts7md4r2",
+    "slide": 1,
+    "text": "A field adaptation decision-support prototype",
+    "textPreview": "A field adaptation decision-support prototype",
+    "textChars": 45,
+    "textLines": 1,
+    "bbox": [
+      82,
+      494,
+      620,
+      35
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/sryl4zqx",
+    "slide": 1,
+    "text": "Cover art is illustrative, not a NASA observation",
+    "textPreview": "Cover art is illustrative, not a NASA observation",
+    "textChars": 49,
+    "textLines": 1,
+    "bbox": [
+      825,
+      678,
+      385,
+      20
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/y90nupkv",
+    "slide": 1,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nFieldShift fermerning mahalliy sharoiti bilan NASA Yer kuzatuvlarini bir joyga olib keladi. U ekin almashuvini baholashga yordam beradi; hosilni bashorat qilmaydi va agronom tavsiyasini almashtirmaydi. Muqovadagi tasvir sun’iy yaratilgan illyustratsiya."
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/t8byxkn2",
+    "slide": 2,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/9072xkry",
+    "slide": 2,
+    "name": "slide-title",
+    "text": "Rotation is a local decision",
+    "textPreview": "Rotation is a local decision",
+    "textChars": 28,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/b29kza94",
+    "slide": 2,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/a10jqpsj",
+    "slide": 2,
+    "text": "02",
+    "textPreview": "02",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/x4r21kru",
+    "slide": 2,
+    "text": "Climate, soil and water shape what comes next.",
+    "textPreview": "Climate, soil and water shape what comes next.",
+    "textChars": 46,
+    "textLines": 1,
+    "bbox": [
+      72,
+      180,
+      1030,
+      68
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/w3i1sfa9",
+    "slide": 2,
+    "text": "Before choosing what to plant next, a farmer weighs:",
+    "textPreview": "Before choosing what to plant next, a farmer weighs:",
+    "textChars": 52,
+    "textLines": 1,
+    "bbox": [
+      72,
+      268,
+      600,
+      38
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/r65knqtk",
+    "slide": 2,
+    "text": "01",
+    "textPreview": "01",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      74,
+      333,
+      50,
+      42
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/q5wjelsz",
+    "slide": 2,
+    "text": "Climate and water",
+    "textPreview": "Climate and water",
+    "textChars": 17,
+    "textLines": 1,
+    "bbox": [
+      146,
+      331,
+      290,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ove9o7yd",
+    "slide": 2,
+    "text": "Rainfall, heat, dry spells and irrigation access",
+    "textPreview": "Rainfall, heat, dry spells and irrigation access",
+    "textChars": 48,
+    "textLines": 1,
+    "bbox": [
+      466,
+      333,
+      700,
+      42
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/mtwrmxg7",
+    "slide": 2,
+    "text": "02",
+    "textPreview": "02",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      74,
+      411,
+      50,
+      42
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/nu58f2hs",
+    "slide": 2,
+    "text": "Soil and crop history",
+    "textPreview": "Soil and crop history",
+    "textChars": 21,
+    "textLines": 1,
+    "bbox": [
+      146,
+      409,
+      290,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/wjy9sry9",
+    "slide": 2,
+    "text": "Texture, salinity, previous crop and residue",
+    "textPreview": "Texture, salinity, previous crop and residue",
+    "textChars": 44,
+    "textLines": 1,
+    "bbox": [
+      466,
+      411,
+      700,
+      42
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ahwrqhgj",
+    "slide": 2,
+    "text": "03",
+    "textPreview": "03",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      74,
+      489,
+      50,
+      42
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/bip8jmho",
+    "slide": 2,
+    "text": "Farm priorities",
+    "textPreview": "Farm priorities",
+    "textChars": 15,
+    "textLines": 1,
+    "bbox": [
+      146,
+      487,
+      290,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/cnupgny5",
+    "slide": 2,
+    "text": "Save water, build soil or avoid repeated crop families",
+    "textPreview": "Save water, build soil or avoid repeated crop families",
+    "textChars": 54,
+    "textLines": 1,
+    "bbox": [
+      466,
+      489,
+      700,
+      42
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/do3q9szq",
+    "slide": 2,
+    "text": "NASA Harvest-supported research has used satellite data and machine learning to study crop rotation across countries.",
+    "textPreview": "NASA Harvest-supported research has used satellite data and machine learning to study crop rotation across countries.",
+    "textChars": 117,
+    "textLines": 1,
+    "bbox": [
+      72,
+      583,
+      1050,
+      58
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/hwbqtkby",
+    "slide": 2,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nEkinlar ketma-ketligi suv, tuproq, ob-havo va fermerning maqsadiga mos kelishi kerak. NASA Harvest qo‘llab-quvvatlagan tadqiqotlarda sun’iy yo‘ldosh kuzatuvlari va machine learning bir nechta mamlakatdagi real dalalarda rotatsiya ta’sirini o‘rganish uchun ishlatilgan. FieldShift shu g‘oyani mahalliy qaror kontekstiga olib kiradigan prototip; u tadqiqot natijasini qayta ishlab chiqmaydi.\n\nSources:\n• NASA Earth Observatory, How to Rotate Crops: https://science.nasa.gov/earth/earth-observatory/how-to-rotate-crops-154601/"
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/re9g7yxo",
+    "slide": 3,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/cza94vmx",
+    "slide": 3,
+    "name": "slide-title",
+    "text": "From field context to an evidence brief",
+    "textPreview": "From field context to an evidence brief",
+    "textChars": 39,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/298ryl4v",
+    "slide": 3,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/3ah8rqlg",
+    "slide": 3,
+    "text": "03",
+    "textPreview": "03",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/m5cra54z",
+    "slide": 3,
+    "text": "01",
+    "textPreview": "01",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      92,
+      240,
+      58,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/n6ls3alk",
+    "slide": 3,
+    "text": "Describe the field",
+    "textPreview": "Describe the field",
+    "textChars": 18,
+    "textLines": 1,
+    "bbox": [
+      72,
+      322,
+      250,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/n2l4fq98",
+    "slide": 3,
+    "text": "Coordinates\nSoil · water · crop history",
+    "textPreview": "Coordinates | Soil · water · crop history",
+    "textChars": 39,
+    "textLines": 2,
+    "bbox": [
+      72,
+      374,
+      242,
+      86
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/943mhgre",
+    "slide": 3,
+    "text": "02",
+    "textPreview": "02",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      376,
+      240,
+      58,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/83ulovat",
+    "slide": 3,
+    "text": "Read NASA signals",
+    "textPreview": "Read NASA signals",
+    "textChars": 17,
+    "textLines": 1,
+    "bbox": [
+      356,
+      322,
+      250,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/v6l4jq94",
+    "slide": 3,
+    "text": "POWER climate\nHLS pixels · GIBS maps",
+    "textPreview": "POWER climate | HLS pixels · GIBS maps",
+    "textChars": 36,
+    "textLines": 2,
+    "bbox": [
+      356,
+      374,
+      242,
+      86
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/x8nml0ra",
+    "slide": 3,
+    "text": "03",
+    "textPreview": "03",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      660,
+      240,
+      58,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/w7ulsvqp",
+    "slide": 3,
+    "text": "Compare rotations",
+    "textPreview": "Compare rotations",
+    "textChars": 17,
+    "textLines": 1,
+    "bbox": [
+      640,
+      322,
+      250,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ja54na9g",
+    "slide": 3,
+    "text": "Regional crop sequences\nFarmer-selected priority",
+    "textPreview": "Regional crop sequences | Farmer-selected priority",
+    "textChars": 48,
+    "textLines": 2,
+    "bbox": [
+      640,
+      374,
+      242,
+      86
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/e10f2twf",
+    "slide": 3,
+    "text": "04",
+    "textPreview": "04",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      944,
+      240,
+      58,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/f29gbyx0",
+    "slide": 3,
+    "text": "Review the evidence",
+    "textPreview": "Review the evidence",
+    "textChars": 19,
+    "textLines": 1,
+    "bbox": [
+      924,
+      322,
+      250,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/03ix43e5",
+    "slide": 3,
+    "text": "Dates · sources\nAssumptions · field checks",
+    "textPreview": "Dates · sources | Assumptions · field checks",
+    "textChars": 42,
+    "textLines": 2,
+    "bbox": [
+      924,
+      374,
+      242,
+      86
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/14ryd8fq",
+    "slide": 3,
+    "text": "The output is a planning conversation starter, not a prescription.",
+    "textPreview": "The output is a planning conversation starter, not a prescription.",
+    "textChars": 66,
+    "textLines": 1,
+    "bbox": [
+      72,
+      526,
+      1050,
+      48
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/6d0fytg3",
+    "slide": 3,
+    "text": "Farm boundaries stay in the browser; only the selected sample coordinates are sent for NASA pixel requests.",
+    "textPreview": "Farm boundaries stay in the browser; only the selected sample coordinates are sent for NASA pixel requests.",
+    "textChars": 107,
+    "textLines": 1,
+    "bbox": [
+      72,
+      582,
+      1090,
+      48
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/ofy9wn61",
+    "slide": 3,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nFoydalanuvchi koordinata va dala ma’lumotlarini beradi. NASA POWER iqlim tarixini, HLS alohida 30 metrlik piksel qiymatlarini, GIBS esa xarita tasvirlarini beradi. So‘ng tizim rotatsiya variantlarini aniq ko‘rinadigan qoida asosida taqqoslaydi va manbalari hamda cheklovlari yozilgan brief tayyorlaydi. GeoJSON dala chegarasi brauzer ichida qoladi; NASA so‘rovida faqat tanlangan nuqtalar ishlatiladi.\n\nSources:\n• NASA POWER Monthly API: https://power.larc.nasa.gov/docs/services/api/temporal/monthly/\n• NASA HLS data products: https://hls.gsfc.nasa.gov/data-products/\n• NASA GIBS access basics: https://nasa-gibs.github.io/gibs-api-docs/access-basics/"
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/fu9sn2p0",
+    "slide": 4,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/1cj2d8b6",
+    "slide": 4,
+    "name": "slide-title",
+    "text": "NASA data has different scales",
+    "textPreview": "NASA data has different scales",
+    "textChars": 30,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/rm1k7yt4",
+    "slide": 4,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ql8jytsj",
+    "slide": 4,
+    "text": "04",
+    "textPreview": "04",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/doj29oba",
+    "slide": 4,
+    "text": "A map layer and a field pixel answer different questions.",
+    "textPreview": "A map layer and a field pixel answer different questions.",
+    "textChars": 57,
+    "textLines": 1,
+    "bbox": [
+      72,
+      178,
+      1050,
+      45
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/sna103ap",
+    "slide": 4,
+    "text": "Approximate product pixel sizes",
+    "textPreview": "Approximate product pixel sizes",
+    "textChars": 31,
+    "textLines": 1,
+    "bbox": [
+      72,
+      266,
+      450,
+      32
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/kbm987y5",
+    "slide": 4,
+    "text": "30 m",
+    "textPreview": "30 m",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      86,
+      300,
+      136,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/5cva1cfq",
+    "slide": 4,
+    "text": "HLS",
+    "textPreview": "HLS",
+    "textChars": 3,
+    "textLines": 1,
+    "bbox": [
+      52,
+      459,
+      204,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/i94r6xgz",
+    "slide": 4,
+    "text": "Paired pixel\nindices",
+    "textPreview": "Paired pixel | indices",
+    "textChars": 20,
+    "textLines": 2,
+    "bbox": [
+      42,
+      505,
+      224,
+      62
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/w72947yt",
+    "slide": 4,
+    "text": "250 m",
+    "textPreview": "250 m",
+    "textChars": 5,
+    "textLines": 1,
+    "bbox": [
+      362,
+      300,
+      136,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/x8vaxsfe",
+    "slide": 4,
+    "text": "MODIS",
+    "textPreview": "MODIS",
+    "textChars": 5,
+    "textLines": 1,
+    "bbox": [
+      328,
+      459,
+      204,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/a5kr2xg3",
+    "slide": 4,
+    "text": "Regional vegetation\nbrowse layer",
+    "textPreview": "Regional vegetation | browse layer",
+    "textChars": 32,
+    "textLines": 2,
+    "bbox": [
+      318,
+      505,
+      224,
+      62
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/g36tgryd",
+    "slide": 4,
+    "text": "≈9 km",
+    "textPreview": "≈9 km",
+    "textChars": 5,
+    "textLines": 1,
+    "bbox": [
+      668,
+      300,
+      136,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/h4fa9wfy",
+    "slide": 4,
+    "text": "SMAP L4",
+    "textPreview": "SMAP L4",
+    "textChars": 7,
+    "textLines": 1,
+    "bbox": [
+      634,
+      459,
+      204,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/p0batw72",
+    "slide": 4,
+    "text": "Root-zone moisture\nmodel + satellite",
+    "textPreview": "Root-zone moisture | model + satellite",
+    "textChars": 36,
+    "textLines": 2,
+    "bbox": [
+      624,
+      505,
+      224,
+      62
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/3ytsrmpw",
+    "slide": 4,
+    "text": "≈25 km",
+    "textPreview": "≈25 km",
+    "textChars": 6,
+    "textLines": 1,
+    "bbox": [
+      987,
+      300,
+      136,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/2xkrih8b",
+    "slide": 4,
+    "text": "NASA NEX",
+    "textPreview": "NASA NEX",
+    "textChars": 8,
+    "textLines": 1,
+    "bbox": [
+      953,
+      459,
+      204,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/1wbapc7q",
+    "slide": 4,
+    "text": "Climate scenario\ngrid cell",
+    "textPreview": "Climate scenario | grid cell",
+    "textChars": 26,
+    "textLines": 2,
+    "bbox": [
+      943,
+      505,
+      224,
+      62
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/gv29g7q5",
+    "slide": 4,
+    "text": "GIBS colors are regional context, not field values. SMAP L4 is model-assisted at 9 km; POWER root wetness is separate.",
+    "textPreview": "GIBS colors are regional context, not field values. SMAP L4 is model-assisted at 9 km; POWER root wetness is separate.",
+    "textChars": 118,
+    "textLines": 1,
+    "bbox": [
+      72,
+      599,
+      1110,
+      40
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/jyx0ra1s",
+    "slide": 4,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nHar bir qatlamning piksel o‘lchami va mazmuni boshqacha. HLS 30 metrli harmonizatsiya qilingan Landsat va Sentinel sirt kuzatuvlarini beradi; HLS ma’lumotlari sifat bayrog‘iga ega. MODIS xaritasi 250 metrli umumiy ko‘rinish, SMAP L4 taxminan 9 kilometrli model va sun’iy yo‘ldosh ma’lumoti aralashmasi, NEX esa taxminan 25 kilometrli iqlim ssenariy katagi. GIBS tez ko‘riladigan xarita tasvirlarini standart web xizmatlari orqali beradi; rangni nuqtadagi o‘lchov deb aytmaymiz.\n\nSources:\n• NASA HLS products and QA: https://hls.gsfc.nasa.gov/data-products/\n• NASA GIBS access and visualization services: https://nasa-gibs.github.io/gibs-api-docs/access-basics/\n• NASA NEX-GDDP-CMIP6 overview: https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/\n\nSMAP L4 ham dala nuqtasidagi o‘lchov emas. Bu 9 km va 3 soatlik model tahlili: SMAP L-band kuzatuvlari yer-sirt modeliga qo‘shiladi. Xarita qatlamidagi ranglar hududiy ko‘rinish beradi. NASA POWER GWETROOT esa MERRA-2 ning boshqa chuqurlik va vaqt qadamidagi model ko‘rsatkichi; bu ikki signalni bitta qiymatga birlashtirmaymiz.\n\nJoriy status (29 sentabr 2026): NSIDC SMAP Standard mahsulotlarining 2026-yil 14-maydan 28-iyulgacha bo‘lgan ma’lumotlarini geolokatsiya muammosi sabab qayta ishlayotganini bildirgan. Shu davrdan olingan raqamni aytishdan oldin hozirgi versiya va sifat bayroqlarini tekshiring. Faylga kirish uchun Earthdata Login kerak.\n\nSources:\n• SMAP L4 v8 and status: https://nsidc.org/data/spl4smgp/versions/8\n• NSIDC SMAP subset services: https://nsidc.org/data/user-resources/help-center/what-data-subsetting-reformatting-and-reprojection-services-are-available-smap-data\n• NASA POWER MERRA-2 root-zone moisture: https://gs6101-gmao.gsfc.nasa.gov/gmao-products/merra-2/faq_merra-2/"
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/vu5kbihc",
+    "slide": 5,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/dgbulwnm",
+    "slide": 5,
+    "name": "slide-title",
+    "text": "Climate context from seasons to decades",
+    "textPreview": "Climate context from seasons to decades",
+    "textChars": 39,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/z2tcnm5s",
+    "slide": 5,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/yhkbe1o7",
+    "slide": 5,
+    "text": "05",
+    "textPreview": "05",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/l4bupwny",
+    "slide": 5,
+    "text": "Tashkent demo point · 41.30° N, 69.24° E · not a surveyed farm",
+    "textPreview": "Tashkent demo point · 41.30° N, 69.24° E · not a surveyed farm",
+    "textChars": 62,
+    "textLines": 1,
+    "bbox": [
+      72,
+      164,
+      990,
+      32
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/032tgr6d",
+    "slide": 5,
+    "text": "460 mm",
+    "textPreview": "460 mm",
+    "textChars": 6,
+    "textLines": 1,
+    "bbox": [
+      72,
+      214,
+      340,
+      58
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/n6dcr65o",
+    "slide": 5,
+    "text": "RAIN · 1 SEP 2025–31 AUG 2026",
+    "textPreview": "RAIN · 1 SEP 2025–31 AUG 2026",
+    "textChars": 29,
+    "textLines": 1,
+    "bbox": [
+      72,
+      277,
+      354,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/m5kbi1oj",
+    "slide": 5,
+    "text": "16.2 °C",
+    "textPreview": "16.2 °C",
+    "textChars": 7,
+    "textLines": 1,
+    "bbox": [
+      448,
+      214,
+      340,
+      58
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/w32dkbuh",
+    "slide": 5,
+    "text": "MEAN TEMP · SAME 12 MONTHS",
+    "textPreview": "MEAN TEMP · SAME 12 MONTHS",
+    "textChars": 26,
+    "textLines": 1,
+    "bbox": [
+      448,
+      277,
+      354,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/x4vedgvm",
+    "slide": 5,
+    "text": "25 years",
+    "textPreview": "25 years",
+    "textChars": 8,
+    "textLines": 1,
+    "bbox": [
+      847,
+      214,
+      340,
+      58
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ahkvi1cb",
+    "slide": 5,
+    "text": "COMPLETE MONTHLY DATA · 2001–25",
+    "textPreview": "COMPLETE MONTHLY DATA · 2001–25",
+    "textChars": 31,
+    "textLines": 1,
+    "bbox": [
+      847,
+      277,
+      354,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/58vehgvy",
+    "slide": 5,
+    "text": "Annual precipitation",
+    "textPreview": "Annual precipitation",
+    "textChars": 20,
+    "textLines": 1,
+    "bbox": [
+      90,
+      314,
+      450,
+      30
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/i54fmlc7",
+    "slide": 5,
+    "text": "Annual mean temperature",
+    "textPreview": "Annual mean temperature",
+    "textChars": 23,
+    "textLines": 1,
+    "bbox": [
+      676,
+      314,
+      450,
+      30
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/j6dwfqds",
+    "slide": 5,
+    "text": "2001",
+    "textPreview": "2001",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      121,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/sb6xsvu9",
+    "slide": 5,
+    "text": "2001",
+    "textPreview": "2001",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      708,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/tcfel0vu",
+    "slide": 5,
+    "text": "2005",
+    "textPreview": "2005",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      196,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/hgrmpwj2",
+    "slide": 5,
+    "text": "2005",
+    "textPreview": "2005",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      783,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/gfi5grih",
+    "slide": 5,
+    "text": "2010",
+    "textPreview": "2010",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      289.75,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/fe94nm1w",
+    "slide": 5,
+    "text": "2010",
+    "textPreview": "2010",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      876.75,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ud0ne10b",
+    "slide": 5,
+    "text": "2015",
+    "textPreview": "2015",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      383.5,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/pkr6tgjy",
+    "slide": 5,
+    "text": "2015",
+    "textPreview": "2015",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      970.5,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/4ji5kbid",
+    "slide": 5,
+    "text": "2020",
+    "textPreview": "2020",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      477.25,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/3i94r61s",
+    "slide": 5,
+    "text": "2020",
+    "textPreview": "2020",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      1064.25,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/2h0ni107",
+    "slide": 5,
+    "text": "2025",
+    "textPreview": "2025",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      571,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/5o7mhcju",
+    "slide": 5,
+    "text": "2025",
+    "textPreview": "2025",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      1158,
+      567,
+      48,
+      22
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/kny587i9",
+    "slide": 5,
+    "text": "+0.28 mm/year rainfall · +0.138 °C/decade temperature",
+    "textPreview": "+0.28 mm/year rainfall · +0.138 °C/decade temperature",
+    "textChars": 53,
+    "textLines": 1,
+    "bbox": [
+      72,
+      608,
+      910,
+      31
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/atcjidg7",
+    "slide": 5,
+    "text": "Descriptive linear fits; not attribution, forecast or crop-impact estimates.",
+    "textPreview": "Descriptive linear fits; not attribution, forecast or crop-impact estimates.",
+    "textChars": 76,
+    "textLines": 1,
+    "bbox": [
+      72,
+      637,
+      1115,
+      24
+    ]
+  },
+  {
+    "kind": "chart",
+    "id": "ch/gvixw7qh",
+    "slide": 5,
+    "name": "Chart",
+    "chartType": "bar",
+    "bbox": [
+      65,
+      350,
+      540,
+      216
+    ]
+  },
+  {
+    "kind": "chart",
+    "id": "ch/1wry5c72",
+    "slide": 5,
+    "name": "Chart",
+    "chartType": "line",
+    "bbox": [
+      654,
+      350,
+      550,
+      216
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/i107q5of",
+    "slide": 5,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nNASA POWER nuqtaviy oylik qatoridan 2001–2025 yillar uchun to‘liq 12 oylik 25 yozuv olindi. Ilovada har bir yilning yog‘ini oylik o‘rtacha kunlik yomg‘irni oy kunlariga ko‘paytirib hisoblanadi; harorat oy kunlari bo‘yicha tortiladi. Ko‘rsatilgan +0.28 mm/yil va +0.138 °C/o‘n yil chiziqli tavsifiy qiyaliklar, statistik ahamiyat sinovi yoki sababiy xulosa emas. 2001–2020 median/MAD asosidagi eksplorator yomg‘ir tekshiruvi Tashkent qatorida hech bir yilni ko‘rib chiqish chegarasidan oshirmadi; bu sifat sinovi emas. Boshqa joylarda ko‘tarilgan yillarni stansiya kuzatuvi va POWER reliz qo‘llanmasi bilan tekshirish kerak. Belgilangan qiymatlar grafikda va qiyalik hisobida qoladi. NIST modified-z >3.5 konvensiyasi mumkin bo‘lgan chet qiymatni ko‘rib chiqishga chaqiradi; yog‘in taqsimoti og‘ishli bo‘lishi mumkin. POWER panjara/reanalysis qiymatlari, ferma stansiyasi emas; yomg‘ir va harorat panjaralari bir xil emas.\n\nSources:\n• NASA POWER Monthly API: https://power.larc.nasa.gov/docs/services/api/temporal/monthly/\n• NASA POWER data-source methodology: https://power.larc.nasa.gov/docs/methodology/data/sources/\n• NASA POWER Release Guide: https://power.larc.nasa.gov/docs/release-guide/\n• NIST modified z-score guidance: https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm"
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/50bqpcj2",
+    "slide": 6,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/yhg7epsj",
+    "slide": 6,
+    "name": "slide-title",
+    "text": "HLS pixels come with gaps",
+    "textPreview": "HLS pixels come with gaps",
+    "textChars": 25,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/87ipkzal",
+    "slide": 6,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/98rqt4r6",
+    "slide": 6,
+    "text": "06",
+    "textPreview": "06",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ml07i9sv",
+    "slide": 6,
+    "text": "One point sample",
+    "textPreview": "One point sample",
+    "textChars": 16,
+    "textLines": 1,
+    "bbox": [
+      72,
+      174,
+      450,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/7m98ru9g",
+    "slide": 6,
+    "text": "0.536 NDVI",
+    "textPreview": "0.536 NDVI",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      217,
+      350,
+      57
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/oryp8fah",
+    "slide": 6,
+    "text": "0.243 NDMI",
+    "textPreview": "0.243 NDMI",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      276,
+      350,
+      46
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/pc76hkr2",
+    "slide": 6,
+    "text": "Landsat 8/9 · 10 Jun 2026 · 111d old at 29 Sep 2026",
+    "textPreview": "Landsat 8/9 · 10 Jun 2026 · 111d old at 29 Sep 2026",
+    "textChars": 51,
+    "textLines": 1,
+    "bbox": [
+      72,
+      329,
+      500,
+      32
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/h4bupgn6",
+    "slide": 6,
+    "text": "Latest refresh: 1/4 scenes had a paired pixel · ARCHIVE",
+    "textPreview": "Latest refresh: 1/4 scenes had a paired pixel · ARCHIVE",
+    "textChars": 55,
+    "textLines": 1,
+    "bbox": [
+      72,
+      365,
+      520,
+      44
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/w32twb6l",
+    "slide": 6,
+    "text": "Prior refresh also returned 25 May · 0.667 NDVI / 0.291 NDMI",
+    "textPreview": "Prior refresh also returned 25 May · 0.667 NDVI / 0.291 NDMI",
+    "textChars": 60,
+    "textLines": 1,
+    "bbox": [
+      72,
+      405,
+      520,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/u1kbu1ov",
+    "slide": 6,
+    "text": "Synthetic field sample",
+    "textPreview": "Synthetic field sample",
+    "textChars": 22,
+    "textLines": 1,
+    "bbox": [
+      665,
+      174,
+      480,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/5svutgni",
+    "slide": 6,
+    "text": "12 / 12 sites",
+    "textPreview": "12 / 12 sites",
+    "textChars": 13,
+    "textLines": 1,
+    "bbox": [
+      665,
+      217,
+      330,
+      57
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/47mt0b6x",
+    "slide": 6,
+    "text": "10 June 2026 · 111d old at 29 Sep 2026 · 1 / 4 scenes",
+    "textPreview": "10 June 2026 · 111d old at 29 Sep 2026 · 1 / 4 scenes",
+    "textChars": 53,
+    "textLines": 1,
+    "bbox": [
+      665,
+      276,
+      520,
+      32
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/j6dcr65c",
+    "slide": 6,
+    "text": "Median and middle 50% across 12 systematic sites",
+    "textPreview": "Median and middle 50% across 12 systematic sites",
+    "textChars": 48,
+    "textLines": 1,
+    "bbox": [
+      665,
+      317,
+      525,
+      32
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/i54bylor",
+    "slide": 6,
+    "text": "NDVI",
+    "textPreview": "NDVI",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      665,
+      394,
+      92,
+      27
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/twfux0ne",
+    "slide": 6,
+    "text": "NDMI",
+    "textPreview": "NDMI",
+    "textChars": 4,
+    "textLines": 1,
+    "bbox": [
+      665,
+      457,
+      92,
+      27
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/qpwnet0b",
+    "slide": 6,
+    "text": "0.403  ·  IQR 0.271–0.638",
+    "textPreview": "0.403  ·  IQR 0.271–0.638",
+    "textChars": 25,
+    "textLines": 1,
+    "bbox": [
+      1088,
+      397,
+      150,
+      39
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ydgnit07",
+    "slide": 6,
+    "text": "0.217  ·  IQR 0.079–0.294",
+    "textPreview": "0.217  ·  IQR 0.079–0.294",
+    "textChars": 25,
+    "textLines": 1,
+    "bbox": [
+      1088,
+      460,
+      150,
+      39
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/zep4byhs",
+    "slide": 6,
+    "text": "0.0",
+    "textPreview": "0.0",
+    "textChars": 3,
+    "textLines": 1,
+    "bbox": [
+      764,
+      503,
+      40,
+      23
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/gju58ji9",
+    "slide": 6,
+    "text": "0.5",
+    "textPreview": "0.5",
+    "textChars": 3,
+    "textLines": 1,
+    "bbox": [
+      910,
+      503,
+      40,
+      23
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/1k3mhozu",
+    "slide": 6,
+    "text": "1.0",
+    "textPreview": "1.0",
+    "textChars": 3,
+    "textLines": 1,
+    "bbox": [
+      1056,
+      503,
+      40,
+      23
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/jet8nm1c",
+    "slide": 6,
+    "text": "The test boundary is an illustrative 0.42 × 0.40 km rectangle, not a real farm. The sample-site median and IQR are not area-weighted field estimates.",
+    "textPreview": "The test boundary is an illustrative 0.42 × 0.40 km rectangle, not a real farm. The sample-site median and IQR are not area-weighted fiel...",
+    "textChars": 149,
+    "textLines": 1,
+    "bbox": [
+      72,
+      550,
+      1110,
+      53
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/idk7ehkr",
+    "slide": 6,
+    "text": "As of 29 Sep 2026: CMR lists September granules; ImageServer numeric coverage ends in July. Newer pixels are not sampled.",
+    "textPreview": "As of 29 Sep 2026: CMR lists September granules; ImageServer numeric coverage ends in July. Newer pixels are not sampled.",
+    "textChars": 121,
+    "textLines": 1,
+    "bbox": [
+      72,
+      614,
+      1110,
+      38
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/x8f69ofe",
+    "slide": 6,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nBirinchi ko‘rsatkich Tashkent demo koordinatasidagi bitta HLS Landsat pikselidir: NDVI 0.536296, NDMI 0.243368, 2026-06-10; 2026-09-29 holatida 111 kunlik va arxiv konteksti. 29-sentabrning eng so‘nggi yangilanishida tanlangan to‘rtta sahnadan 1 tasida juft piksel qaytdi; 3 tasida yaroqli juft piksel bo‘lmadi, so‘rov yoki katalog xatosi kuzatilmadi. Shu kundagi oldingi yangilanishda 2 ta juft kuzatuv, 10-iyun va 25-may, qaytgan; mavjudlik so‘rovlar orasida o‘zgarib turdi. Ikkinchi natija demo koordinatasi atrofidagi sun’iy, taxminan 0.42 × 0.40 km to‘rtburchakdan 12 muntazam nuqta bilan 10-iyun kuni olingan: 12/12 nuqtada o‘sha sahnada qiymat bor. Median va IQR faqat shu namuna nuqtalari uchun; maydonni to‘liq qamrab olmaydi va maydon bo‘yicha og‘irlanmagan. NASA CMR sentabr granula metama’lumotlarini beradi, lekin numeric ImageServer katalogining global vaqt qamrovi iyulda tugaydi; CMR oyoq izi aniqlangan bo‘lishi qiymatni piksel darajasida o‘qigan degani emas. NDMI NIR-SWIR1 nisbati asosidagi namlik proksisi; barg suvi o‘lchovi yoki stress tashxisi emas.\n\nSources:\n• NASA HLS product resolution and QA: https://hls.gsfc.nasa.gov/data-products/\n• NASA CMR Search API spatial granule queries: https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html\n• Esri ImageServer Identify: https://developers.arcgis.com/rest/services-reference/enterprise/identify-image-service/\n\nMahalliy previewni qayta tekshirish (30-sentabr 2026): Eng so'nggi tasdiqlangan Tashkent HLS nuqtasi 2026-06-10 dagi NDVI 0.536296 va NDMI 0.243368; 30-sentabr holatida 112 kunlik. 29-sentabrning oxirgi muvaffaqiyatli yangilanishida tanlangan to'rtta sahnadan bittasi juft piksel qaytargan. 30-sentabrda mahalliy FieldShift preview route'lari /api/hls-sample va /api/power-climate-history HTTP 502 qaytardi. Bu preview chegarasidagi xatoni ko'rsatadi; NASA upstream xizmatlari ishlamayotganini isbotlamaydi. Bugun yangi NASA pikseli yoki POWER tarixi tasdiqlanmadi. Taqdimotdan oldin qayta yangilang; muvaffaqiyatsiz so'rovni live deb ko'rsatmang.\n\nNASA nominal HLS latency'sini 1.7 kun deb beradi, agar barcha Level-1 va yordamchi atmosfera ma'lumotlari vaqtida kelsa. Bu shartli latency CMR/ImageServer katalog tafovutini izohlamaydi.\n\nSources:\n• NASA HLS status, product coverage, and conditional latency: https://hls.gsfc.nasa.gov/hls-data/\n• NASA HLS data access and caveats: https://hls.gsfc.nasa.gov/data-access-and-tools/\n• NASA CMR Search API: https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html"
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/q143ylov",
+    "slide": 7,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/cb2tkvap",
+    "slide": 7,
+    "name": "slide-title",
+    "text": "Rotation options follow farmer priorities",
+    "textPreview": "Rotation options follow farmer priorities",
+    "textChars": 41,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ydkbm5sv",
+    "slide": 7,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/zedcfa9g",
+    "slide": 7,
+    "text": "07",
+    "textPreview": "07",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/kzmdova1",
+    "slide": 7,
+    "text": "Current demo inputs",
+    "textPreview": "Current demo inputs",
+    "textChars": 19,
+    "textLines": 1,
+    "bbox": [
+      72,
+      174,
+      360,
+      30
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/l0vuh0rm",
+    "slide": 7,
+    "text": "Loam  ·  limited water  ·  irrigated  ·  previous crop: cotton",
+    "textPreview": "Loam  ·  limited water  ·  irrigated  ·  previous crop: cotton",
+    "textChars": 62,
+    "textLines": 1,
+    "bbox": [
+      72,
+      211,
+      1050,
+      36
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/eh0ba1sr",
+    "slide": 7,
+    "text": "TOP MATCH FOR THESE SETTINGS",
+    "textPreview": "TOP MATCH FOR THESE SETTINGS",
+    "textChars": 28,
+    "textLines": 1,
+    "bbox": [
+      72,
+      291,
+      420,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/baxkjqlk",
+    "slide": 7,
+    "text": "Cotton",
+    "textPreview": "Cotton",
+    "textChars": 6,
+    "textLines": 1,
+    "bbox": [
+      72,
+      360,
+      230,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/a9ojq5kz",
+    "slide": 7,
+    "text": "→",
+    "textPreview": "→",
+    "textChars": 1,
+    "textLines": 1,
+    "bbox": [
+      309,
+      358,
+      58,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/cbq1sv25",
+    "slide": 7,
+    "text": "Cover crop",
+    "textPreview": "Cover crop",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      365,
+      360,
+      285,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/n6x0fqlo",
+    "slide": 7,
+    "text": "→",
+    "textPreview": "→",
+    "textChars": 1,
+    "textLines": 1,
+    "bbox": [
+      657,
+      358,
+      58,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/p8fih03e",
+    "slide": 7,
+    "text": "Cotton",
+    "textPreview": "Cotton",
+    "textChars": 6,
+    "textLines": 1,
+    "bbox": [
+      713,
+      360,
+      230,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/o761ov2t",
+    "slide": 7,
+    "text": "→",
+    "textPreview": "→",
+    "textChars": 1,
+    "textLines": 1,
+    "bbox": [
+      950,
+      358,
+      58,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/eh4jil4r",
+    "slide": 7,
+    "text": "Cover crop",
+    "textPreview": "Cover crop",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      1005,
+      360,
+      206,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/id4ju1oz",
+    "slide": 7,
+    "text": "Water fit 54  ·  Crop diversity 63  ·  Rotation balance 52",
+    "textPreview": "Water fit 54  ·  Crop diversity 63  ·  Rotation balance 52",
+    "textChars": 58,
+    "textLines": 1,
+    "bbox": [
+      72,
+      457,
+      950,
+      34
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/jedkn654",
+    "slide": 7,
+    "text": "Core scores 30–90 · salinity index 0–100 · screening rules, not outcomes",
+    "textPreview": "Core scores 30–90 · salinity index 0–100 · screening rules, not outcomes",
+    "textChars": 72,
+    "textLines": 1,
+    "bbox": [
+      72,
+      497,
+      1105,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/4fm1wb6p",
+    "slide": 7,
+    "text": "Other options: cotton–wheat–sorghum · cotton–wheat–soybean · cotton–wheat–maize",
+    "textPreview": "Other options: cotton–wheat–sorghum · cotton–wheat–soybean · cotton–wheat–maize",
+    "textChars": 79,
+    "textLines": 1,
+    "bbox": [
+      72,
+      554,
+      1120,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/50v2pgna",
+    "slide": 7,
+    "text": "Khorezm trial varied tillage, residue, nitrogen and irrigation; cover-crop species remains unspecified.",
+    "textPreview": "Khorezm trial varied tillage, residue, nitrogen and irrigation; cover-crop species remains unspecified.",
+    "textChars": 103,
+    "textLines": 1,
+    "bbox": [
+      72,
+      607,
+      1125,
+      38
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/gnmp4jqx",
+    "slide": 7,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nHozirgi demo sozlamalari — loam tuproq, cheklangan suv, sug‘oriladigan tizim va oldingi ekin paxta — uchun birinchi variant paxta va cover crop ketma-ketligi. Ilovada endi 'winter cover crop' deb ko‘rsatilgan. Khorezm tadqiqoti paxta/cover-crop/paxta tizimini o‘rgangan, ammo cover-crop turini aniqlamagan. Tajriba tillage, qoldiq, azot me’yori va sug‘orish usullarini ham o‘zgartirgan, shuning uchun natijani faqat rotatsiyaga bog‘lamaymiz. Ekish vaqti, sho‘rlanish va suv rejasini mahalliy mutaxassis bilan tekshirish kerak. Tashkent tadqiqotidagi paxta ketma-ketliklari ham turli tillage usullari bilan solishtirilgan. 54, 63 va 52 — faqat uchta qoidaviy nisbiy mezon. Bu hosil, foyda yoki tuproq salomatligi o‘zgarishi o‘lchovi emas. Boshqa fermer ustuvorligini tanlasa reyting o‘zgarishi mumkin.\n\nSources:\n• FAO AGRIS record, cotton / winter cover-crop system in Khorezm: https://agris.fao.org/search/en/records/674867fc7625988a371b20d1\n• Khaitov & Allanov (2014), cotton rotations with no-till in Uzbekistan: https://dergipark.org.tr/en/pub/ejss/article/73444\n• Nurbekov et al. (2024), rainfed Karshi rotation study: https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2024.1453976/full"
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/lgbepgvm",
+    "slide": 8,
+    "name": "wordmark",
+    "text": "FIELDSHIFT",
+    "textPreview": "FIELDSHIFT",
+    "textChars": 10,
+    "textLines": 1,
+    "bbox": [
+      72,
+      30,
+      230,
+      26
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/18byd4zy",
+    "slide": 8,
+    "name": "slide-title",
+    "text": "Validate with a real field",
+    "textPreview": "Validate with a real field",
+    "textChars": 26,
+    "textLines": 1,
+    "bbox": [
+      72,
+      72,
+      1136,
+      82
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ri9g7uhw",
+    "slide": 8,
+    "text": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textPreview": "NASA SPACE APPS · FIELD ADAPTATION",
+    "textChars": 34,
+    "textLines": 1,
+    "bbox": [
+      72,
+      680,
+      560,
+      20
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/6h0fypgb",
+    "slide": 8,
+    "text": "08",
+    "textPreview": "08",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      1165,
+      675,
+      43,
+      28
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/tkby9kzm",
+    "slide": 8,
+    "text": "The next test is small enough to do with one farm.",
+    "textPreview": "The next test is small enough to do with one farm.",
+    "textChars": 50,
+    "textLines": 1,
+    "bbox": [
+      72,
+      180,
+      1035,
+      51
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/sjix0zy1",
+    "slide": 8,
+    "text": "01",
+    "textPreview": "01",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      76,
+      282,
+      62,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/je9g3ahk",
+    "slide": 8,
+    "text": "A real field boundary",
+    "textPreview": "A real field boundary",
+    "textChars": 21,
+    "textLines": 1,
+    "bbox": [
+      166,
+      280,
+      340,
+      37
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/id0fu50z",
+    "slide": 8,
+    "text": "One team-approved WGS84 polygon",
+    "textPreview": "One team-approved WGS84 polygon",
+    "textChars": 31,
+    "textLines": 1,
+    "bbox": [
+      535,
+      282,
+      630,
+      38
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/98rehwve",
+    "slide": 8,
+    "text": "02",
+    "textPreview": "02",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      76,
+      373,
+      62,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/m5gvmhwn",
+    "slide": 8,
+    "text": "Known field conditions",
+    "textPreview": "Known field conditions",
+    "textChars": 22,
+    "textLines": 1,
+    "bbox": [
+      166,
+      371,
+      340,
+      37
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/n6pwfmd8",
+    "slide": 8,
+    "text": "Soil test, irrigation access and crop history",
+    "textPreview": "Soil test, irrigation access and crop history",
+    "textChars": 45,
+    "textLines": 1,
+    "bbox": [
+      535,
+      373,
+      630,
+      38
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/1k7edwv2",
+    "slide": 8,
+    "text": "03",
+    "textPreview": "03",
+    "textChars": 2,
+    "textLines": 1,
+    "bbox": [
+      76,
+      464,
+      62,
+      40
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/ehgvihwr",
+    "slide": 8,
+    "text": "Local review",
+    "textPreview": "Local review",
+    "textChars": 12,
+    "textLines": 1,
+    "bbox": [
+      166,
+      462,
+      340,
+      37
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/zipwbmdc",
+    "slide": 8,
+    "text": "Station comparison and agronomist feedback",
+    "textPreview": "Station comparison and agronomist feedback",
+    "textChars": 42,
+    "textLines": 1,
+    "bbox": [
+      535,
+      464,
+      630,
+      38
+    ]
+  },
+  {
+    "kind": "textbox",
+    "id": "sh/kfixwbe1",
+    "slide": 8,
+    "text": "NASA observations start the discussion. Field evidence and local expertise shape the plan.",
+    "textPreview": "NASA observations start the discussion. Field evidence and local expertise shape the plan.",
+    "textChars": 90,
+    "textLines": 1,
+    "bbox": [
+      72,
+      583,
+      1090,
+      52
+    ]
+  },
+  {
+    "kind": "notes",
+    "id": "nt/fu1gfa1s",
+    "slide": 8,
+    "text": "O‘zbekcha taqdimot eslatmasi:\nKeyingi bosqich — jamoamiz topgan haqiqiy dala chegarasida sinash. Tuproq tahlili, sug‘orish imkoniyati va oxirgi ekin tarixi kiritiladi. Agar stansiya kundalik ma’lumoti bo‘lsa, NASA POWER bilan bir xil UTC sanalari va birliklarida solishtiramiz. Rotatsiya variantlarini mahalliy agronom va fermer bilan ko‘rib chiqamiz. Shundan keyingina foydalilik va mahalliy xulosalar haqida da’vo qilamiz."
+  }
+]
