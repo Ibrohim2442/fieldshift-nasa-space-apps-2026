@@ -3,10 +3,10 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v40 (30 September 2026)
+## Latest verified state - v41 (30 September 2026)
 
 - Fixed an unescaped apostrophe in `server/advisor.mjs` that made the advisor prompt invalid JavaScript. All server `.mjs` syntax checks and the TypeScript build passed afterward.
-- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-KHUAfviw.js` (212,330 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation, updated Uzbek tour wording, the canola species-coverage correction, and the standalone salinity interpretation in downloaded briefs.
+- Minified Vite 6.4.3 production build passed with 1,645 modules. `dist/index.html` references `index-BQrgyHcf.js` (213,304 bytes), `index-D3qofuTK.css` (46,741 bytes), `map-vendor-SUIWnIc-.js` (297,428 bytes), and `map-vendor-CIGW-MKW.css` (15,607 bytes). Main bundle includes the cross-product rainfall limitation, updated Uzbek tour wording, the canola species-coverage correction, the standalone salinity interpretation in downloaded briefs, and explicit evidence-export statuses.
 - Pitch v13 corrects slide 5: the visible label identifies the 2001–2025 POWER Monthly MERRA-2 series, and its footnote says recent daily IMERG is a separate product. Uzbek speaker notes distinguish the roughly 0.5° × 0.625° MERRA-2 meteorology grid from daily ~0.1° IMERG and explain the cross-product limit. All 8 slides remain; only slide 5 changed, its layout geometry stayed fixed, and the other 7 rendered slides match v12. The finalizer found 0 integrity/layout findings and retained both editable charts and workbooks. Native PowerPoint opening is not verified.
 - Final deck: `../FieldShift_NASA_Space_Apps_Pitch_v13.pptx` (8 slides; SHA-256 `72f6cf280605250c0d8904fbf1e72dddfd3a1cf298cb078277545da68cc28100`).
 - The production preview was started at `http://localhost:4177/#top`; a live HTTP HEAD request returned 200 and the preview session remained active at handoff. The existing browser tab is open, but page automation is blocked by the user's saved browser permission; refresh the tab manually to load the current asset names. No live NASA request was made in this build update.
@@ -23,6 +23,9 @@
 - Downloaded FieldShift briefs now explain that the optional 0–100 salinity screen includes only phases with quantitative FAO ECe references, displays that coverage, holds lab ECe constant across phases, is not predicted yield, and excludes species-unspecified canola because FAO *B. rapa* and *B. napus* values differ.
 - TypeScript compilation passed. Vite 6.4.3 production build passed with 1,645 modules; `dist/index.html` references `assets/index-KHUAfviw.js` (212,330 bytes). Browser visual inspection remains unverified.
 - Checkpoint v40 includes this export-method disclosure, production build, and handoff; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v40.mjs`.
+- GeoJSON now records per-source request states and emits an EONET query-summary feature on successful requests, including zero results with an explicit no-hazard-inference caveat. The README, live-demo guide, and judge brief explain the new export semantics.
+- TypeScript compilation and minified Vite 6.4.3 production build passed; 1,645 modules transformed. `dist/index.html` references `assets/index-BQrgyHcf.js` (213,304 bytes). Static bundle inspection confirms the source-status and EONET zero-result fields are present; browser visual inspection remains unverified.
+- Checkpoint v41 captures the GeoJSON evidence-status update, production bundle, and documentation; verify with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v41.mjs`.
 
 ## Workspace and preview at v32 (superseded by v33 status above)
 

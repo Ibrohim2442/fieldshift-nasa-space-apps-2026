@@ -997,6 +997,7 @@ function App() {
       scoreRationale:pathway?{waterFit:pathway.scoreReasons?.[0]??null,cropDiversity:pathway.scoreReasons?.[1]??null,rotationBalance:pathway.scoreReasons?.[2]??null}:null,
       scoreScale:'Core scores 30-90; optional salinity screen 0-100.',
       salinityFitCoveragePct:pathway?.salinityFit?.coveragePct??null,
+      salinityScreenInterpretation:'Optional 0-100 heuristic uses only crop phases with quantitative FAO ECe threshold/slope data; reported coverage shows the included share. Measured ECe is held constant across phases; the index is not predicted yield. Generic canola is excluded because the species is unspecified and FAO values differ for B. rapa and B. napus.',
       soilPriorityLimit:'Build soil sorts by crop-family diversity proxy; no soil-health change is estimated.',
       measuredLabECe_dS_m:measuredECe,
       geometryMeaning:'Farmer-selected query point; this is not the outline or area of a farm field.',
@@ -1110,17 +1111,26 @@ function App() {
       interpretation:'Regional browse imagery metadata; tile colors are not numerical point measurements.',
       sourceUrl:'https://nasa-gibs.github.io/gibs-api-docs/access-basics/',
     })
-    if(regionalStatus==='loaded') for(const event of regionalEvents) features.push({type:'Feature',geometry:null,properties:{
-      featureType:'NASA EONET regional open event',id:event.id,title:event.title,category:event.category,
-      searchScope:'Broad region around selected point; prior 30 days.',
-      interpretation:'Curated regional context, not a farm alert or hazard assessment.',
-      sourceUrl:'https://eonet.gsfc.nasa.gov/docs/v3',
-    }})
+    if(regionalStatus==='loaded') {
+      features.push({type:'Feature',geometry:null,properties:{
+        featureType:'NASA EONET regional query summary',responseStatus:'loaded',returnedEventCount:regionalEvents.length,
+        searchScope:'Broad region around selected point; prior 30 days.',
+        zeroResultsInterpretation:'A successful query with zero returned events does not establish that no hazard exists or that the farm is safe.',
+        sourceUrl:'https://eonet.gsfc.nasa.gov/docs/v3',
+      }})
+      for(const event of regionalEvents) features.push({type:'Feature',geometry:null,properties:{
+        featureType:'NASA EONET regional open event',id:event.id,title:event.title,category:event.category,
+        searchScope:'Broad region around selected point; prior 30 days.',
+        interpretation:'Curated regional context, not a farm alert or hazard assessment.',
+        sourceUrl:'https://eonet.gsfc.nasa.gov/docs/v3',
+      }})
+    }
     const packet={
       type:'FeatureCollection',name:'FieldShift NASA and farm evidence',
       metadata:{generatedAt:new Date().toISOString(),application:'FieldShift',applicationVersion:'0.2.0',
         coordinateOrder:'RFC 7946 GeoJSON: longitude, latitude in WGS 84.',
         geometryNote:'Point geometries indicate a query location or a model grid-cell center, as identified by each feature. Null geometries mean only nonspatial catalog metadata is available.',
+        sourceStatuses:{nasaPowerDaily:live?'ready':loading?'loading':'unavailable',nasaPowerAnnual:climateHistoryStatus,soilGrids:soilContextStatus,hlsPoint:hlsStatus,hlsField:hlsFieldStatus,hlsCatalog:hlsCatalogStatus,nex:nexStatus,nisar:nisarStatus,ecostress:ecostressStatus,gibsTimeline:gibsTimelineStatus,gibsLayerDate:gibsLayerDateStatus,eonet:regionalStatus},
         omittedSignals:['NASA data that did not load are not represented as zero or as measured values.'],
       },
       features,
