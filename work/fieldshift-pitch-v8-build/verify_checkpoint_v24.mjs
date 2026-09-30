@@ -1,0 +1,69 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import JSZip from "jszip";
+
+const buildDir = path.dirname(fileURLToPath(import.meta.url));
+const workspaceDir = path.resolve(buildDir, "../..");
+const zipPath = path.join(workspaceDir, "outputs/FieldShift-checkpoint-2026-09-30-v24.zip");
+const bytes = await fs.readFile(zipPath);
+const digest = buffer => createHash("sha256").update(buffer).digest("hex");
+const sidecar = (await fs.readFile(`${zipPath}.sha256`, "utf8")).trim().split(/\s+/)[0];
+if (digest(bytes) !== sidecar) throw new Error("On-disk archive SHA-256 does not match its sidecar.");
+
+const zip = await JSZip.loadAsync(bytes);
+const names = Object.keys(zip.files).filter(name => !zip.files[name].dir);
+const manifestFile = zip.file("CHECKPOINT-MANIFEST.txt");
+if (!manifestFile) throw new Error("Missing checkpoint manifest.");
+const manifest = await manifestFile.async("string");
+const declaredCount = Number(manifest.match(/Archive file count including this manifest: (\d+)/)?.[1]);
+if (declaredCount !== names.length) throw new Error(`Manifest count ${declaredCount} does not match archive count ${names.length}.`);
+const marker = "Per-file SHA-256, byte count, and archive path (manifest excludes its own self-hash):\n";
+const rows = [...manifest.slice(manifest.indexOf(marker) + marker.length).matchAll(/^([a-f0-9]{64})  (\d+)  (.+)$/gm)];
+if (rows.length !== names.length - 1) throw new Error(`Expected ${names.length - 1} per-file hashes, found ${rows.length}.`);
+const expected = new Set(["CHECKPOINT-MANIFEST.txt"]);
+for (const [, sha, size, name] of rows) {
+  const entry = zip.file(name);
+  if (!entry) throw new Error(`Manifest entry is missing from ZIP: ${name}`);
+  const data = await entry.async("nodebuffer");
+  if (data.length !== Number(size) || digest(data) !== sha) throw new Error(`Content checksum mismatch: ${name}`);
+  expected.add(name);
+}
+if (expected.size !== names.length || names.some(name => !expected.has(name))) throw new Error("Manifest paths do not exactly match archive paths.");
+const required = [
+  "outputs/fieldshift-react/src/lib/hlsArchiveSnapshot.ts",
+  "outputs/fieldshift-react/dist/assets/index-Kmz2sMRe.js",
+  "outputs/fieldshift-react/server/power-history.mjs",
+  "outputs/fieldshift-react/server/advisor.mjs",
+  "outputs/fieldshift-react/src/lib/power.ts",
+  "outputs/fieldshift-react/src/lib/rotations.ts",
+  "outputs/fieldshift-react/src/App.tsx",
+  "outputs/fieldshift-react/README.md",
+  "outputs/fieldshift-react/PRESENTATION.md",
+  "outputs/FieldShift_NASA_Space_Apps_Pitch_v10.pptx",
+  "outputs/FieldShift_Judge_Brief_UZ_EN.md",
+  "outputs/fieldshift-react/NASA_DATA_ROADMAP.md",
+  "outputs/fieldshift-react/HANDOFF.md",
+  "work/fieldshift-pitch-v8-build/edit_deck_v10.mjs",
+  "work/fieldshift-pitch-v8-build/verify_final_v10.mjs",
+  "work/fieldshift-pitch-v8-build/verify_deck_render_v10.mjs",
+  "work/fieldshift-pitch-v8-build/2026-09-30-validation-v21.md",
+  "work/fieldshift-pitch-v8-build/2026-09-30-validation-v22.md",
+  "work/fieldshift-pitch-v8-build/2026-09-30-validation-v23.md",
+  "work/fieldshift-pitch-v8-build/2026-09-30-validation-v24.md",
+  "work/fieldshift-pitch-v8-build/package_checkpoint_v21.mjs",
+  "work/fieldshift-pitch-v8-build/package_checkpoint_v22.mjs",
+  "work/fieldshift-pitch-v8-build/package_checkpoint_v23.mjs",
+  "work/fieldshift-pitch-v8-build/package_checkpoint_v24.mjs",
+  "work/fieldshift-pitch-v8-build/verify_checkpoint_v22.mjs",
+  "work/fieldshift-pitch-v8-build/verify_checkpoint_v23.mjs",
+  "work/fieldshift-pitch-v8-build/verify_checkpoint_v24.mjs",
+  "work/fieldshift-pitch-v8-build/final-render-v10/slide-6.png",
+  "work/fieldshift-pitch-v8-build/final-render-v9-parity/slide-6.png",
+  "work/fieldshift-pitch-v8-build/.codex-finalizer-v10/FieldShift_NASA_Space_Apps_Pitch_v10.validation.json",
+];
+for (const name of required) if (!expected.has(name)) throw new Error(`Required checkpoint item is missing: ${name}`);
+const forbidden = names.filter(name => /(^|\/)(?:\.env(?:\.|$)|node_modules|\.git)(?:\/|$)/i.test(name));
+if (forbidden.length) throw new Error(`Excluded paths found: ${forbidden.join(", ")}`);
+console.log(JSON.stringify({ zipPath, fileCount: names.length, byteCount: bytes.length, archiveSha256: digest(bytes), manifestFileHashesVerified: rows.length, requiredItemsVerified: required.length, forbiddenPaths: forbidden.length }, null, 2));
