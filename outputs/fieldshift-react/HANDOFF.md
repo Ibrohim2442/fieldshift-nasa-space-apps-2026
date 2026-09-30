@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v56 (1 October 2026)
+## Latest verified state - v57 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v57.zip` from hash-verified v56. v57 records the current server-preview state and execution-policy limitation; application sources and tests are unchanged from v56.
+- `http://localhost:4177/` and `/healthz` returned HTTP 200 and the root page referenced the current `index-BBf5RCm1.js` and `index-D2nbZyJc.css` assets.
+- Port 4177 is owned by Node PID 10096 running `server/index.mjs`. The environment rejected attempts to stop or launch a server process with `blocked by policy`, so this process was not restarted. Its already-loaded backend may predate v55's upstream response buffering and coordinate guards even though it serves the latest frontend bundle. Do not treat the running preview as proof that those backend edits are live until the server is restarted through a permitted control.
+- To resume: use an allowed terminal/process control to stop PID 10096, then from `outputs/fieldshift-react` run `$env:PORT='4177'; node --env-file-if-exists=.env server/index.mjs`; verify `/healthz` and the current asset names again.
+
+## Previous verified state - v56 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v56.zip` from hash-verified v55. v56 adds the final streaming-abort load check and refreshed report; the v55 implementation and prior NASA/pitch evidence are preserved.
 - `pnpm test:load` passed after adding a held-open body cancellation check: aborting during upstream streaming cancels the reader and releases the concurrency permit. The same run rechecked 1,000 POWER reads (all 200, peak 32), 1,000 mocked outage requests per SoilGrids/HLS point/HLS field/NEX route, response-size rejection, queue saturation, and bounded cache/rate-limit behavior.

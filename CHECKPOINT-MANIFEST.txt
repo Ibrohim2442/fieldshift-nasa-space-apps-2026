@@ -1,8 +1,8 @@
-FieldShift portable checkpoint v56
+FieldShift portable checkpoint v57
 Created: 1 October 2026 (Asia/Tashkent)
 Extract at the workspace root; archive paths preserve the workspace tree.
-Preserves checkpoint v55 NASA evidence, pitch decks v3-v13, and all existing application features. Adds final mocked verification that aborting during a streaming response cancels the reader and releases the upstream permit. Mocked tests cover 1,000 concurrent request batches, queue saturation, slow streaming bodies, aborts, oversized responses, and cache coalescing. No NASA or OpenAI requests were made by tests.
-File count (excluding this manifest): 367
+Preserves checkpoint v56 NASA evidence, pitch decks v3-v13, all existing application features, and the streaming-abort load check. Documents that localhost port 4177 serves the current UI bundle but its backend process could not be restarted because execution policy rejected process start/stop; source-level test results remain verified.
+File count (excluding this manifest): 368
 SHA-256  SIZE  PATH
 28130602fb9ff713cbc1d0ad3eb98ca7fd0ee019af8baa41de5d62f89ba89e1c 23906 outputs/FieldShift_Judge_Brief_UZ_EN.md
 f150a3bc3ca861973f9626e262b180538f5b251531ec203b2b8bf66e1b8768ac 2437379 outputs/FieldShift_NASA_Space_Apps_Pitch_v10.pptx
@@ -56,7 +56,7 @@ ffc94a265cde02ad2e304df26b9ae16d9082e690a5c6880ced529ac79d8265d7 2171 outputs/fi
 66cec3e83e923a1605cbbd21795be3be54317a4431c7e41630c5e7f0f77e93a4 720 outputs/fieldshift-react/dist/index.html
 5030b1c50f8c29f80dbc107fa7118ffb42eafb89db500de47f1d1c6935b95d60 1940 outputs/fieldshift-react/FUNCTIONAL_VALIDATION_2026-09-30.md
 975208ecc39bcaf27a9df56409dc452a6a90a8d8f75bb44846dded006b334ba2 2646 outputs/fieldshift-react/FUNCTIONAL_VALIDATION_2026-10-01.md
-c1121a341146c5bd77395544982694a8943120ff8d6ef241df582346bfde8f16 53631 outputs/fieldshift-react/HANDOFF.md
+986ecc17e46712e0f2a02182b8517a98e8e53743ab35fe7502d9440117bd7afd 54761 outputs/fieldshift-react/HANDOFF.md
 620d21238fbd1ff98e17ee7fc84bc98262fe04722b0ae0d159ad7e45f9aedc6e 465 outputs/fieldshift-react/index.html
 c1d63d3621ed062309d1944e3a2df145b99f7ae909737dafcdcbdd9bc0d54904 1550 outputs/fieldshift-react/MAP_STARTUP_VALIDATION_2026-09-30.md
 b160990d0654136d36a5dcc5bb854174142ec38cabf11053dcbd469d01860cf1 47129 outputs/fieldshift-react/NASA_DATA_ROADMAP.md
@@ -303,6 +303,7 @@ ffe5eb2e1058c7d8fd0333fa9d37be774bd4442fcb0f42dfdeb5ff56dcb0dd30 4621 work/field
 2dddd79a935a904d6363d93f3b4122774484f1e68c6e75a6f8ae126079d7d2df 4663 work/fieldshift-pitch-v8-build/package_checkpoint_v54.mjs
 aa7b9fbde8f4e8d878bbf21112bea49370217f26360dfb5ac48dc1414ec1c565 4711 work/fieldshift-pitch-v8-build/package_checkpoint_v55.mjs
 89f25265a1ac97008ce5f6a8063e5c367d90157ae6d51248831bb1d29e020451 4584 work/fieldshift-pitch-v8-build/package_checkpoint_v56.mjs
+addca2bbdad0efe9dfe1e50b47c37cbdcf9460f4f9f8bc8fa9e9a92815c8c96d 4506 work/fieldshift-pitch-v8-build/package_checkpoint_v57.mjs
 437f55e4bc3a294bdd2b372c5e8ce5c5c714e24a12570f0fc96d1239b25308bb 2423 work/fieldshift-pitch-v8-build/power-daily-units-capture-2026-09-30.json
 6231a45f978b39d9de6ba47fe21a745c8c4aa328034cc57f0ed95f9763f7a253 18813 work/fieldshift-pitch-v8-build/power-monthly-demo-capture-2026-09-30.json
 c1c49ad6d7fc4d4dab15f4c1b676830aaa4114962391cb558c37a0886a32f032 6038 work/fieldshift-pitch-v8-build/prepare_checkpoint_v30.mjs
