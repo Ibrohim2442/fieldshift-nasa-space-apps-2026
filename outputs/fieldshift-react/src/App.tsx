@@ -8,6 +8,7 @@ import { ClimateHistoryCard } from './ClimateHistoryCard'
 import { cropCatalog, rankPathways, type FarmSystem, type PlanningPriority, type SoilTexture, type WaterAvailability } from './lib/rotations'
 import { emptyClimate, fetchPowerClimate, type ClimateSnapshot } from './lib/power'
 import { fetchPowerClimateHistory, type PowerClimateHistory } from './lib/powerHistory'
+import { getTashkentPowerArchiveSnapshot, TASHKENT_POWER_SNAPSHOT_DATE } from './lib/powerHistorySnapshot'
 import { parseCoordinates, type FieldCoordinates } from './lib/coordinates'
 import { fetchRegionalEvents, type RegionalEvent } from './lib/eonet'
 import { fetchSmapAnalysisUpdate, type NasaCollection } from './lib/cmr'
@@ -396,7 +397,7 @@ function App() {
   const [priority, setPriority] = useState<PlanningPriority>('Save water'), [horizon, setHorizon] = useState(4)
   const [climate, setClimate] = useState<ClimateSnapshot>(emptyClimate)
   const [climateHistory, setClimateHistory] = useState<PowerClimateHistory|null>(null)
-  const [climateHistoryStatus, setClimateHistoryStatus] = useState<'loading'|'ready'|'unavailable'|'invalid-location'>('loading')
+  const [climateHistoryStatus, setClimateHistoryStatus] = useState<'loading'|'ready'|'archive'|'unavailable'|'invalid-location'>('loading')
   const [climateHistoryError, setClimateHistoryError] = useState('')
   const [loading, setLoading] = useState(false), [live, setLive] = useState(false), [error, setError] = useState('')
   const [selected, setSelected] = useState(0)
@@ -547,8 +548,14 @@ function App() {
         setClimateHistory(result);setClimateHistoryStatus('ready')
       }).catch(error => {
         if (controller.signal.aborted) return
-        setClimateHistory(null);setClimateHistoryStatus('unavailable')
-        setClimateHistoryError(error instanceof Error ? error.message : 'NASA POWER climate history is unavailable.')
+        const archive = getTashkentPowerArchiveSnapshot(coordinates.latitude,coordinates.longitude)
+        if (archive) {
+          setClimateHistory(archive);setClimateHistoryStatus('archive')
+          setClimateHistoryError(error instanceof Error ? error.message : 'The live NASA POWER refresh did not return data.')
+        } else {
+          setClimateHistory(null);setClimateHistoryStatus('unavailable')
+          setClimateHistoryError(error instanceof Error ? error.message : 'NASA POWER climate history is unavailable.')
+        }
       })
     },500)
     return () => { window.clearTimeout(timer);controller.abort() }
@@ -693,6 +700,7 @@ function App() {
     const latestFieldSample=hlsFieldSample?.available?hlsFieldSample.observations.at(-1):null
     const fieldEvidence=latestFieldSample?` Field sample: ${latestFieldSample.validSamples}/${latestFieldSample.requestedSamples} valid systematic sites on ${latestFieldSample.observedAt}; NDVI median ${latestFieldSample.ndvi.median.toFixed(3)} (IQR ${latestFieldSample.ndvi.lowerQuartile.toFixed(3)}–${latestFieldSample.ndvi.upperQuartile.toFixed(3)}), NDMI median ${latestFieldSample.ndmi.median.toFixed(3)} (IQR ${latestFieldSample.ndmi.lowerQuartile.toFixed(3)}–${latestFieldSample.ndmi.upperQuartile.toFixed(3)}). This is sample-site spread, not full-field coverage or an area-weighted average.`:''
     return [
+      ...(climateHistoryStatus==='archive'&&climateHistory ? [{id:'nasa-power-snapshot',label:'NASA POWER archived Tashkent snapshot',url:climateHistory.sourceUrl,evidence:`The current request did not return data. This locally bundled snapshot was verified ${TASHKENT_POWER_SNAPSHOT_DATE} for exact demo coordinates 41.300000, 69.240000; use only as dated retrospective context, never as live weather.`}] : []),
       ...(pathway?.evidence ? [{id:'rotation-study',label:'Regional rotation study + FieldShift ranking',url:pathwaySourceUrl(pathway.evidence),evidence:`Study: ${pathway.evidence}. Selected sequence: ${sequence}. FieldShift heuristic scores: water ${pathway.values[0]}, diversity ${pathway.values[1]}, balance ${pathway.values[2]}; these are not yield estimates.`}] : []),
       ...(live ? [{id:'nasa-power',label:'NASA POWER daily climate',url:'https://power.larc.nasa.gov/docs/services/api/temporal/daily/',evidence:`${climate.periodStart}–${climate.periodEnd} UTC · ${Math.round(climate.rain)} mm precipitation · ${climate.temp.toFixed(1)} °C mean temperature · ${climate.longestDrySpellDays} consecutive low-rain days. Gridded climate context, not a field station.`}] : []),
       ...(climateHistory ? [{id:'nasa-power-history',label:'NASA POWER annual climate history',url:climateHistory.sourceUrl,evidence:`${climateHistory.startYear}–${climateHistory.endYear} · ${climateHistory.years.length} annual values · descriptive OLS slopes: precipitation ${climateHistory.annualRainfallTrendMmPerYear > 0 ? '+' : ''}${climateHistory.annualRainfallTrendMmPerYear.toFixed(2)} mm/year; mean temperature ${climateHistory.annualTemperatureTrendCPerDecade > 0 ? '+' : ''}${climateHistory.annualTemperatureTrendCPerDecade.toFixed(3)} °C/decade. Rain reconstructs annual totals from monthly mean daily PRECTOTCORR; temperature is day-weighted T2M. Gridded retrospective context only; slopes are not significance tests, climate attribution, forecasts, or crop-impact estimates. ${precipitationReviewSummary(climateHistory)}`}] : []),
@@ -892,6 +900,7 @@ function App() {
     lines.splice(lines.indexOf('## NASA HLS point indices · NDVI + NDMI'), 0, ...soilSection)
     const climateHistorySection = [
       '## NASA POWER long-term climate history',
+      ...(climateHistoryStatus==='archive' ? [`- Offline fallback: NASA POWER values for the exact Tashkent demo coordinate (41.300000, 69.240000), copied from the embedded chart workbook and verified ${TASHKENT_POWER_SNAPSHOT_DATE}. The live refresh did not return data; this is not current weather.`] : []),
       ...(climateHistory ? [
         `- ${climateHistory.startYear}–${climateHistory.endYear}: ${climateHistory.years.length} annual values; descriptive OLS precipitation slope ${climateHistory.annualRainfallTrendMmPerYear.toFixed(2)} mm/year and temperature slope ${climateHistory.annualTemperatureTrendCPerDecade.toFixed(3)} °C/decade.`,
         `- ${precipitationReviewSummary(climateHistory)}`,
@@ -987,6 +996,9 @@ function App() {
     if(climateHistory) point({
       featureType:'NASA POWER annual climate history',source:climateHistory.source,
       startYear:climateHistory.startYear,endYear:climateHistory.endYear,
+      responseStatus:climateHistoryStatus==='archive'?'verified-local-archive-snapshot':'live-nasa-response',
+      verifiedSnapshotDate:climateHistoryStatus==='archive'?TASHKENT_POWER_SNAPSHOT_DATE:null,
+      snapshotCoordinates:climateHistoryStatus==='archive'?{latitude:41.3,longitude:69.24}:null,
       annualValues:climateHistory.years,
       descriptiveOlsPrecipitationSlopeMmPerYear:climateHistory.annualRainfallTrendMmPerYear,
       descriptiveOlsTemperatureSlopeCPerDecade:climateHistory.annualTemperatureTrendCPerDecade,

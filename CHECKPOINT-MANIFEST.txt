@@ -1,16 +1,96 @@
-FieldShift portable checkpoint v14
+FieldShift portable checkpoint v15
 Created: 30 September 2026 (Asia/Tashkent)
-Archive paths preserve the workspace tree; extract at the workspace root.
-Includes:
-- outputs/fieldshift-react: React + TypeScript source, server routes, research docs, and production dist/
-- Bilingual NASA Space Apps judge brief and pitch decks v3 through v8
-- NASA HLS field and AppEEARS metadata research probes
-- v8 edit and verify scripts, finalizer receipt, and renders of all 8 slides
-- 30 September NASA evidence, application, deck, and archive verification receipt
-Excludes:
-- .env secrets
-- node_modules dependencies
-- .git metadata
-Latest verified frontend build: Vite 6.4.3, assets index-DHxtn7jr.js and index-cHHHoQIb.css
-Latest pitch deck SHA-256: 993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449
-Files in archive, including this manifest: 82
+Extract at the workspace root; archive paths preserve the workspace tree.
+Contents: current React + TypeScript source and production dist; bilingual judge brief; pitch decks v3-v8; NASA HLS probes; v8 deck source, validation receipt and all eight slide renders; v15 app/data validation receipt; embedded chart workbooks used to verify the archived NASA POWER series.
+NASA POWER fallback: verified chart-workbook values for 2001-2025 at display precision; available only at the exact demo pin 41.300000, 69.240000 and labeled as a 29 September 2026 snapshot. It is not current weather and is not used for other locations or rotation inputs.
+NASA route status at checkpoint: the local HLS sample and POWER history proxy returned HTTP 502; this only means these preview routes did not deliver a fresh response.
+Latest frontend assets: index-BJMxpDUv.js, index-By6m8r8f.css, map-vendor-SUIWnIc-.js, map-vendor-CIGW-MKW.css.
+Excludes: .env files, node_modules, and .git metadata.
+Pitch deck v8 SHA-256: 993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449
+Archive file count including this manifest: 86
+Per-file SHA-256, byte count, and archive path (manifest excludes its own self-hash):
+95bc7df4d0437498f5d84ea0149bb7f1728072f4ad08abf5026e60385686d461  13529  outputs/FieldShift_Judge_Brief_UZ_EN.md
+4bffbbf63553591d27bb4a56271d899d4e19b0c923fb083bfd0ce230e974dfd5  2434333  outputs/FieldShift_NASA_Space_Apps_Pitch_v3.pptx
+6a491d7f690d5caf99bd9a64467890a5efd903d33cfaabd9702e4c8c9fcbec54  2434672  outputs/FieldShift_NASA_Space_Apps_Pitch_v4.pptx
+23d176cc94b016d50458b0dcc418c7b775f3ab285d92ade5673d9b8c0f594082  2434663  outputs/FieldShift_NASA_Space_Apps_Pitch_v5.pptx
+5afe146492082ca4f39cd13762478581a725b7950198e739b224b616ca276b22  2434866  outputs/FieldShift_NASA_Space_Apps_Pitch_v6.pptx
+6421d6aef455156002702eead36b5b4ac352c5d5d767a30434a1cf0b102a910a  2435831  outputs/FieldShift_NASA_Space_Apps_Pitch_v7.pptx
+993056b66d56369cf9b62ac9c2fbc8b64ebf9ff3923a109681001eab370f8449  2436302  outputs/FieldShift_NASA_Space_Apps_Pitch_v8.pptx
+4f1412d7fad4e8ca709b73329760ab3eb481fef1990c7c4b41611ebdeec95f19  202056  outputs/fieldshift-react/dist/assets/index-BJMxpDUv.js
+4f502f00de9eb5afad488b0f664327b924e62118b46d5c17bf22b6351b6af33d  46484  outputs/fieldshift-react/dist/assets/index-By6m8r8f.css
+fcd9fbeec3e87013f776847f0e76395d4d7eba07d982964933a41bd07503e6fe  15607  outputs/fieldshift-react/dist/assets/map-vendor-CIGW-MKW.css
+711c25d941cb00211778913c4b4fea1dcad123184f259deda44abb17c9a39bcb  297428  outputs/fieldshift-react/dist/assets/map-vendor-SUIWnIc-.js
+a3084dac5e819177a9dc8977cd540a7220aebe6f2d1363704c0b6c29f4c5ff22  720  outputs/fieldshift-react/dist/index.html
+6f0fbb4496582e677c422ff6867690235f0727df4b7385d37ca13123757d59f5  16651  outputs/fieldshift-react/HANDOFF.md
+620d21238fbd1ff98e17ee7fc84bc98262fe04722b0ae0d159ad7e45f9aedc6e  465  outputs/fieldshift-react/index.html
+c8ba29da5fa43c6bcb2846da0d51a8608c1d27dfbf97958f463d15d9c984dd6d  35331  outputs/fieldshift-react/NASA_DATA_ROADMAP.md
+c003b19ddc09581696835321742a1c0a0a17357441bdb4f103134659c0d2b50d  684  outputs/fieldshift-react/package.json
+98cb1cc8f9df6c3e02b6a3058949c6823fb36ef8f47086ea59144edee0e322f9  41669  outputs/fieldshift-react/pnpm-lock.yaml
+d6d0c24446d91ef762d37c6ba801bb516e65d7055aa9f8027fcd457409a97ce1  50  outputs/fieldshift-react/pnpm-workspace.yaml
+34240b93dd3ab7bb5019be98b61b856cfd77599231e2773d9e923f11ee158fbf  15997  outputs/fieldshift-react/PRESENTATION.md
+ca010a03bdc7244ca77a6530fc34fb0c8c3dd9d88738093cdc6ac7241eba9e51  31928  outputs/fieldshift-react/README.md
+001caf9fb89ad1a0f69bce90bb4e7da513ca519ad83cf474c7ed3e9339aea1dd  5520  outputs/fieldshift-react/ROTATION_EVIDENCE_AUDIT.md
+d37acdf4285db916d2e9e343790fa1971705a7617a13ecdf6e4084274a59e57d  203  outputs/fieldshift-react/server/advisor.d.mts
+3ae3afa3a8070d097a6dcb03905aca61b5716fed367eec06fdfe564586c904b8  26995  outputs/fieldshift-react/server/advisor.mjs
+f49140e58201754a2fcc6a7881b328ba710a2d27ab8ff39ec6bd98da04e8f287  11215  outputs/fieldshift-react/server/hls-field.mjs
+af92ef8d02b6724440d485fef11d37b46b81e9c47eebae9a24895a0e5e4271d1  4894  outputs/fieldshift-react/server/hls-scene-discovery.mjs
+62fb89d3fc4827efe754ba56fe34d9b376c9e2f257d9f990408b4e854c27aa40  519  outputs/fieldshift-react/server/hls-values.mjs
+3b437fd26d287c03f2adfe2392eee78ac95ebb28895bd0a564dfc4c615c32de0  155  outputs/fieldshift-react/server/hls.d.mts
+7f3c619c9930eb43b46db75be10f91ab966d7dcdab7232aa8b895305ac7b99a6  7451  outputs/fieldshift-react/server/hls.mjs
+a0176afd20372b2eacf4f65070d919b53c437469bf202ccd42db802ffa109178  2021  outputs/fieldshift-react/server/index.mjs
+f7b1b3f2d4aa22c2069c22d6b8bd02a15f687a1a7ba70012355e81fda3cf7649  163  outputs/fieldshift-react/server/nex.d.mts
+c07a17d837dc2cbfb842eb50d1785617b5d4fb2ef571d573ac5cd662143d829b  6208  outputs/fieldshift-react/server/nex.mjs
+83572da3b0f5b76fc410429bf3aa7e4c4696481aa49ab13b389ef6795f5159c6  158  outputs/fieldshift-react/server/power-history.d.mts
+bccffdadc5bf940f7e490f3198afeba90602405438c80018fa43146606be2c30  9831  outputs/fieldshift-react/server/power-history.mjs
+c5efdd25776aeb0dd0643a74980b95bb9fbc1f4ddfddadd23ed13ad5b0518c45  162  outputs/fieldshift-react/server/soilgrids.d.mts
+d050609a12e96807b8fb8b0614f9106d3494e836c8c1fb0342c9d7b22d866945  7487  outputs/fieldshift-react/server/soilgrids.mjs
+8341ffad3e5afee59f0d82097fa3b61aa231199c666ef75df094b096ca7f1e42  150899  outputs/fieldshift-react/src/App.tsx
+7b3767a77364244589f88b87f3d6b856a7619a92b8f6a9a7e64e1bfaa7daa889  9928  outputs/fieldshift-react/src/ClimateHistoryCard.tsx
+f3f907ca2ab018664773e9e931c2fba8e38935537466a05ad7e84c002701ae51  1064  outputs/fieldshift-react/src/lib/cmr.ts
+0f74eaca5ac80abc0b256f6ffe85f418a054a99aaa32338f79763f8dff748bac  738  outputs/fieldshift-react/src/lib/coordinates.ts
+bc602bd60095fcc5523610ba4824b609d2d3af3d123d0289aa1aef593dabedab  2739  outputs/fieldshift-react/src/lib/ecostress.ts
+bb53fc5d5086336d2687fd138e7ad364939f9765643ea086ce7f3a5182153808  2689  outputs/fieldshift-react/src/lib/eonet.ts
+911c295a83f6b950337a8580a237cab5252adb483e292239ba3ce1d744470881  2826  outputs/fieldshift-react/src/lib/eto.ts
+d3f2d833a0d8923f431ca06afc60a494955a7c613a10f7d612befebb69706281  5404  outputs/fieldshift-react/src/lib/gibs.ts
+e84e97b91756f530370b32c9fb07162c29e97a737ea325ff4f5ec50122de3183  3552  outputs/fieldshift-react/src/lib/hls.ts
+4ede0a6da4bd252f9e23b751233cb38fcfdc4defd1bc070cc5d35d33a65d5eff  4801  outputs/fieldshift-react/src/lib/hlsCatalog.ts
+d0b7f24b6d9ea6c50ef6656e67686f98c09a8183a85558cd2cf7fbf993cfc0ab  15123  outputs/fieldshift-react/src/lib/hlsField.ts
+0bf325b3998e658dad846ae7b3c0862d8356ecdc3b784aca7749dc8b8ca14586  1117  outputs/fieldshift-react/src/lib/http.ts
+9570f0d4c7ebe8f49daca2cb98e7a0b6cc0146b9a291bc29c0bdc30d73ef5409  2024  outputs/fieldshift-react/src/lib/nex.ts
+721932a26235e010d8dda43da040a52413b01148b00b61073be5da2ffbdc9c74  3221  outputs/fieldshift-react/src/lib/nisar.ts
+50e372e054c4b27bbc9714073995a49afe71f18b172bfd0b67d3e39d612ebd6e  10423  outputs/fieldshift-react/src/lib/power.ts
+0a36fd3b06e55d1c35abf1bd37175c16982713044a175094020f2ce6cda985b0  5906  outputs/fieldshift-react/src/lib/powerHistory.ts
+4372b9a157610f3725e5d94c13cc507e55a4b57bbf3dd534247dc3c3dc8056de  2527  outputs/fieldshift-react/src/lib/powerHistorySnapshot.ts
+e522e148cd650611506a3ee9913a4b8582b0c79ed0f883b4138b904e2d12ee40  12131  outputs/fieldshift-react/src/lib/rotations.ts
+4d8b4dce8049bef66844810f163a0514657f092893d81b56c27b5b76d2e84e9c  2474  outputs/fieldshift-react/src/lib/soilgrids.ts
+8f66f0fb7700d0d33a0d6480c7e64d91ebc7ec000f12953372edccf0af6046ff  254  outputs/fieldshift-react/src/main.tsx
+afdbb023a827d9776696e69327d3504d0310f4cf35f0c7e06e327356bbd3345e  5662  outputs/fieldshift-react/src/NasaMap.tsx
+a6c1cc6f56011fb112fed5543a2b2b646fda4f607dafffd44fb478a7580166fb  7549  outputs/fieldshift-react/src/PowerIcasaExport.tsx
+26f85c22cc0d179ded89bbd35547784da38f73495349f8ee6484350baed9d3f0  9177  outputs/fieldshift-react/src/PowerStationCheck.tsx
+04868a25aca03fa9bd05210165c729e6439431c91b860e29e476d960d667846c  46781  outputs/fieldshift-react/src/styles.css
+21076bc76b41ddbce114d95f020383e1ef561fc51c2a03ce5ca29e6669e7de65  523  outputs/fieldshift-react/tsconfig.app.json
+67312658d22f72e4310e3c1410ea5862b1489055bbd9d70107f3f3cbbb86bdf8  91  outputs/fieldshift-react/tsconfig.json
+36396d55abd9b18ff438283e7d2ccc5b0305d49d3c929f03b46316f3f5b0fb09  335  outputs/fieldshift-react/tsconfig.node.json
+764f8077479db593a0446476fb6747fcb65488b2556238b6b09ebece58e1028e  1554  outputs/fieldshift-react/vite.config.ts
+f9e0a04eea2c9b202489cc932978ce002cb6b4ae1a7989490d32bb5b33caec8f  3598  work/fieldshift-pitch-v7-build/appeears_hls_metadata_probe.mjs
+8d157f74ff24e336de9dea113b3bef92dd508bf0be20205fa21e9485863f4194  1710  work/fieldshift-pitch-v7-build/hls_field_live_probe.mjs
+9d8ff83e1da9f9f57662e7f1039b8bd0a47270efe1e9f1324ff2d3c2d4a35a00  6110  work/fieldshift-pitch-v8-build/.codex-finalizer/FieldShift_NASA_Space_Apps_Pitch_v8.validation.json
+283897400e8b9e6346f5cda4d53142daa7656bb1b2151e257de08fe411be3bd3  2386  work/fieldshift-pitch-v8-build/2026-09-30-validation-v15.md
+643b0f5f0dc1cdef649fae27c14333760c73e366292cd394066c345507255a24  2194  work/fieldshift-pitch-v8-build/2026-09-30-validation.md
+29c042137b324ac1c525270601d1b14cc03e235bd0689169b4a0bfa23ed9fb4e  1763  work/fieldshift-pitch-v8-build/chart-1.xlsx
+80d259ab1d4374005cc1a24a94299ca4fe087787ca55b413c5dd3e142443a361  1760  work/fieldshift-pitch-v8-build/chart-2.xlsx
+3efb371b059aab985563adabb67646320c8256acb51f0d430d67d88406ecf16f  5679  work/fieldshift-pitch-v8-build/edit_deck_v8.mjs
+9d8022aa7aa51edcad3aba69d1b3f95b7a147a6635e95d0048068c69af211736  48491  work/fieldshift-pitch-v8-build/final-render/final-text-notes.inspect.json
+c7591150d2e4328f1127c85c728d33a8c15cf0d1670de722f05c2f47da4e59fd  53720  work/fieldshift-pitch-v8-build/final-render/montage.webp
+15ed806f0396cab2f30c5955b1498978e728266b478d06a74af5c2ed5194c9e9  2257047  work/fieldshift-pitch-v8-build/final-render/slide-01.png
+815847a9264dd82a9785236889d2f09a6154b32fa661f8c1a3f471cd00022fe4  92831  work/fieldshift-pitch-v8-build/final-render/slide-02.png
+41920cdc610b3985bcf3dbb80bc086fd1f1aa4121f76702b96ff6dd0f49f548c  83399  work/fieldshift-pitch-v8-build/final-render/slide-03.png
+249093e445be2f0a7b1d39455881140dfe74da32706235e0c5431d396cc77754  81141  work/fieldshift-pitch-v8-build/final-render/slide-04.png
+12eeaa71e58bd4f33f1dbcdebfac4c4d0ff5d458ee82b8d8a24c5831d85a3c29  91536  work/fieldshift-pitch-v8-build/final-render/slide-05.png
+8054e9863aca0bd14ac696c036080d4421020b400296cb0445f263bc5d47725b  112725  work/fieldshift-pitch-v8-build/final-render/slide-06.png
+9497d853ee2a6e1bff6e3fee0056ccd2a35df33f42dea299866b466911960551  86082  work/fieldshift-pitch-v8-build/final-render/slide-07.png
+b3906e5f980a67d032626038f082d3993e4a41c6b40c052b78fcd6ec7319360b  82071  work/fieldshift-pitch-v8-build/final-render/slide-08.png
+3e1507b121338977602abf8ebe32a79bf574075b06213f42df4b4511432673e0  3838  work/fieldshift-pitch-v8-build/package_checkpoint_v14.mjs
+a34b00ea8e0fa0adfd3a9ab4e0be2672ddc154428b897bd2804294cb7ae5b7ef  5739  work/fieldshift-pitch-v8-build/package_checkpoint_v15.mjs
+286da22c04471a21a71816438d39b1c31d9f6e3782de36bc30af6788014285ae  1013  work/fieldshift-pitch-v8-build/README.md
+5c319a06f18b70f0b14499b6e72230107e31201cd12b0f3b75afb0554b29b56c  1940  work/fieldshift-pitch-v8-build/verify_final_v8.mjs

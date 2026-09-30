@@ -1,14 +1,14 @@
 import { TrendingDown, TrendingUp } from 'lucide-react'
 import type { PowerClimateHistory } from './lib/powerHistory'
 
-type Status = 'loading' | 'ready' | 'unavailable' | 'invalid-location'
+type Status = 'loading' | 'ready' | 'archive' | 'unavailable' | 'invalid-location'
 
 function signed(value: number, precision: number) {
   return `${value > 0 ? '+' : ''}${value.toFixed(precision)}`
 }
 
 export function ClimateHistoryCard({ data, status, error }: { data: PowerClimateHistory | null; status: Status; error: string }) {
-  if (status !== 'ready' || !data) {
+  if ((status !== 'ready' && status !== 'archive') || !data) {
     const message = status === 'loading' ? 'Loading NASA POWER annual history…'
       : status === 'invalid-location' ? 'Enter valid coordinates to load the historical comparison.'
         : error || 'NASA POWER historical climate is unavailable.'
@@ -53,7 +53,8 @@ export function ClimateHistoryCard({ data, status, error }: { data: PowerClimate
   const trendIcon = data.annualTemperatureTrendCPerDecade >= 0 ? <TrendingUp size={13}/> : <TrendingDown size={13}/>
 
   return <section className="climate-history-card" aria-label="Long-term NASA POWER climate history">
-    <div className="climate-history-heading"><div><span>NASA POWER · MONTHLY ARCHIVE</span><h4>Long-term climate context</h4></div><b className="history-state ready">{data.startYear}–{data.endYear} · {years.length} YEARS</b></div>
+    <div className="climate-history-heading"><div><span>NASA POWER · MONTHLY ARCHIVE</span><h4>Long-term climate context</h4></div><b className={`history-state ${status}`}>{status === 'archive' ? 'VERIFIED SNAPSHOT' : `${data.startYear}-${data.endYear} · ${years.length} YEARS`}</b></div>
+    {status === 'archive' && <p className="history-archive-note">NASA snapshot verified 29 Sep 2026 for the exact demo pin (41.300000, 69.240000). The current refresh did not return data; this is archived climate history, not current weather.</p>}
     <div className="history-trend-metrics">
       <div><span>DESCRIPTIVE RAINFALL SLOPE</span><b>{signed(data.annualRainfallTrendMmPerYear, 1)} <small>mm / yr</small></b></div>
       <div><span>DESCRIPTIVE TEMPERATURE SLOPE</span><b>{trendIcon}{signed(data.annualTemperatureTrendCPerDecade, 2)} <small>°C / decade</small></b></div>
