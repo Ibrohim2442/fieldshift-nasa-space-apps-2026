@@ -56,6 +56,16 @@ function coordinateIsValid(latitude: number, longitude: number) {
   return Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
 }
 
+function hasCompleteMonthlyNormals(normals: ParameterSeries | undefined) {
+  const precipitation = normals?.PRECTOTCORR
+  const temperature = normals?.T2M
+  return Boolean(precipitation && temperature && climatologyMonthNames.every(month => {
+    const rain = precipitation[month]
+    const temp = temperature[month]
+    return valid(rain) && rain >= 0 && valid(temp) && temp >= -90 && temp <= 65
+  }))
+}
+
 /** NASA POWER daily data over the previous 12 complete calendar months. */
 export async function fetchPowerClimate(latitude: number, longitude: number, signal?: AbortSignal): Promise<ClimateSnapshot> {
   if (!coordinateIsValid(latitude,longitude)) throw new Error('Enter valid latitude and longitude coordinates.')
@@ -118,10 +128,10 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     totalsByMonth.set(month,bucket)
   }
   const normals=normal?.properties?.parameter as ParameterSeries|undefined
-  const baselineAvailable=Boolean(normals?.PRECTOTCORR&&normals.T2M)
+  const baselineAvailable=hasCompleteMonthlyNormals(normals)
   const monthly:MonthlyRain[]=[...totalsByMonth].map(([month,value])=>({
     month:monthNames[month],rain:Math.round(value.rain),
-    normal:baselineAvailable?Math.round((normals!.PRECTOTCORR[climatologyMonthNames[month]]||0)*value.days):0,
+    normal:baselineAvailable?Math.round(normals!.PRECTOTCORR[climatologyMonthNames[month]]*value.days):0,
   }))
   const rain=days.reduce((sum,[,value])=>sum+value,0)
   const normalRain=baselineAvailable?monthly.reduce((sum,value)=>sum+value.normal,0):null
@@ -142,7 +152,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
     const min=valid(minimum[date])?minimum[date]:temperature[date]
     return sum+Math.max(0,(max+min)/2-10)
   },0)
-  const temperatureAnomaly=baselineAvailable?[...totalsByMonth].reduce((sum,[month,value])=>sum+(value.temperature/value.days-(normals!.T2M[climatologyMonthNames[month]]||0))*value.days,0)/days.length:null
+  const temperatureAnomaly=baselineAvailable?[...totalsByMonth].reduce((sum,[month,value])=>sum+(value.temperature/value.days-normals!.T2M[climatologyMonthNames[month]])*value.days,0)/days.length:null
   const solarRows=days.map(([date])=>solar[date]).filter(valid)
   const result: ClimateSnapshot = {
     rain,temp:days.reduce((sum,[date])=>sum+temperature[date],0)/days.length,

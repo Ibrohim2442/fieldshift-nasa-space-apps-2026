@@ -1,0 +1,124 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import JSZip from "jszip";
+
+const buildDir = path.dirname(fileURLToPath(import.meta.url));
+const workspaceDir = path.resolve(buildDir, "../..");
+const outputDir = path.join(workspaceDir, "outputs");
+const zipPath = path.join(outputDir, "FieldShift-checkpoint-2026-09-30-v20.zip");
+if (await fs.stat(zipPath).then(() => true).catch(() => false)) {
+  throw new Error(`Checkpoint already exists: ${zipPath}`);
+}
+
+const zip = new JSZip();
+const included = new Map();
+async function addFile(localPath, archivePath) {
+  if (included.has(archivePath)) throw new Error(`Duplicate archive path: ${archivePath}`);
+  const bytes = await fs.readFile(localPath);
+  included.set(archivePath, bytes);
+  zip.file(archivePath, bytes);
+}
+async function addAppTree(localDir, archiveDir) {
+  for (const entry of await fs.readdir(localDir, { withFileTypes: true })) {
+    if (/^\.env(?:\.|$)/i.test(entry.name) || ["node_modules", ".git"].includes(entry.name)) continue;
+    const localPath = path.join(localDir, entry.name);
+    const archivePath = `${archiveDir}/${entry.name}`;
+    if (entry.isDirectory()) await addAppTree(localPath, archivePath);
+    else if (entry.isFile()) await addFile(localPath, archivePath);
+  }
+}
+
+await addAppTree(path.join(outputDir, "fieldshift-react"), "outputs/fieldshift-react");
+for (const name of [
+  "FieldShift_Judge_Brief_UZ_EN.md",
+  ...[3, 4, 5, 6, 7, 8, 9].map(number => `FieldShift_NASA_Space_Apps_Pitch_v${number}.pptx`),
+]) await addFile(path.join(outputDir, name), `outputs/${name}`);
+
+const previousBuildDir = path.join(workspaceDir, "work/fieldshift-pitch-v7-build");
+for (const name of ["hls_field_live_probe.mjs", "appeears_hls_metadata_probe.mjs"]) {
+  await addFile(path.join(previousBuildDir, name), `work/fieldshift-pitch-v7-build/${name}`);
+}
+const snapshotPath = path.join(workspaceDir, "work/fieldshift-pitch-v4-build/hls-snapshot-41.3-69.24.json");
+await addFile(snapshotPath, "work/fieldshift-pitch-v4-build/hls-snapshot-41.3-69.24.json");
+for (const name of [
+  "README.md",
+  "edit_deck_v8.mjs",
+  "verify_final_v8.mjs",
+  "edit_deck_v9.mjs",
+  "verify_final_v9.mjs",
+  "package_checkpoint_v14.mjs",
+  "package_checkpoint_v15.mjs",
+  "package_checkpoint_v16.mjs",
+  "package_checkpoint_v17.mjs",
+  "package_checkpoint_v18.mjs",
+  "package_checkpoint_v19.mjs",
+  "package_checkpoint_v20.mjs",
+  "verify_checkpoint_v18.mjs",
+  "verify_checkpoint_v19.mjs",
+  "verify_checkpoint_v20.mjs",
+  "2026-09-30-validation.md",
+  "2026-09-30-validation-v15.md",
+  "2026-09-30-validation-v16.md",
+  "2026-09-30-validation-v17.md",
+  "2026-09-30-validation-v18.md",
+  "2026-09-30-validation-v19.md",
+  "2026-09-30-validation-v20.md",
+  "chart-1.xlsx",
+  "chart-2.xlsx",
+  ".codex-finalizer/FieldShift_NASA_Space_Apps_Pitch_v8.validation.json",
+  ".codex-finalizer-v9/FieldShift_NASA_Space_Apps_Pitch_v9.validation.json",
+  "finalization-result-v9.json",
+  "final-render/final-text-notes.inspect.json",
+  "final-render/montage.webp",
+  ...Array.from({ length: 8 }, (_, index) => `final-render/slide-${String(index + 1).padStart(2, "0")}.png`),
+  ...Array.from({ length: 8 }, (_, index) => `final-render-v9/slide-${index + 1}.png`),
+]) await addFile(path.join(buildDir, name), `work/fieldshift-pitch-v8-build/${name}`);
+
+const deckPath = path.join(outputDir, "FieldShift_NASA_Space_Apps_Pitch_v9.pptx");
+const deckSha256 = createHash("sha256").update(await fs.readFile(deckPath)).digest("hex");
+const fileRows = [...included.entries()]
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([name, bytes]) => `${createHash("sha256").update(bytes).digest("hex")}  ${bytes.length}  ${name}`);
+const manifest = [
+  "FieldShift portable checkpoint v20",
+  "Created: 30 September 2026 (Asia/Tashkent)",
+  "Extract at the workspace root; archive paths preserve the workspace tree.",
+  "Contents: current React + TypeScript source and production dist; bilingual judge brief with 2026 criterion crosswalk; pitch decks v3-v9; NASA HLS probes and saved raw point response; exact-pin HLS and POWER archive fallback implementations; null-safe NASA POWER processing; v9 deck source, note verification, finalization receipt, and all eight slide renders; v15-v20 research and app receipts; source chart workbooks.",
+  "NASA HLS fallback: the original saved 29 September 2026 successful response for 41.300000, 69.240000, preserved intact (two paired point observations in four scenes; two no-pair scenes; zero request failures). It is a historical point snapshot, only shown after the live point request fails, and never used for field polygons or rotation scores. A successful live no-clear response remains no-clear.",
+  "NASA POWER fallback: verified chart-workbook values for 2001-2025 at display precision; available only at the exact demo pin and labeled as a 29 September 2026 snapshot. It is not current weather and is not used for other locations or rotation inputs.",
+  "Most recent local API recheck on 30 September: HLS sample and POWER history proxy returned HTTP 502; this only means these preview routes did not deliver a fresh response.",
+  "Latest frontend assets: index-BIOiIuEd.js, index-BuFdTJ83.css, map-vendor-SUIWnIc-.js, map-vendor-CIGW-MKW.css.",
+  "Excludes: .env files, node_modules, and .git metadata.",
+  `Pitch deck v9 SHA-256: ${deckSha256}`,
+  `Archive file count including this manifest: ${included.size + 1}`,
+  "Per-file SHA-256, byte count, and archive path (manifest excludes its own self-hash):",
+  ...fileRows,
+  "",
+].join("\n");
+zip.file("CHECKPOINT-MANIFEST.txt", manifest);
+const bytes = await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 6 } });
+await fs.writeFile(zipPath, bytes, { flag: "wx" });
+
+const archiveHash = createHash("sha256").update(bytes).digest("hex");
+const reopened = await JSZip.loadAsync(bytes);
+const listed = new Set(Object.keys(reopened.files).filter(name => !reopened.files[name].dir));
+const expected = new Set([...included.keys(), "CHECKPOINT-MANIFEST.txt"]);
+if (listed.size !== expected.size || [...expected].some(name => !listed.has(name))) {
+  throw new Error("Archive file list does not match the packaged manifest inputs.");
+}
+for (const [name, original] of included) {
+  const restored = await reopened.file(name).async("nodebuffer");
+  const originalHash = createHash("sha256").update(original).digest("hex");
+  const restoredHash = createHash("sha256").update(restored).digest("hex");
+  if (originalHash !== restoredHash) throw new Error(`SHA-256 mismatch after ZIP round trip: ${name}`);
+}
+for (const name of listed) {
+  if (/(^|\/)(?:\.env(?:\.|$)|node_modules|\.git)(?:\/|$)/i.test(name)) {
+    throw new Error(`Excluded content found in archive: ${name}`);
+  }
+}
+const sidecar = `${zipPath}.sha256`;
+await fs.writeFile(sidecar, `${archiveHash}  ${path.basename(zipPath)}\n`, { flag: "wx" });
+console.log(JSON.stringify({ zipPath, sidecar, fileCount: listed.size, byteCount: bytes.length, archiveSha256: archiveHash, deckSha256 }, null, 2));

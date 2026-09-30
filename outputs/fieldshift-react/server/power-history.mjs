@@ -10,8 +10,11 @@ function validCoordinate(value, limit) {
   return Number.isFinite(value) && Math.abs(value) <= limit
 }
 
-function isValidPowerValue(value) {
-  return Number.isFinite(value) && value > -900
+function parsePowerValue(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return null
+  if (typeof value === 'string' && value.trim() === '') return null
+  const parsed = typeof value === 'number' ? value : Number(value)
+  return Number.isFinite(parsed) && parsed > -900 ? parsed : null
 }
 
 function linearSlope(points, getValue) {
@@ -171,9 +174,9 @@ export async function handlePowerHistory(req, res) {
       let validMonths = 0
       for (let month = 1; month <= 12; month += 1) {
         const key = `${year}${String(month).padStart(2, '0')}`
-        const meanDailyRain = Number(rainSeries[key])
-        const meanTemperature = Number(temperatureSeries[key])
-        if (!isValidPowerValue(meanDailyRain) || meanDailyRain < 0 || !isValidPowerValue(meanTemperature) || meanTemperature < -90 || meanTemperature > 65) continue
+        const meanDailyRain = parsePowerValue(rainSeries[key])
+        const meanTemperature = parsePowerValue(temperatureSeries[key])
+        if (meanDailyRain === null || meanDailyRain < 0 || meanTemperature === null || meanTemperature < -90 || meanTemperature > 65) continue
         const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate()
         precipitationMm += meanDailyRain * daysInMonth
         temperatureWeighted += meanTemperature * daysInMonth
