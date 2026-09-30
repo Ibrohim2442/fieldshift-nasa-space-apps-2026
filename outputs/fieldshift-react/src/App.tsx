@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import type { ChangeEvent } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, CloudSun, Droplets, ExternalLink, Leaf, Layers, MapPin, RotateCcw, Satellite, Sprout, Waves, Wind, Bot, Send, BookOpen, Download, Play, X } from 'lucide-react'
-import NasaMap, { getGibsLayerId, getGibsObservationDate, getGibsTileMatrixSet, type SatelliteLayer } from './NasaMap'
+import { getGibsLayerId, getGibsObservationDate, getGibsTileMatrixSet, type SatelliteLayer } from './lib/gibsLayers'
 import PowerStationCheck from './PowerStationCheck'
 import PowerIcasaExport from './PowerIcasaExport'
 import { ClimateHistoryCard } from './ClimateHistoryCard'
@@ -21,6 +22,32 @@ import { fetchLatestGibsDate, fetchNdviMonthDates } from './lib/gibs'
 import { fetchSoilGridsContext, type SoilGridsContext } from './lib/soilgrids'
 import { fetchNisarSoilMoistureCoverage, type NisarSoilMoistureCoverage } from './lib/nisar'
 import { fetchEcostressEsiCoverage, type EcostressCoverage } from './lib/ecostress'
+
+const NasaMap = lazy(() => import('./NasaMap'))
+type NasaMapProps = ComponentProps<typeof NasaMap>
+
+function DeferredNasaMap({ mapProps, children }: { mapProps: NasaMapProps; children?: ReactNode }) {
+  const host = useRef<HTMLDivElement>(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
+  useEffect(() => {
+    if (shouldLoad || !host.current) return
+    if (!('IntersectionObserver' in window)) { setShouldLoad(true); return }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setShouldLoad(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '500px 0px' })
+    observer.observe(host.current)
+    return () => observer.disconnect()
+  }, [shouldLoad])
+  return <div ref={host} className="map-wrap">
+    {shouldLoad
+      ? <Suspense fallback={<div className="map-location-empty" role="status">Loading NASA map…</div>}><NasaMap {...mapProps}/></Suspense>
+      : <div className="map-location-empty map-deferred" role="status">NASA map loads as you reach this section.</div>}
+    {children}
+  </div>
+}
 
 type RegionalEventStatus = 'loading' | 'loaded' | 'unavailable' | 'invalid-location'
 type HlsStatus = 'loading' | 'ready' | 'partial-sample' | 'sampling-incomplete' | 'no-clear-pixel' | 'no-scenes' | 'archive' | 'unavailable' | 'invalid-location'
@@ -203,12 +230,11 @@ function SatelliteWorkspace(props: SatelliteWorkspaceProps) {
           <div className="map-timeline-ends"><span>{props.gibsMonthDates[0]?displayMapDate(props.gibsMonthDates[0]):'12 months ago'}</span><span>{props.gibsMonthDates.length?displayMapDate(props.gibsMonthDates[props.gibsMonthDates.length-1]):'Latest'}</span></div>
           <small>Latest available map date in each month · rolling 8-day NDVI · 250 m</small>
         </div>}
-        <div className="map-wrap">
-          {props.fieldCoordinates?<NasaMap lat={props.fieldCoordinates.latitude} lon={props.fieldCoordinates.longitude} layer={props.mapLayer} observationDate={props.mapObservationDate} pickLocation={props.mapPickMode} fieldBoundary={props.fieldBoundary} drawBoundary={drawBoundary} onLocationSelect={props.selectMapLocation} onBoundaryPoint={addBoundaryPoint}/>:<div className="map-location-empty" role="status">Enter valid latitude and longitude to view NASA map layers.</div>}
+        {props.fieldCoordinates?<DeferredNasaMap mapProps={{lat:props.fieldCoordinates.latitude,lon:props.fieldCoordinates.longitude,layer:props.mapLayer,observationDate:props.mapObservationDate,pickLocation:props.mapPickMode,fieldBoundary:props.fieldBoundary,drawBoundary,onLocationSelect:props.selectMapLocation,onBoundaryPoint:addBoundaryPoint}}>
           {props.mapPickMode&&<div className="map-pick-hint" role="status">Click the map to set your field point · NASA layers will refresh</div>}
           {drawBoundary&&<div className="map-pick-hint" role="status">Click three or more corners around one field, then finish the boundary</div>}
           <div className="map-label"><Satellite size={12}/>{mapLayerLabel[props.mapLayer]} · {props.mapObservationDate} UTC{props.mapLayer!=='ndvi'&&props.gibsLayerDateStatus==='ready'?' · GIBS catalog':props.mapLayer!=='ndvi'&&props.gibsLayerDateStatus==='loading'?' · checking date':props.mapLayer!=='ndvi'&&props.gibsLayerDateStatus==='unavailable'?' · fallback':''}</div>
-        </div>
+        </DeferredNasaMap>:<div className="map-wrap"><div className="map-location-empty" role="status">Enter valid latitude and longitude to view NASA map layers.</div></div>}
         <div className="map-attribution"><span>{getMapLayerNote(props.mapLayer)}</span><a href="https://nasa-gibs.github.io/gibs-api-docs/access-basics/" target="_blank" rel="noreferrer">GIBS map service <ExternalLink size={10}/></a></div>
         {props.mapLayer==='lst-day'&&<div className="map-legend"><span>NASA map colors · Kelvin</span><img src="https://gibs.earthdata.nasa.gov/legends/MODIS_Land_Surface_Temp_H.svg" alt="NASA MODIS daytime land-surface temperature color legend in Kelvin" loading="lazy"/></div>}
       </div>

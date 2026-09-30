@@ -186,3 +186,11 @@ $env:PORT = '4178'
 ```
 
 Open `http://localhost:4178/#top`. Do not put NASA or AI credentials in frontend code.
+
+## 30 September 2026 — responsive map startup and v49 checkpoint
+
+- Preserved all map controls and NASA data paths while moving the Leaflet map into an intersection-triggered dynamic import. The first planner view no longer evaluates Leaflet before the map section is near the viewport; the map still loads automatically within a 500 px scroll margin.
+- Extracted the lightweight GIBS layer/date metadata into `src/lib/gibsLayers.ts`; the map component remains a separate production chunk.
+- Verification: `tsc -b` passed; Vite 6.4.3 production build passed using Node `--max-old-space-size=1536`. Initial JS is 217.74 kB (64.85 kB gzip); map vendor remains 297.43 kB (90.87 kB gzip) and is requested with the deferred map module. This is bundle evidence, not a measured browser RAM claim.
+- Stable NASA app behavior, NASA evidence, and pitch v13 are preserved from checkpoint v48. The build failure note from earlier checkpoints is superseded for this build; the limited-heap build succeeded.
+- Next functional-readiness work: inspect API routes for bounded concurrency, duplicate-request coalescing, cache limits, timeouts, and graceful upstream failure. Load-test against mocked NASA responses so stress runs do not burden NASA services. Only then proceed to broader responsive UI/UX work without changing planner or evidence behavior.
