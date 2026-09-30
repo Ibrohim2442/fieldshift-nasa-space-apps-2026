@@ -3,7 +3,14 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v47 (30 September 2026)
+## Latest verified state - v48 (30 September 2026)
+
+- Added a team-facing NASA Space Apps 2026 preparation checklist with official dates, event/Local Lead confirmation fields, 28 October challenge-package review steps, allowed pre-event preparation boundaries, hackathon evidence logging, final submission checks, and a team-feedback log. Linked it from the NASA research roadmap.
+- The current FieldShift app remains a pre-event research sandbox pending confirmation of selected event rules on prebuilt code reuse; the checklist explicitly separates prior sandbox from event-window implementation.
+- No application source or production bundle changed; v46 remains the latest built demo.
+- Checkpoint v48 is independently packaged/verified; run `node work/fieldshift-pitch-v8-build/verify_checkpoint_v48.mjs`.
+
+## Previous verified state - v47 (30 September 2026)
 
 - Verified the live NASA Space Apps 2026 schedule and selected Field Shift challenge. The global event is 14–15 November; an official 2026 local-event guide says full challenge statements/resources release 28 October and instructs teams to develop the intended competition solution during the event, while allowing general preparation and tool/data exploration. Sources are linked in `NASA_DATA_ROADMAP.md`.
 - Because the team’s selected Local Event or Universal Event is not yet known, the current app/deck are explicitly treated as a research/presentation sandbox pending confirmation from the selected Local Lead about reuse of pre-event solution code. Do not present this existing app as developed during the event.

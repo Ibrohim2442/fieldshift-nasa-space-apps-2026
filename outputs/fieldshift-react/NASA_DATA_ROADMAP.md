@@ -18,6 +18,8 @@ Until that is confirmed, treat the current FieldShift app and deck as a **resear
 
 Official references: [2026 NASA Space Apps schedule and submission window](https://www.spaceappschallenge.org/2026/) · [2026 Field Shift challenge](https://www.spaceappschallenge.org/2026/challenges/field-shift-adapting-farms-with-nasa-data/) · [official 2026 local-event preparation guidance and full-resource date](https://www.spaceappschallenge.org/2026/local-events/santiago-dominican-republic/).
 
+For a fillable, team-facing calendar, rules-confirmation checklist, deliverables gate, and feedback log, see [SPACEAPPS_2026_PREP_CHECKLIST.md](./SPACEAPPS_2026_PREP_CHECKLIST.md). It deliberately separates general preparation from work that belongs inside the official event window.
+
 ### Geographic scope of the crop library
 
 The current candidate rotation library is grounded in field studies from Karshi, Tashkent Region, and Khorezm in Uzbekistan. The app accepts coordinates globally, but its crop sequences and rotation scores are not globally localized. Outside those study settings, treat results as comparative examples only; add local sequences, planting calendars, and agronomic evidence before presenting them as locally relevant options. NASA climate layers do not establish crop suitability by themselves.
