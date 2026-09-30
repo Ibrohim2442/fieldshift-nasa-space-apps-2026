@@ -10,6 +10,16 @@ const maxPoints = 12
 const maxScenes = 4
 const source = 'NASA LP DAAC HLS v2 · paired cloud-screened 30 m sample sites · NDVI + derived NDMI'
 
+function cacheResult(key, value) {
+  cache.delete(key)
+  cache.set(key, { savedAt: Date.now(), value })
+  while (cache.size > maxCacheEntries) {
+    const oldest = cache.keys().next().value
+    if (oldest === undefined) break
+    cache.delete(oldest)
+  }
+}
+
 function send(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
   res.end(JSON.stringify(body))
@@ -204,7 +214,7 @@ export async function handleHlsFieldSample(req, res) {
     if (!ordered.length) {
       if (catalogFailures > 0) throw new Error('NASA HLS scene catalogs returned only partial results.')
       const value = { available: false, reason: 'no-scenes', sampleCount: points.length, searchedScenes: 0, failedScenes: 0, noValidPixelScenes: 0, failedCatalogs: catalogFailures, observations: [], source }
-      cache.set(key, { savedAt: Date.now(), value })
+      cacheResult(key, value)
       return send(res, 200, value)
     }
 
@@ -221,8 +231,7 @@ export async function handleHlsFieldSample(req, res) {
       observations: [], source,
     }
     if (errors.length === 0 && catalogFailures === 0) {
-      cache.set(key, { savedAt: Date.now(), value })
-      while (cache.size > maxCacheEntries) cache.delete(cache.keys().next().value)
+      cacheResult(key, value)
     }
     return send(res, 200, value)
   } catch (error) {

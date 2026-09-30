@@ -166,6 +166,7 @@ try {
 
   process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY = '2'
   process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT = '3'
+  process.env.FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES = '4'
   const isolatedGate = await import(`${pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href}?capacity-test=1`)
   let isolatedActive = 0
   let isolatedPeak = 0
@@ -191,6 +192,42 @@ try {
   assert.equal(overloadedResponse.output.status, 503)
   assert.equal(overloadedResponse.output.headers['Retry-After'], '2')
 
+  const delayedBodies = []
+  let streamingFetches = 0
+  globalThis.fetch = async () => {
+    streamingFetches++
+    const body = new ReadableStream({ start(controller) { delayedBodies.push(controller) } })
+    return new Response(body, { status: 200, headers: { 'Content-Type': 'text/plain' } })
+  }
+  const waitFor = async (predicate, label) => {
+    const deadline = Date.now() + 2_000
+    while (!predicate()) {
+      if (Date.now() >= deadline) throw new Error(`Timed out waiting for ${label}`)
+      await new Promise(resolve => setTimeout(resolve, 1))
+    }
+  }
+  const streaming = Array.from({ length: 3 }, (_, index) => isolatedGate.guardedFetch(`https://mock.invalid/stream-${index}`))
+  await waitFor(() => delayedBodies.length === 2, 'two guarded streaming response bodies')
+  assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 2, queued: 1, maxConcurrent: 2, maxQueued: 3 }, 'The gate must retain permits while upstream bodies are still streaming')
+  assert.equal(streamingFetches, 2, 'Queued upstream work must not start before a response body is drained')
+  delayedBodies[0].enqueue(new TextEncoder().encode('okay'))
+  delayedBodies[0].close()
+  const firstStreamResponse = await streaming[0]
+  assert.equal(await firstStreamResponse.text(), 'okay')
+  await waitFor(() => delayedBodies.length === 3, 'third streaming request after one body drains')
+  assert.equal(streamingFetches, 3)
+  for (const controller of delayedBodies.slice(1)) {
+    controller.enqueue(new TextEncoder().encode('okay'))
+    controller.close()
+  }
+  const streamingResponses = await Promise.all(streaming.slice(1))
+  assert.deepEqual(await Promise.all(streamingResponses.map(response => response.text())), ['okay', 'okay'])
+  assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 })
+
+  globalThis.fetch = async () => new Response('12345', { status: 200 })
+  await assert.rejects(isolatedGate.guardedFetch('https://mock.invalid/too-large'), error => error.code === 'FIELDSHIFT_UPSTREAM_RESPONSE_TOO_LARGE')
+  assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 }, 'Oversized bodies must release their gate slot')
+
   const report = {
     date: '2026-10-01',
     upstream: 'fully mocked; no NASA/OpenAI requests were made',
@@ -207,7 +244,7 @@ try {
     },
     proxiedServiceOutageLoad: { perEndpointRequests: nodeCount, allExternalResponsesMockedAs503: true, maxConfiguredUpstreamConcurrency: upstreamGateSnapshot().maxConcurrent, soilGrids: soilGridLoad, hlsPoint: hlsPointLoad, hlsField: hlsFieldLoad, nex: nexLoad },
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
-    backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued },
+    backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued, streamingResponsesHoldConcurrencyPermitsUntilDrained: true, streamingResponseChecks: streaming.length, maxResponseBytes: 4, oversizedResponseRejected: true },
   }
   const reportDir = path.join(appRoot, 'validation-results')
   await fs.mkdir(reportDir, { recursive: true })

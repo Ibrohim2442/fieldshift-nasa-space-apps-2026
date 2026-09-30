@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { PassThrough } from 'node:stream'
+import { PassThrough, Readable } from 'node:stream'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
@@ -91,9 +91,13 @@ const routes = [
   ['SoilGrids', 'server/soilgrids.mjs', 'handleSoilGridsContext', 'GET', '/?latitude=91&longitude=0', 400],
   ['SoilGrids method', 'server/soilgrids.mjs', 'handleSoilGridsContext', 'POST', '/', 405],
   ['HLS point', 'server/hls.mjs', 'handleHlsSample', 'GET', '/?latitude=91&longitude=0', 400],
+  ['HLS point missing latitude', 'server/hls.mjs', 'handleHlsSample', 'GET', '/?longitude=0', 400],
+  ['HLS point blank latitude', 'server/hls.mjs', 'handleHlsSample', 'GET', '/?latitude=%20&longitude=0', 400],
   ['HLS point method', 'server/hls.mjs', 'handleHlsSample', 'POST', '/', 405],
   ['HLS field method', 'server/hls-field.mjs', 'handleHlsFieldSample', 'GET', '/', 405],
   ['NEX', 'server/nex.mjs', 'handleNexClimateHorizon', 'GET', '/?latitude=91&longitude=0', 400],
+  ['NEX missing latitude', 'server/nex.mjs', 'handleNexClimateHorizon', 'GET', '/?longitude=0', 400],
+  ['NEX blank latitude', 'server/nex.mjs', 'handleNexClimateHorizon', 'GET', '/?latitude=%20&longitude=0', 400],
   ['NEX method', 'server/nex.mjs', 'handleNexClimateHorizon', 'POST', '/', 405],
 ]
 for (const [name, file, exportName, method, url, expectedStatus] of routes) {
@@ -197,6 +201,48 @@ try {
   await devServer.close()
 }
 checks.push('Vite dev HTTP routing: every API endpoint returns its expected status for a local no-NASA smoke request.')
+
+const { handleHlsFieldSample: handleIsolatedHlsField } = await import(`${pathToFileURL(path.join(appRoot, 'server/hls-field.mjs')).href}?bounded-cache-regression`)
+const originalFetch = globalThis.fetch
+let mockedSceneCatalogCalls = 0
+globalThis.fetch = async input => {
+  mockedSceneCatalogCalls++
+  const isCmr = String(input).startsWith('https://cmr.earthdata.nasa.gov/')
+  return new Response(JSON.stringify(isCmr ? { feed: { entry: [] } } : {}), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+async function sampleNoSceneField(index) {
+  const offset = index * 0.00001
+  const points = [
+    { latitude: 25 + offset, longitude: 60 + offset },
+    { latitude: 25.0001 + offset, longitude: 60 + offset },
+    { latitude: 25 + offset, longitude: 60.0001 + offset },
+  ]
+  const req = Readable.from([Buffer.from(JSON.stringify({ points }))])
+  Object.assign(req, { method: 'POST', url: '/', socket: { remoteAddress: `bounded-cache-client-${index}` } })
+  const capture = responseCapture()
+  await handleIsolatedHlsField(req, capture.res)
+  return capture.output
+}
+try {
+  for (let index = 0; index < 500; index++) {
+    const response = await sampleNoSceneField(index)
+    assert.equal(response.status, 200, `Empty HLS field scene search ${index} should be cached as a successful no-scene result`)
+    assert.equal(JSON.parse(response.body).reason, 'no-scenes')
+  }
+  assert.equal(mockedSceneCatalogCalls, 2_000, 'Each of 500 distinct fields should make four mocked catalog calls once')
+  assert.equal((await sampleNoSceneField(0)).status, 200)
+  assert.equal(mockedSceneCatalogCalls, 2_000, 'A cached empty result should avoid repeating catalog calls')
+  assert.equal((await sampleNoSceneField(500)).status, 200)
+  assert.equal(mockedSceneCatalogCalls, 2_004, 'The 501st result should enter the bounded LRU cache')
+  assert.equal((await sampleNoSceneField(1)).status, 200)
+  assert.equal(mockedSceneCatalogCalls, 2_008, 'The oldest entry should be evicted at the 500-entry cap')
+} finally {
+  globalThis.fetch = originalFetch
+}
+checks.push('HLS field cache: successful no-scene searches are bounded to 500 entries, cached reads reuse results, and LRU eviction triggers a fresh catalog lookup.')
 
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')

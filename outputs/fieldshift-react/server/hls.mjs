@@ -86,8 +86,13 @@ export async function handleHlsSample(req, res) {
   }
   if (req.method !== 'GET') return send(405, { error: 'Use GET to request an HLS point sample.' })
   const url = new URL(req.url || '/', 'http://localhost')
-  const latitude = Number(url.searchParams.get('latitude'))
-  const longitude = Number(url.searchParams.get('longitude'))
+  const latitudeText = url.searchParams.get('latitude')
+  const longitudeText = url.searchParams.get('longitude')
+  if (latitudeText === null || longitudeText === null || !latitudeText.trim() || !longitudeText.trim()) {
+    return send(400, { error: 'Latitude and longitude are required.' })
+  }
+  const latitude = Number(latitudeText)
+  const longitude = Number(longitudeText)
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
     return send(400, { error: 'Enter valid latitude and longitude coordinates.' })
   }

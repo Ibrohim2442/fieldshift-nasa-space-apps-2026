@@ -7,6 +7,7 @@ const configured = (value, fallback, maximum) => {
 
 const maxConcurrent = configured(process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY, 32, 128)
 const maxQueued = configured(process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT, 2_048, 20_000)
+const maxResponseBytes = configured(process.env.FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES, 2_000_000, 16_000_000)
 const trustedProxyHops = configured(process.env.FIELDSHIFT_TRUSTED_PROXY_HOPS, 0, 8)
 let active = 0
 const pending = []
@@ -57,6 +58,63 @@ export function sendUpstreamCapacity(res, message = 'The data service is busy. R
   res.end(JSON.stringify({ error: message }))
 }
 
+function tooLargeError(maxBytes) {
+  const error = new Error(`Upstream response exceeded the ${maxBytes}-byte limit.`)
+  error.name = 'UpstreamResponseTooLargeError'
+  error.code = 'FIELDSHIFT_UPSTREAM_RESPONSE_TOO_LARGE'
+  return error
+}
+
+async function bufferResponse(response, maxBytes, signal) {
+  const body = response?.body
+  if (!body || typeof body.getReader !== 'function') return response
+
+  const declaredLength = Number(response.headers?.get('content-length'))
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    try { await body.cancel() } catch {}
+    throw tooLargeError(maxBytes)
+  }
+
+  const reader = body.getReader()
+  const chunks = []
+  let total = 0
+  const abort = () => { void reader.cancel(signal.reason).catch(() => {}) }
+  signal?.addEventListener('abort', abort, { once: true })
+  try {
+    while (true) {
+      if (signal?.aborted) throw signal.reason ?? new DOMException('The operation was aborted.', 'AbortError')
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > maxBytes) {
+        const error = tooLargeError(maxBytes)
+        try { await reader.cancel(error) } catch {}
+        throw error
+      }
+      chunks.push(value)
+    }
+    if (signal?.aborted) throw signal.reason ?? new DOMException('The operation was aborted.', 'AbortError')
+    const bytes = new Uint8Array(total)
+    let offset = 0
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset)
+      offset += chunk.byteLength
+    }
+    return new Response(bytes, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
+    })
+  } catch (error) {
+    try { await reader.cancel(error) } catch {}
+    if (signal?.aborted) throw signal.reason ?? new DOMException('The operation was aborted.', 'AbortError')
+    throw error
+  } finally {
+    signal?.removeEventListener('abort', abort)
+    reader.releaseLock()
+  }
+}
+
 function start(task) {
   if (task.signal?.aborted) {
     task.cleanup()
@@ -67,6 +125,7 @@ function start(task) {
   active++
   Promise.resolve()
     .then(() => globalThis.fetch(task.input, task.options))
+    .then(response => bufferResponse(response, task.maxResponseBytes, task.signal))
     .then(task.resolve, task.reject)
     .finally(() => {
       active--
@@ -85,7 +144,9 @@ export function guardedFetch(input, options = {}) {
   const signal = options.signal
   return new Promise((resolve, reject) => {
     if (signal?.aborted) return reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
-    const task = { input, options, signal, resolve, reject, abortListener: null, cleanup() {
+    const fetchOptions = { ...options }
+    delete fetchOptions.maxResponseBytes
+    const task = { input, options: fetchOptions, signal, maxResponseBytes: configured(options.maxResponseBytes, maxResponseBytes, 16_000_000), resolve, reject, abortListener: null, cleanup() {
       if (task.abortListener) signal?.removeEventListener('abort', task.abortListener)
       task.abortListener = null
     } }

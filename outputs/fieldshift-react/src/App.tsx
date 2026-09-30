@@ -1174,15 +1174,20 @@ function App() {
     link.href=url;link.download='fieldshift-evidence.geojson';link.click();window.setTimeout(()=>URL.revokeObjectURL(url),1_000)
   }
 
+  function scrollToSection(sectionId:string) {
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    document.getElementById(sectionId)?.scrollIntoView({behavior,block:'start'})
+  }
+
   function closeDemoTourAndNavigate(sectionId:string) {
     setDemoTourOpen(false)
     demoTourTrigger.current?.focus()
-    document.getElementById(sectionId)?.scrollIntoView({behavior:'smooth',block:'start'})
+    scrollToSection(sectionId)
   }
 
   return <div className="app-shell">
     <aside className="sidebar"><a className="brand" href="#top"><span className="brand-mark"><Sprout size={19}/></span><span>fieldshift<small>FARM ADAPTATION STUDIO</small></span></a>
-      <div className="side-label">WORKSPACE</div><button className="side-item active"><span className="side-icon"><Leaf size={16}/></span>Rotation planner</button><button className="side-item" onClick={() => document.getElementById('climate')?.scrollIntoView({ behavior: 'smooth' })}><span className="side-icon"><CloudSun size={16}/></span>Climate signals</button><button className="side-item" onClick={() => document.getElementById('satellite')?.scrollIntoView({ behavior: 'smooth' })}><span className="side-icon"><Satellite size={16}/></span>Satellite view</button>
+      <div className="side-label">WORKSPACE</div><button className="side-item active" onClick={() => scrollToSection('top')}><span className="side-icon"><Leaf size={16}/></span>Rotation planner</button><button className="side-item" onClick={() => scrollToSection('climate')}><span className="side-icon"><CloudSun size={16}/></span>Climate signals</button><button className="side-item" onClick={() => scrollToSection('satellite')}><span className="side-icon"><Satellite size={16}/></span>Satellite view</button>
       <div className="sidebar-bottom"><div className="satellite-tile"><Satellite size={17}/><div><b>Earth data, grounded</b><span>NASA POWER · Agroclimatology</span></div><span className={`live-dot ${live ? 'on' : ''}`}/></div><div className="profile"><div className="avatar">FS</div><div><b>Field workspace</b><span>Demo farm · Central Asia</span></div><span className="profile-more">···</span></div></div>
     </aside>
     <main className="main" id="top"><header className="topbar"><div className="crumb">Workspace <span>/</span> <b>Rotation planner</b></div><div className="top-actions"><button className="tour-trigger" ref={demoTourTrigger} aria-expanded={demoTourOpen} aria-controls={demoTourOpen ? "demo-tour" : undefined} onClick={()=>setDemoTourOpen(value=>!value)}><Play size={12} fill="currentColor"/> 90-sec judge tour</button><span className="season"><span className="live-dot on"/>{seasonStartYear}–{String(seasonStartYear+1).slice(-2)} planning</span><button className="export-button" onClick={downloadBrief}><Download size={13}/> Download brief</button><button className="export-button evidence-export" disabled={!fieldCoordinates} title="Export current evidence as a local GeoJSON file" aria-label="Export NASA evidence GeoJSON" onClick={downloadEvidenceGeoJSON}><Layers size={13}/> GeoJSON</button><button className="icon-button" title="Refresh climate" onClick={() => void loadClimate()}><RotateCcw size={16}/></button><div className="avatar top-avatar">FS</div></div></header>

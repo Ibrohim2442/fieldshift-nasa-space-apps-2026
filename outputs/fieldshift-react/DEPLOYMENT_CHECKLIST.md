@@ -20,8 +20,9 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 
 ## Capacity and NASA data
 
-- [x] Mocked overload confirms 32 active upstream fetches maximum, bounded queue behavior, 503 plus `Retry-After: 2`, and cancellation cleanup in one process.
+- [x] Mocked overload confirms 32 active upstream bodies maximum, bounded queue behavior, 503 plus `Retry-After: 2`, queue cancellation cleanup, streaming-body permit retention, and rejection of oversized response bodies.
 - [ ] Choose `FIELDSHIFT_UPSTREAM_CONCURRENCY` and `FIELDSHIFT_UPSTREAM_QUEUE_LIMIT` after provider quota and staging tests; defaults (32 active, 2,048 queued per process) apply separately to every replica.
+- [ ] Tune `FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES` for provider payloads and host memory; default is 2,000,000 bytes per response, max 16,000,000. Body bytes are bounded while each of the configured concurrent permits is held.
 - [ ] Add a platform-wide upstream request budget for multi-replica deployments; the in-process queue and rate-limit maps are not distributed.
 - [ ] Check current NASA and ISRIC endpoint policy, availability, and required attribution before launch. Several browser-side services are called directly by clients and are outside the Node upstream gate.
 - [ ] Do not stress-test public NASA APIs. Use the mocked harness for load and small, controlled live smoke checks only.

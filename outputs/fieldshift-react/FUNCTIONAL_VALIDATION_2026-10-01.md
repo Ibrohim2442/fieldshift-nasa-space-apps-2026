@@ -5,6 +5,7 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 ## Passed
 
 - Coordinate parsing: `(0, 0)` and geographic boundaries are accepted; blank, out-of-range, `NaN`, and infinite coordinates are rejected.
+- Missing and blank latitude parameters on HLS and NEX routes are rejected before any spatial lookup, rather than being coerced to zero. The no-scene HLS-field cache is exercised past its 500-entry bound; repeat hits reuse entries and least-recently-used entries are evicted.
 - Rotation ranking: multiple dryland alternatives remain available; heuristic scores stay within their documented range; score explanations and priority ordering are present; missing lab salinity does not create a salinity score.
 - FAO-56 ET₀ guards: plausible weather returns a finite estimate; invalid humidity, latitude, and missing data are rejected.
 - NASA GIBS metadata: NDVI product, tile matrix, requested/default dates, and VIIRS layer configuration.
@@ -13,7 +14,7 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 - Proxy handling: forwarded addresses are ignored by default; explicitly trusted hops use validated IP addresses.
 - Static deployment policy: `/healthz` GET/HEAD, static GET/HEAD, SPA fallback, missing-asset 404, encoded traversal rejection, method 405, HTML revalidation, fingerprinted asset caching, and baseline security headers.
 - The running local production server on port 4177 returned HTTP 200 for `/healthz` and `/`; both responses referenced the newly built CSS/JS assets.
-- All `server/*.mjs` modules passed `node --check`; TypeScript and Vite production build passed.
+- All `server/*.mjs` modules passed `node --check`; TypeScript and Vite production build passed. Upstream fetch permits remain held until response bodies finish buffering, with a configurable per-body size cap.
 - Mocked load and outage resilience results are in `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 
 ## Scope limits

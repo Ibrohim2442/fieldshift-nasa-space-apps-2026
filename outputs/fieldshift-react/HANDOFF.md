@@ -3,7 +3,17 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v54 (1 October 2026)
+## Latest verified state - v55 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v55.zip` from hash-verified v54. The new archive adds the bounded upstream response-body implementation, current functional/load reports, updated deployment settings, and this handoff. See the v55 packager under `work/fieldshift-pitch-v8-build` for reproducible packaging and integrity checks.
+- Upstream concurrency permits now remain held until each response body is fully buffered, with a 2,000,000-byte default cap per response (configurable to 16,000,000). This prevents an apparently idle fetch slot from allowing unlimited response streams; it does not remove NASA data paths or frontend features.
+- Functional suite passed with zero external API calls. It now covers missing/blank HLS and NEX coordinates plus bounded LRU behavior for successful no-scene field searches. All server modules passed syntax checks.
+- Mocked load suite passed: 1,000 unique POWER requests all returned 200; duplicate cache misses shared one upstream call; 1,000 outage requests per SoilGrids, HLS point, HLS field, and NEX route remained bounded; streaming bodies retained permits; oversized bodies were rejected; rate-limit keys and queue stayed bounded. No NASA/OpenAI requests were made.
+- Fresh source-only install passed with `pnpm install --frozen-lockfile --offline`, then build, functional tests, and load tests all passed from that clean copy.
+- Responsive fixes preserve the full feature set: mobile GeoJSON export remains visible, Rotation Planner navigation scrolls to the planner, form focus remains visible, and the station CSV chooser works with keyboard focus. Browser visual/accessibility review has not been performed.
+- Remaining staging gates: browser visual/accessibility check, selected-host TLS/proxy/secrets validation, small live API smoke checks, and multi-replica capacity testing. Do not stress-test public NASA services.
+
+## Previous verified state - v54 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v54.zip` from the verified v53 archive. The package includes the complete app and previous NASA/pitch evidence, updated tests/docs, and the new Vite development route plus its TypeScript declaration. Its packager validates manifest hashes/sizes and forbidden secret/dependency paths and writes a SHA-256 sidecar; run `node work/fieldshift-pitch-v8-build/package_checkpoint_v54.mjs` to recreate it.
 - Source audit found Vite development mode had no `/api/hls-field-sample` mapping although production handled it. Added the missing middleware and declaration; the functionality suite now checks all six route registrations in both routers and sends local no-NASA requests through every Vite route. All expected statuses pass.
