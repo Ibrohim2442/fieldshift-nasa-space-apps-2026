@@ -5,7 +5,21 @@
 
 ## 35-second pitch (English)
 
-> Farmers make rotation choices with local soil and water limits, while the climate and satellite evidence they need is spread across datasets with different scales and dates. FieldShift brings NASA climate signals, satellite context, soil information, and farmer priorities into one transparent workspace. It compares crop sequences as screening options, shows where every signal came from, and exports a source-linked evidence brief. The goal is to help farmers and agronomists ask better local questions—not to replace their judgment with a yield forecast.
+> Farmers make rotation choices with local soil and water limits, while the climate and satellite evidence they need is spread across datasets with different scales and dates. FieldShift brings NASA climate signals, satellite context, soil information, and farmer priorities into one transparent workspace. It compares crop sequences as screening options, shows where every signal came from, and exports a source-linked evidence brief. The goal is to help farmers and agronomists ask better local questions-not to replace their judgment with a yield forecast.
+
+## Judge-scorecard crosswalk
+
+The 2026 Field Shift challenge asks for a decision-support tool that joins NASA Earth observations with local soil information, crop characteristics, and farmer priorities. An official 2026 local-event page lists Impact, Creativity, Validity, Relevance, and Presentation as the five core criteria. The detailed judging document linked below is the 2025 guide; check the 2026 submission materials and your local-event instructions again when they are published. Use this table to rehearse the evidence, not to assume a score.
+
+| Criterion | What to show in FieldShift | Claim boundary |
+|---|---|---|
+| Impact | A farmer or agronomist can compare climate context, field-sample evidence, and researched rotation options in one workflow. State the local decision it could help with. | The prototype has not measured yield gains, water savings, soil-carbon change, or adoption outcomes. |
+| Creativity | Explain how the app keeps observations, model context, farmer inputs, and missing-data status together while preserving each source's scale and date. | Do not claim the approach is unprecedented; describe the concrete integration and traceable evidence. |
+| Validity | Open one source-backed score explanation, then show an observation date, scale, and source status. Distinguish paired HLS pixels from regional browse layers and POWER grids. | Scores are uncalibrated screens. HLS results are dated point/sample-site observations, not a field-wide diagnosis. |
+| Relevance | Trace the challenge inputs directly: NASA Earth observations + farmer soil/water inputs + crop traits and priorities -> rotation options to explore. | The app supports a planning conversation; it does not prescribe a rotation or estimate a soil-health change. |
+| Presentation | Use the short pitch, then the three-stop app tour: climate context, one pathway explanation, and dated satellite evidence. If a feed fails, name it and use only the clearly labeled archive fallback. | A cached annual history is historical context, never a live observation or current-weather substitute. |
+
+References: [2026 Field Shift challenge](https://www.spaceappschallenge.org/2026/challenges/field-shift-adapting-farms-with-nasa-data/); [2026 Space Apps event page listing the five criteria](https://www.spaceappschallenge.org/2026/local-events/ajmer/); [2025 detailed judging guidance](https://spaceapps-v2-staging.s3.amazonaws.com/media/documents/Final_Space_Apps_2025_Judging_Guidelines_for_web.pdf).
 
 ## Hakamlar savol bersa · judge Q&A
 
@@ -82,12 +96,12 @@ We choose sources by the question they can answer. The demo does not claim that 
 ## Short demo route
 
 1. Call Tashkent a demonstration coordinate, not a surveyed farm.
-2. Show the recent POWER summary and 2001–2025 history. If the rainfall review screen comes up, say “check this against a station,” not “this is wrong.”
+2. At the exact Tashkent pin (41.300000, 69.240000), the long-term POWER card can show the 2001-2025 series as a 29 September 2026 `VERIFIED SNAPSHOT` if the fresh history request fails. Say: "This is dated historical context, not live climate; it does not supply current weather or change the rotation ranking." Other coordinates do not receive this fallback. Show recent POWER conditions only when the live daily panel reports a successful response. If the rainfall review screen comes up, say "check this against a station," not "this is wrong."
 3. Change a farmer priority or water-access input. Open **How the scores are formed** and explain one pathway trade-off. Say that regional trial outcomes combine rotation with management practices; if NT1 is selected, explain its flagged chickpea/barley discrepancy.
 4. Show GIBS as regional context, then show HLS dates, age, scene counts, and the ARCHIVE label. If drawing a boundary, call it an illustrative sample shape. Expand the HLS sample-site table to show the paired values and coordinates, and say that sites may share a 30 m pixel.
 5. Generate the offline brief and export the GeoJSON to show source links, dates, units, per-site HLS point features, and missing-data handling.
 
-If a live feed times out, state which request did not return a value and continue with the loaded NASA POWER panel and the dated screenshots in the deck. Never turn a missing pixel into zero.
+If a live feed times out, state which request did not return a value and continue with only the panels that loaded. The exact-pin annual snapshot is a historical fallback only; it cannot stand in for live daily conditions. The deck's dated screenshots are separate archived presentation evidence. Never turn a missing pixel into zero.
 
 ## Source links for follow-up
 
