@@ -1,7 +1,7 @@
 # FieldShift · Judge brief
 
 **Snapshot:** 30 September 2026  
-**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), [rotation evidence audit](fieldshift-react/ROTATION_EVIDENCE_AUDIT.md), and [pitch deck v10](FieldShift_NASA_Space_Apps_Pitch_v10.pptx).
+**Use with:** [the live-demo guide](fieldshift-react/PRESENTATION.md), [NASA data roadmap](fieldshift-react/NASA_DATA_ROADMAP.md), [rotation evidence audit](fieldshift-react/ROTATION_EVIDENCE_AUDIT.md), and [pitch deck v11](FieldShift_NASA_Space_Apps_Pitch_v11.pptx).
 
 ## 35-second pitch (English)
 
@@ -70,7 +70,7 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 
 **Answer:** We show the actual age so an archived value cannot look like current crop status. On the 29 September 2026 check, the latest returned paired point observation was 10 June: NDVI 0.536296 and derived NDMI 0.243368, 111 days old. One of four scenes returned a paired pixel in the latest refresh; three had no valid pair and none failed. An earlier refresh that day returned two of four; the v7 slide shows the latest one-of-four refresh, and its notes explain the earlier result. NASA CMR listed newer granule metadata for the tile, while the public numeric ImageServer reported earlier global date extents. That observed catalog/service mismatch does not tell us why the pixel was unavailable, and metadata does not prove a clear pixel exists. We label the sample ARCHIVE and read current counts from the live app during the demo.
 
-**30 September recheck:** The same last confirmed 10 June pixel is **112 days old** today. The local HLS route returned HTTP 502, so no newer point value was verified; this does not prove NASA was unavailable. The v10 slide keeps the 29 September evidence snapshot; its speaker notes record this recheck and explain the app's exact-pin offline HLS behavior. [NASA HLS status and conditional latency](https://hls.gsfc.nasa.gov/hls-data/)
+**30 September recheck:** The same last confirmed 10 June pixel is **112 days old** today. The local HLS route returned HTTP 502, so no newer point value was verified; this does not prove NASA was unavailable. The v11 slide visibly labels its climate chart as an archived snapshot from 29 September; speaker notes record this recheck and explain the app's exact-pin offline HLS behavior. [NASA HLS status and conditional latency](https://hls.gsfc.nasa.gov/hls-data/)
 
 **Exact-pin offline behavior:** If the Tashkent HLS request fails, the app can show the exact successful NASA response saved on 29 September: 25 May and 10 June paired Landsat point pixels, two paired scenes out of four, and zero failed requests. A later successful refresh on 29 September returned only the 10 June pair (one of four, three no-pair); the app's offline fixture preserves the earlier response as captured and does not combine those counts. The **ARCHIVE** card shows the saved-response verification date and observation age. A successful live `no-clear-pixel` response stays no-clear; any live result takes precedence. The snapshot only works at 41.300000, 69.240000 and does not describe current crop status, a polygon sample, or pathway scores.
 
