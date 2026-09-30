@@ -14,6 +14,8 @@
 
 `pnpm build` passed: TypeScript project build completed, Vite 6.4.3 transformed 1,645 modules, and production assets were emitted. Current app bundle: `dist/assets/index-DxX95Un3.js` (210.81 kB); current stylesheet: `dist/assets/index-BuFdTJ83.css`; map vendor assets remain `map-vendor-SUIWnIc-.js` and `map-vendor-CIGW-MKW.css`.
 
+The v27 checkpoint packager completed and round-tripped every input file. Its independent verifier passed with 177 archive entries, 176 per-file SHA-256 checks, 49 required artifacts, zero forbidden paths, and a matching external SHA-256 sidecar.
+
 ## Review limits and evidence
 
 - This is a source and build verification. No browser visual review was performed; the computer-use browser review had previously been declined, and the current foregrounded `localhost:4177` tab was not inspected. A start attempt using Vite's runner config loader found port 4177 already occupied; process ownership and served bundle were not verified.
