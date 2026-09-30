@@ -11,6 +11,10 @@
 | Khaitov & Allanov (2014), Tashkent region | Examined tillage and crop rotation across cotton/wheat/maize, cotton/wheat/sorghum, and cotton/wheat/soybean systems. | Three irrigated cotton-system candidates are listed. | The study varied tillage together with rotation; do not attribute measured differences to the sequence alone. Confirm water, seed, residue, tillage, and market fit locally. |
 | Devkota-Wasti et al. (2011), Khorezm | The 2008–2009 experiments included cotton/wheat/maize and cotton/cover-crop/cotton systems. They varied tillage, crop-residue handling, nitrogen rates, and irrigation method. The record reports that a winter cover crop reduced groundwater nitrate contamination and increased nitrogen-use efficiency in the cotton/cotton system. | The irrigated candidate is labeled cotton–winter cover crop–cotton. | The AGRIS record does not identify the cover-crop species. The study reports a combined management system, not an isolated rotation effect. Do not call the unnamed species “green manure.” |
 
+## Geographic scope
+
+The listed candidate sequences come from three Uzbekistan study settings: rainfed Karshi, irrigated Tashkent Region, and irrigated Khorezm. They do not form a globally localized crop library. Outside those settings, show the ranked sequences as examples only; a coordinate and NASA climate context do not validate the crops, cultivar, planting window, water system, or market for that location. Add local rotation studies and agronomist review before describing the candidates as locally supported.
+
 ## Horizon interpretation
 
 The 2-5 phase control shows one crop step per phase. If the selected view extends beyond the source-reported sequence, repeated phases are a planning projection, not an additional outcome observed in a cited field trial. A phase is not necessarily one calendar year.

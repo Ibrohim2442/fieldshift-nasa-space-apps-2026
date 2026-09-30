@@ -2,6 +2,8 @@
 
 React + TypeScript decision-support MVP for the NASA Space Apps Challenge prompt **Field Shift: Adapting Farms with NASA Data**.
 
+The current candidate rotation library comes from studies in Karshi, Tashkent Region, and Khorezm, Uzbekistan. It is not globally localized; outside those settings, treat rankings as examples rather than locally validated crop advice.
+
 For the live demo order, 75-second pitch, in-app 90-second bilingual judge tour, and evidence-safe talking points, see [PRESENTATION.md](./PRESENTATION.md).
 
 For NASA data-access research, freshness findings, privacy constraints, and the prioritized product roadmap, see [NASA_DATA_ROADMAP.md](./NASA_DATA_ROADMAP.md).

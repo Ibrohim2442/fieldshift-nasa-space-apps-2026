@@ -47,7 +47,13 @@ References: [2026 Field Shift challenge](https://www.spaceappschallenge.org/2026
 
 **Uzbekcha eslatma:** Uchta asosiy ball 30–90 oralig‘ida, sho‘rlanish indeksi esa alohida 0–100. Har bir ball sababi ochiq ko‘rsatiladi, lekin ular hosil yoki foyda bashorati emas.
 
-### “Are the rotation benefits caused by the crop sequence alone?”
+### "Where do the rotation options apply?"
+
+The current candidate sequence library comes from field studies in Karshi, Tashkent Region, and Khorezm, Uzbekistan. Outside those production settings, treat the rankings as comparative examples, not locally validated crop suitability. Coordinates and NASA climate context do not confirm a local crop calendar, seed supply, irrigation system, or market.
+
+**O`zbekcha eslatma:** Rotatsiya variantlari O`zbekistonning Karshi, Toshkent viloyati va Xorazm dala tadqiqotlariga asoslangan. Bu hududlardan tashqarida ularni mahalliy tasdiqlangan tavsiya emas, misol sifatida ko`ring. Koordinata va NASA iqlim ma'lumoti ekin mahalliy sharoitga mosligini tasdiqlamaydi.
+
+### "Are the rotation benefits caused by the crop sequence alone?"
 
 **Answer:** No. The cited Karshi and Tashkent studies also varied tillage and residue management, and the Khorezm work included bed/tillage, residue, nitrogen, and irrigation treatments. Their findings describe combined field systems; FieldShift does not attribute measured outcomes to a crop sequence alone. We also flag a source inconsistency in Karshi NT1: the abstract and methods say chickpea, while the crop-year results table lists barley. The app follows the table provisionally. The Khorezm source says “winter cover crop” but does not identify the species.
 

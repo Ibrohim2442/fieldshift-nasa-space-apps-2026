@@ -12,6 +12,10 @@ FieldShift then compares research-informed crop sequences against the farmer's s
 
 The goal is to make NASA observations easier to discuss alongside field tests and local farming knowledge, while being clear about what each satellite pixel or climate grid can and cannot tell us.
 
+## Crop-sequence geography
+
+The current candidate library is based on field studies in Uzbekistan: Karshi, Tashkent Region, and Khorezm. Outside those production settings, present pathways only as examples for comparison; the selected coordinates and NASA climate layers do not establish local crop suitability. Local crop calendars, seed and market availability, soil conditions, water access, and agronomist review are still needed.
+
 NASA's precipitation source documentation says recent daily IMERG can combine Late and Final Run values, and recommends a roughly 3.5-month cutoff when analyzing precipitation trends. Meteorological data have a different MERRA-2/GEOS-IT handoff and a roughly two-month trend cutoff. FieldShift therefore presents the latest 12 complete months as recent-condition screening and keeps multi-year retrospective trends in a separate POWER Monthly view. [NASA POWER source timing](https://power.larc.nasa.gov/docs/methodology/data/sources/)
 
 ## Live demo flow
