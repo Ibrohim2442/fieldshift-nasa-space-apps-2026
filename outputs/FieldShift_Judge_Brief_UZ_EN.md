@@ -60,6 +60,8 @@ A phase is one crop step, not always one calendar year. The selected 2-5-phase h
 
 **30 September recheck:** The same last confirmed 10 June pixel is **112 days old** today. The local HLS route returned HTTP 502, so no newer point value was verified; this does not prove NASA was unavailable. The v8 slide keeps the 29 September evidence snapshot and its speaker notes record this recheck. [NASA HLS status and conditional latency](https://hls.gsfc.nasa.gov/hls-data/)
 
+**Exact-pin offline behavior:** If the Tashkent HLS request fails or returns an unusable response, the app can show the exact successful NASA response saved on 29 September: 25 May and 10 June paired Landsat point pixels, two paired scenes out of four, and zero failed requests. A later successful refresh on 29 September returned only the 10 June pair (one of four, three no-pair); the app's offline fixture preserves the earlier response as captured and does not combine those counts. The **ARCHIVE** card shows the saved-response verification date and observation age. A successful live `no-clear-pixel` response stays no-clear; any live result takes precedence. The snapshot only works at 41.300000, 69.240000 and does not describe current crop status, a polygon sample, or pathway scores.
+
 **If asked about latency:** NASA reports nominal HLS delivery latency of 1.7 days when all Level-1 and auxiliary atmospheric inputs are available. Our selected point result is archived, and the CMR/ImageServer mismatch remains unexplained; this nominal latency does not resolve it. Our observation is about this public numeric sampling route and point result, not a claim that the HLS archive itself is 112 days behind.
 
 ### “Are unusual rainfall years being deleted or called bad data?”
