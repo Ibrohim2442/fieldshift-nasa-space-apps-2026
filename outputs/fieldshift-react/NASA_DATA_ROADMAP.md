@@ -53,7 +53,7 @@ The UI now adds a separate POWER Monthly annual-history panel to connect the rec
 
 FieldShift intentionally keeps three soil-context signals separate instead of blending them into one "soil moisture" score:
 
-- **NASA POWER `GWETROOT`:** MERRA-2/GEOS-IT modeled relative saturation for the 0–100 cm root zone on the ~0.5° × 0.625° meteorology grid. NASA GMAO defines the dimensionless index as 0 water-free and 1 saturated; it is not volumetric water content. FieldShift reports the latest-complete-month mean only when at least 80% of expected daily values are valid, shows valid/expected coverage, and compares it with the same-calendar-month POWER climatology. It is not a SMAP retrieval or field-probe observation.
+- **NASA POWER `GWETROOT`:** MERRA-2/GEOS-IT modeled relative saturation for the 0–100 cm root zone on the ~0.5° × 0.625° meteorology grid. NASA GMAO defines the dimensionless index as 0 water-free and 1 saturated; it is not volumetric water content. FieldShift reports the latest-complete-month mean only when at least 80% of expected daily values are valid, shows valid/expected coverage, and compares it with the same-calendar-month 2001–2020 MERRA-2 climatology only when the recent month passes the same 80% coverage gate. It is not a SMAP retrieval or field-probe observation.
 - **NASA SMAP L4 in GIBS:** a regional browse layer for SMAP L4 root-zone wetness and uncertainty. The related L4 products are 9 km and 3-hourly; SMAP L-band brightness temperatures are assimilated into a land-surface model. The GIBS raster is a visualization, not a value extracted at the map pin.
 - **ISRIC SoilGrids:** optional modeled topsoil-property context (currently 0-5 cm); it is neither a moisture time series nor a local lab measurement.
 

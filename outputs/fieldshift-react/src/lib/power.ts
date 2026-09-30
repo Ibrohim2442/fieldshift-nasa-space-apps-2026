@@ -14,6 +14,7 @@ export type ClimateSnapshot = {
   rootWetnessMonth: string
   rootWetnessValidDays: number
   rootWetnessExpectedDays: number
+  rootWetnessNormalAvailable: boolean
   normalRain: number | null
   rainReferenceDifferencePct: number | null
   tempAnomaly: number | null
@@ -36,7 +37,7 @@ export type ClimateSnapshot = {
 
 export const emptyClimate: ClimateSnapshot = {
   rain: 0, temp: 0, dry: 0, longestDrySpellDays: 0, monthly: [], rootWetness: null, rootWetnessNormal: null,
-  rootWetnessValidDays: 0, rootWetnessExpectedDays: 0,
+  rootWetnessValidDays: 0, rootWetnessExpectedDays: 0, rootWetnessNormalAvailable: false,
   rootWetnessMonth: '', normalRain: null, rainReferenceDifferencePct: null,
   tempAnomaly: null, heatDays: null, vpd: null, gdd: 0, solar: null, etoDaily: null,
   etoMatchedRainMm: null, waterBalance: null, etoValidDays: 0, etoCandidateDays: 0,
@@ -133,8 +134,10 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   const latestWetnessNormal=wetnessNormals?.[climatologyMonthNames[end.getMonth()]]
   const rootWetnessValidDays=latestWetness?.count??0
   const rootWetnessExpectedDays=end.getDate()
-  const rootWetness=rootWetnessValidDays>=rootWetnessExpectedDays*.8&&latestWetness?latestWetness.sum/rootWetnessValidDays:null
-  const rootWetnessNormal=valid(latestWetnessNormal)&&latestWetnessNormal>=0&&latestWetnessNormal<=1?latestWetnessNormal:null
+  const rootWetnessNormalAvailable=rootWetnessValidDays>=rootWetnessExpectedDays*.8
+  const rootWetness=rootWetnessNormalAvailable&&latestWetness?latestWetness.sum/rootWetnessValidDays:null
+  // Do not show a normal-minus-recent comparison unless the recent monthly mean passed the same coverage gate.
+  const rootWetnessNormal=rootWetnessNormalAvailable&&valid(latestWetnessNormal)&&latestWetnessNormal>=0&&latestWetnessNormal<=1?latestWetnessNormal:null
   const totalsByMonth=new Map<number,{rain:number;days:number;temperature:number}>()
   for(const [date,rain] of days){
     const month=Number(date.slice(4,6))-1
@@ -182,7 +185,7 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   // Do not describe the percentage as a same-product rainfall anomaly.
   const result: ClimateSnapshot = {
     rain,temp:days.reduce((sum,[date])=>sum+temperature[date],0)/days.length,
-    dry:days.filter(([,value])=>value<1).length,longestDrySpellDays,monthly,rootWetness,rootWetnessNormal,rootWetnessValidDays,rootWetnessExpectedDays,
+    dry:days.filter(([,value])=>value<1).length,longestDrySpellDays,monthly,rootWetness,rootWetnessNormal,rootWetnessValidDays,rootWetnessExpectedDays,rootWetnessNormalAvailable,
     rootWetnessMonth:`${monthNames[end.getMonth()]} ${end.getFullYear()}`,normalRain,
     rainReferenceDifferencePct:normalRain&&normalRain>0?(rain-normalRain)/normalRain*100:null,
     tempAnomaly:temperatureAnomaly,

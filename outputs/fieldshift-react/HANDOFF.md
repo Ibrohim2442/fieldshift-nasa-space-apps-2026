@@ -3,7 +3,15 @@
 **Saved:** 30 September 2026 (Asia/Tashkent)  
 **Resume objective:** bring FieldShift to a NASA Space Apps-ready demo: keep the React experience polished, strengthen useful NASA-backed evidence with honest limits, and keep improving the pitch independently until the team can weigh in. Continue from this verified checkpoint and choose NASA integrations for decision value, not API count.
 
-## Latest verified state - v44 (30 September 2026)
+## Latest verified state - v45 (30 September 2026)
+
+- NASA POWER Daily GWETROOT response was directly checked at the Tashkent demo point (1–7 August 2026): HTTP 200, source MERRA2, units `1`, fill value `-999`, daily values 0.5, no API messages. The climatology endpoint returned HTTP 200 and identifies the January 2001–December 2020 MERRA-2 monthly reference. Source: https://power.larc.nasa.gov/docs/services/api/temporal/daily/ and https://power.larc.nasa.gov/docs/services/api/temporal/climatology/ .
+- Recent `GWETROOT` and matched-month climatology means now share the same 80% valid/expected-day gate. The UI, evidence card, offline brief, judge brief, roadmap, and live-demo guide state that the 2001–2020 comparison is unavailable if the recent month fails that gate.
+- TypeScript and Vite 6.4.3 build passed with 1,645 modules. Current production entry: `dist/assets/index-DAUg_Hdq.js` (217.11 kB). Advisor and POWER-history Node syntax checks passed.
+- The server process remains active on port 4177, serving `dist/`. Browser visual inspection remains unavailable under the saved local-page permission; pitch v13 remains unchanged pending team feedback.
+- Checkpoint v45 captures the source, build, research/demo documents and validation receipt; verify it with `node work/fieldshift-pitch-v8-build/verify_checkpoint_v45.mjs`.
+
+## Previous verified state - v44 (30 September 2026)
 
 - NASA GMAO documentation confirms `GWETROOT` is dimensionless relative saturation for the modeled 0–100 cm root zone: 0 is water-free and 1 saturated. NASA POWER's meteorology grid is 0.5° × 0.625°. Sources: https://gs6101-gmao.gsfc.nasa.gov/gmao-products/merra-2/faq_merra-2/ and https://power.larc.nasa.gov/docs/methodology/data/sources/ .
 - The daily parser now filters `GWETROOT` to the requested date interval, records latest-month valid and expected days, and withholds its monthly mean below 80% coverage. UI, advisor, Markdown brief, and GeoJSON expose the value's averaging window and coverage. The server also rejects an advisor index whose counts are missing/inconsistent or below the coverage threshold.
