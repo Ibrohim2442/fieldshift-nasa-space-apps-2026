@@ -1,4 +1,5 @@
 import { fetchJsonWithTimeout } from './http'
+import { cmrClientHeaders } from './cmrClient'
 
 export type EcostressCoverage = {
   available: boolean
@@ -38,7 +39,7 @@ export async function fetchEcostressEsiCoverage(latitude: number, longitude: num
   })
   const { response, body: responseBody } = await fetchJsonWithTimeout(
     'https://cmr.earthdata.nasa.gov/search/granules.json?' + query,
-    { signal },
+    { signal, headers: cmrClientHeaders() },
     15_000,
     'NASA CMR ECOSTRESS search timed out.',
   )

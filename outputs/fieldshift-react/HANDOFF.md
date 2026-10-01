@@ -3,7 +3,17 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v80 (1 October 2026)
+## Latest verified state - v81 (1 October 2026)
+
+- NASA CMR requests now identify the application as `FieldShift/SpaceApps2026` through the official `Client-Id` request header. The header is shared across browser CMR collection, HLS, NISAR, and ECOSTRESS lookups and server-side HLS discovery. JSON parsing, caching, data selection, and planner behavior are unchanged.
+- The SoilGrids UI now states CC BY 4.0. The planning brief credits NASA and says NASA does not endorse FieldShift; the GeoJSON export includes NASA/ISRIC attribution and policy links. `NASA_DATA_ATTRIBUTION.md` records provider citation guidance and presentation follow-up. Verify the current POWER service version and actual access date before presenting.
+- `pnpm build` passed and produced `index-45bWqck3.js`, `index-FfG8KGxZ.css`, and `NasaMap-DDm9HJiB.js`. `pnpm test:functional` passed with zero external requests and checks the CMR header at all call sites and export attribution.
+- Fresh `pnpm test:load` passed with mocked upstreams: 1,000 distinct POWER reads returned 200 (321 ms, upstream concurrency 32); 1,000 same-key production HTTP requests returned 200 (331 ms, one upstream read); 1,000 unique coordinates from one client returned 29x200/971x429; the isolated production child then handled a 1,000 same-key and a 1,000 distinct trusted-test-address batch with all 2,000 returning 200. Isolated child peak was 119.5 MiB RSS / 34.0 MiB V8 heap. No NASA/OpenAI calls were made.
+- `pnpm test:shutdown` passed both drain and deadline cases.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v81.zip`, with per-file manifest and SHA-256 sidecar; creation script `../../work/fieldshift-pitch-v8-build/package_checkpoint_v81.mjs`.
+- Remaining: browser keyboard/screen-reader and actual export review, Docker image build and real host signal test, selected-host staging and final POWER service-version citation.
+
+## Previous verified state - v80 (1 October 2026)
 
 - NASA map-layer and rotation-pathway controls now expose their active choice to screen readers with `aria-pressed`; pathway accessible names no longer encode a stale selected/unselected verb. Map switching, pathway selection, and ranking functions are unchanged.
 - The NASA map controls now form named groups; the monthly NDVI slider announces its visible date, and the hidden GeoJSON chooser no longer adds an invisible tab stop. The visible import button and all planner, map, and ranking behavior remain unchanged.

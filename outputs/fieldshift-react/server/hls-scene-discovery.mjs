@@ -6,6 +6,7 @@ export const hlsServices = {
 }
 
 const cmrGranules = 'https://cmr.earthdata.nasa.gov/search/granules.json'
+const cmrHeaders = { Accept: 'application/json', 'Client-Id': 'FieldShift/SpaceApps2026' }
 const maxAgeMs = 365 * 24 * 60 * 60_000
 const scenePattern = /^HLS\.([SL]30)\.([A-Z0-9]{6})\.(\d{7}T\d{6})\.v2$/
 const cmrScenePattern = /^HLS\.([SL]30)\.T[A-Z0-9]{5}\.\d{7}T\d{6}\.v2\.0$/
@@ -26,7 +27,7 @@ async function requestCmrSceneNames(sensor, spatial, signal) {
     sort_key: '-start_date',
     page_size: '500',
   })
-  const response = await guardedFetch(`${cmrGranules}?${query}`, { signal, headers: { Accept: 'application/json' } })
+  const response = await guardedFetch(`${cmrGranules}?${query}`, { signal, headers: cmrHeaders })
   if (!response.ok) throw new Error(`NASA CMR ${sensor} granule search returned ${response.status}.`)
   const body = await response.json()
   if (body.errors) throw new Error(`NASA CMR ${sensor} granule search could not process the sample area.`)

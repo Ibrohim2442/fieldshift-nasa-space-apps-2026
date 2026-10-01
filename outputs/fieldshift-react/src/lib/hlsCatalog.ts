@@ -1,4 +1,5 @@
 import { fetchJsonWithTimeout } from './http'
+import { cmrClientHeaders } from './cmrClient'
 
 export type HlsCatalogScene = {
   title: string
@@ -49,7 +50,7 @@ export async function fetchHlsCatalog(latitude: number, longitude: number, signa
       sort_key: '-start_date',
       page_size: '1',
     })
-    const { response, body } = await fetchJsonWithTimeout(`${cmr}?${query}`, { signal }, 12_000, 'NASA CMR HLS catalog timed out.')
+    const { response, body } = await fetchJsonWithTimeout(`${cmr}?${query}`, { signal, headers: cmrClientHeaders() }, 12_000, 'NASA CMR HLS catalog timed out.')
     if (!response.ok) throw new Error(`NASA CMR ${sensor} catalog returned ${response.status}.`)
     const entry = (body as CmrBody).feed?.entry?.[0]
     if (!entry) return null

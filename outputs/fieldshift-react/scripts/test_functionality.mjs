@@ -103,6 +103,17 @@ try {
 checks.push('Browser file exports: Markdown and GeoJSON preserve filename/content/MIME, use attached anchors, and retain object URLs through the download handoff.')
 
 const { rankPathways } = await importTypeScript('src/lib/rotations.ts')
+const { cmrClientHeaders } = await importTypeScript('src/lib/cmrClient.ts')
+assert.deepEqual(cmrClientHeaders(), { Accept: 'application/json', 'Client-Id': 'FieldShift/SpaceApps2026' })
+for (const relativePath of ['src/lib/cmr.ts', 'src/lib/nisar.ts', 'src/lib/ecostress.ts', 'src/lib/hlsCatalog.ts']) {
+  const source = await fs.readFile(path.join(appRoot, relativePath), 'utf8')
+  assert.match(source, /import \{ cmrClientHeaders \} from '\.\/cmrClient'/, `${relativePath} should use the shared NASA CMR client identity.`)
+  assert.match(source, /headers:\s*cmrClientHeaders\(\)/, `${relativePath} should send the NASA CMR Client-Id header.`)
+}
+const serverCmrSource = await fs.readFile(path.join(appRoot, 'server/hls-scene-discovery.mjs'), 'utf8')
+assert.match(serverCmrSource, /Client-Id': 'FieldShift\/SpaceApps2026'/, 'Server-side NASA CMR queries should also identify FieldShift.')
+checks.push('NASA CMR client identification: JSON accept and stable FieldShift Client-Id are sent by browser collection, NISAR, ECOSTRESS, HLS catalog, and server HLS discovery queries.')
+
 const baseInput = {
   system: 'dryland', priority: 'Save water', soil: 'Loam', water: 'Limited',
   previousCrop: 'Cotton', horizon: 5, rainMatchedEt0Mm: 200, precipitationMinusEt0Mm: -100,
@@ -385,6 +396,10 @@ assert.ok(appSource.includes('className="map-tools" role="group" aria-label="NAS
 assert.ok(appSource.includes('className="map-timeline-controls" role="group" aria-label="Monthly NASA MODIS NDVI timeline controls"'), 'Monthly map timeline controls should have a named group.')
 assert.ok(appSource.includes("aria-valuetext={displayMapDate(props.gibsMonthDates[props.gibsMonthIndex]??getGibsObservationDate('ndvi'))||'Latest available date'}"), 'The monthly map slider should announce its visible date instead of only its numeric index.')
 assert.ok(appSource.includes('className="visually-hidden" type="file" accept=".geojson,.json,application/geo+json,application/json" tabIndex={-1} aria-hidden="true"'), 'The visible GeoJSON import button should be the only tab stop for its hidden file chooser.')
+assert.ok(appSource.includes('SoilGrids data: CC BY 4.0.'), 'The SoilGrids card should identify its data license.')
+assert.ok(appSource.includes('NASA data are acknowledged as the source; NASA does not endorse FieldShift.'), 'The downloadable brief should credit NASA and avoid implying endorsement.')
+assert.ok(appSource.includes("attribution:'NASA Earth observations and products are acknowledged as the source; NASA does not endorse FieldShift. ISRIC SoilGrids data are licensed CC BY 4.0.'"), 'GeoJSON metadata should include NASA and ISRIC attribution/license terms.')
+assert.ok(appSource.includes('NASA POWER Referencing Guide'), 'The evidence brief should link the NASA POWER citation instructions.')
 assert.match(appSource, /className="side-item active" onClick=\{\(\) => scrollToSection\('top'\)\}/, 'Planner navigation should scroll to the planner.')
 assert.match(appSource, /\(props\.hlsStatus==='archive'\|\|hlsAge!==null&&hlsAge>30\)&&<p className="hls-archive-note"/, 'Live HLS pixels older than 30 days should receive the archive caveat.')
 assert.match(appSource, /historical context only, not current crop status/, 'The HLS archive caveat should distinguish old imagery from current crop status.')
