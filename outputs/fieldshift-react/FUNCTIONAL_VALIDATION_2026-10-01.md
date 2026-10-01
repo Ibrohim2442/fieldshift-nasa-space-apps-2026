@@ -8,6 +8,7 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 - Missing and blank latitude parameters on HLS and NEX routes are rejected before any spatial lookup, rather than being coerced to zero. The no-scene HLS-field cache is exercised past its 500-entry bound; repeat hits reuse entries and least-recently-used entries are evicted.
 - Rotation ranking: multiple dryland alternatives remain available; heuristic scores stay within their documented range; score explanations and priority ordering are present; missing lab salinity does not create a salinity score.
 - FAO-56 ET₀ guards: plausible weather returns a finite estimate; invalid humidity, latitude, and missing data are rejected.
+- NASA POWER climatology parsing: the standard informational 2001–2020 message no longer suppresses valid normals; a complete unit-checked month set is used, while an incomplete set stays unavailable.
 - NASA GIBS metadata: NDVI product, tile matrix, requested/default dates, and VIIRS layer configuration.
 - API guards: invalid inputs return 400 and unsupported methods return 405 for POWER, SoilGrids, HLS point/field, and NEX routes. Advisor status does not require an OpenAI request.
 - Route parity: all six same-origin API paths are registered in both the production Node server and Vite development server; an ephemeral local Vite server returned the expected status for every route without contacting NASA.

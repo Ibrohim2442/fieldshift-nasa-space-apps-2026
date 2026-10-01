@@ -5,6 +5,7 @@
     "Coordinate parser: zero and geographic boundaries accepted; blank/out-of-range/non-finite rejected.",
     "Rotation planner: alternatives, score bounds, score explanations, priority ordering, and missing-salinity behavior.",
     "FAO-56 ET0: plausible-day calculation and invalid humidity, latitude, and missing-data guards.",
+    "NASA POWER climatology parsing: accepts its informational 2001–2020 message when the declared range, units, and all monthly values are valid; rejects incomplete normals.",
     "NASA GIBS layer catalog: NDVI product, matrix, explicit date, fallback date, and VIIRS configuration.",
     "Server API input/method checks: expected 400/405 for invalid or unsupported POWER, SoilGrids, HLS, and NEX requests; advisor status responds without calling OpenAI.",
     "Proxy identity: X-Forwarded-For is ignored by default; configured trusted hop selects a valid address and invalid forwarding falls back to the socket.",

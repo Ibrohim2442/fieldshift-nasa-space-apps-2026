@@ -28,7 +28,9 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [ ] Add a platform-wide upstream request budget for multi-replica deployments; the in-process queue and rate-limit maps are not distributed.
 - [ ] Check current NASA and ISRIC endpoint policy, availability, and required attribution before launch. Several browser-side services are called directly by clients and are outside the Node upstream gate.
 - [ ] Do not stress-test public NASA APIs. Use the mocked harness for load and small, controlled live smoke checks only.
-- [ ] Finish remaining browser-facing demo checks: POWER daily inputs, NASA GIBS map/timeline layers, NISAR and ECOSTRESS metadata, regional event context, GeoJSON/brief exports, and advisor behavior if enabled. Confirm unavailable/partial/stale states remain visibly distinct; point/field HLS smoke data remains archive context, not a current crop report.
+- [x] Low-volume direct-service checks confirm POWER Daily plus climatology parsing, the ICASA export, GIBS date-catalog parsing, CMR NISAR/ECOSTRESS/HLS metadata, HLS ImageServer time extents, EONET's valid empty-result path, and test-origin CORS headers. Details and the date-specific Iowa test point are recorded in NASA_LIVE_SMOKE_2026-10-01.md.
+- [x] Single-tile live smoke checks returned HTTP 200 and expected image MIME for all nine GIBS WMTS layers, the VIIRS fire WMS, and the LST legend. This confirms service responses only; small/transparent no-data tiles and in-browser map rendering still need review.
+- [ ] Review map rendering, GeoJSON/brief exports, and optional advisor behavior in the selected browser/origin. Confirm unavailable/partial/stale states remain visibly distinct; HLS samples and the Iowa point are API smoke evidence, not current crop status or an actual farm sample.
 
 ## Release gate
 

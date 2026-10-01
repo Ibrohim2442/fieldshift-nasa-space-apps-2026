@@ -1,9 +1,20 @@
 # FieldShift · continuation checkpoint
 
 **Saved:** 1 October 2026 (Asia/Tashkent)  
-**Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
+**Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v60 (1 October 2026)
+## Latest verified state - v61 (1 October 2026)
+
+- Fixed NASA POWER normal parsing: the API's standard 2001–2020 informational message no longer hides valid rainfall and temperature normals. The client still requires the declared baseline period, expected units, and all 12 valid monthly values.
+- Added a regression check for both cases: a complete baseline with the known message is used, and an incomplete month set remains unavailable. pnpm test:functional passed with no external requests.
+- Live execution of the production POWER client parser now reports baselineAvailable true, 364/365 valid daily pairs, 12 monthly points, an 898 mm monthly-reference total, +1.36 °C temperature anomaly, and a 0.54 latest root-wetness normal at the synthetic Iowa smoke point. The direct API returned 365/365 paired rows; one row was filtered by the app's missing-value guard.
+- Direct-browser service smoke checks now cover POWER Daily/climatology/ICASA, GIBS date metadata and all nine WMTS tiles, the VIIRS fire WMS and LST legend, CMR NISAR/ECOSTRESS/HLS, both HLS ImageServer metadata feeds, and EONET. CORS headers were checked using a synthetic origin. In-browser map rendering/pixel coverage, exports, live advisor behavior, and the selected deployment origin remain open.
+- Fresh build passed. pnpm test:load passed: 1,000 unique POWER requests returned 200 in 477 ms at a peak of 32 mock upstream calls; 1,000 requests through the production HTTP router returned 200 in 426 ms at 128 active sockets, with one shared mocked upstream read. All 1,000-request outage batches stayed bounded. All server and script modules passed node --check.
+- Port 4178 still serves / and /healthz with 200 and now references index-Dcmyq4I1.js, index-BL73QZHp.css, and the current map chunks.
+- Portable checkpoint: ../FieldShift-checkpoint-2026-10-01-v61.zip, 373 verified files; its SHA-256 is recorded in the adjacent sidecar. It was created from v60 and excludes .env, node_modules, and .git. Use ../../work/fieldshift-pitch-v8-build/package_checkpoint_v61.mjs to recreate it.
+- Remaining: visual browser/accessibility review, export/advisor checks, selected-host TLS/proxy/secrets/origin review, multi-replica capacity, and staging release checks. Screenshot review remains pending under the previously saved computer-use permission limit.
+
+## Previous verified state - v60 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v60.zip` from hash-verified v59. v60 records the production-router integration load test, runtime pin, and current 4178 production preview.
 - Package metadata now pins `pnpm@11.19.0`; Node engine minimum remains 22.9. Current validation used Node 24.19.0 / pnpm 11.19.0, and frozen offline install passed again.
@@ -234,12 +245,12 @@
 - 30 September local check: port 4177 served the saved app bundle (HTTP 200), but POWER history and HLS sample API routes returned 502. A repeat build passed TypeScript and then failed during Vite bundling with a V8 zone-allocation out-of-memory error; the saved `dist/` and served bundle remained intact. No app source changed in this update. Retry a production build when more memory is available.
 ## First steps on resume
 
-1. Open the current preview at `http://localhost:4177/#top`; the root was confirmed to reference the latest production asset. If port 4177 is unavailable after restart, use the start command below on port 4178. Refresh the page to request current NASA data.
+1. Open the latest production preview at http://localhost:4178/#top; its root and /healthz returned 200 and it references the v61 app assets. Port 4177 remains an older process. Refresh to request current NASA data.
 2. At the exact Tashkent demo pin, the POWER 2001–2025 card falls back to a dated VERIFIED SNAPSHOT if its live monthly request fails. It has no rainfall-review flags and remains independent of the rotation ranking. Other coordinates do not receive this fallback.
 3. Confirm the rainfall review state after restart. At the candidate Khorezm point (41.55, 60.63), the screen flags 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). POWER Daily and Monthly totals match within 0.3 mm, but there is no station validation and the HLS point request timed out; see NASA_DATA_ROADMAP.md.
-4. Keep the Tashkent point sample labeled ARCHIVE because its latest paired pixel is 112 days old on 30 September; the 29 September CMR/ImageServer catalog mismatch still needs careful explanation.
+4. Keep the Tashkent point sample labeled ARCHIVE because its latest paired pixel was 134 days old on 1 October; the CMR/ImageServer catalog freshness difference still needs careful explanation.
 5. Field sample is confirmed end-to-end at the API, including per-site rows and paired-null behavior. Do not present the synthetic Tashkent rectangle as a real farm. Recheck with a team-supplied farm polygon or create a clearly labeled Khorezm demo area if useful.
-6. Review `PRESENTATION.md` and the judge brief against live app behavior. Recheck NASA API routes from a network-enabled environment before presenting; the local workspace Node process currently fails upstream `fetch` with `EACCES`.
+6. Review `PRESENTATION.md` and the judge brief against live app behavior. The direct browser-facing NASA APIs now have low-volume live smoke evidence in NASA_LIVE_SMOKE_2026-10-01.md. Before presenting, recheck the map tile/WMS paths and browser CORS on the selected deployment origin.
 7. Continue targeted NASA data research and gather the team's pitch/product feedback; add new integrations only when they improve a farm decision or the evidence trail.
 
 ## Start the local preview

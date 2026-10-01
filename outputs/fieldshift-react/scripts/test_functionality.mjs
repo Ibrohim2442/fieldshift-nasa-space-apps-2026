@@ -77,6 +77,59 @@ assert.equal(estimateReferenceEt0(weatherDay, 91, 450), null)
 assert.equal(estimateReferenceEt0({ ...weatherDay, tempMean: -999 }, 41.3, 450), null)
 checks.push('FAO-56 ET0: plausible-day calculation and invalid humidity, latitude, and missing-data guards.')
 
+const powerSource = await fs.readFile(path.join(appRoot, 'src/lib/power.ts'), 'utf8')
+const powerImports = /import \{ estimateReferenceEt0 \} from '\.\/eto'\r?\nimport \{ fetchJsonWithTimeout \} from '\.\/http'\r?\n/
+const powerTestSource = powerSource.replace(powerImports, 'function estimateReferenceEt0() { return null }\nasync function fetchJsonWithTimeout(input) { const body = String(input).includes("/climatology/") ? globalThis.__fieldShiftPowerNormal : globalThis.__fieldShiftPowerDaily; return { response: new Response(JSON.stringify(body), { status: 200 }), body } }\n')
+assert.notEqual(powerTestSource, powerSource, 'POWER test harness should replace its two external dependencies.')
+const { outputText: powerOutput, diagnostics: powerDiagnostics } = ts.transpileModule(powerTestSource, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+  reportDiagnostics: true,
+})
+assert.deepEqual(powerDiagnostics.filter(item => item.category === ts.DiagnosticCategory.Error), [])
+const { fetchPowerClimate } = await import('data:text/javascript;base64,' + Buffer.from(powerOutput).toString('base64'))
+const powerMonthKeys = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+const powerPeriodEnd = new Date()
+powerPeriodEnd.setDate(0)
+const powerPeriodStart = new Date(powerPeriodEnd.getFullYear() - 1, powerPeriodEnd.getMonth() + 1, 1)
+const powerDateKey = date => String(date.getFullYear()) + String(date.getMonth() + 1).padStart(2, '0') + String(date.getDate()).padStart(2, '0')
+const powerRain = {}, powerTemperature = {}
+for (const date = new Date(powerPeriodStart); date <= powerPeriodEnd; date.setDate(date.getDate() + 1)) {
+  powerRain[powerDateKey(date)] = 2
+  powerTemperature[powerDateKey(date)] = 15
+}
+const informationalClimatologyMessage = 'The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2020)'
+globalThis.__fieldShiftPowerDaily = {
+  parameters: { PRECTOTCORR: { units: 'mm/day' }, T2M: { units: 'C' } },
+  properties: { parameter: { PRECTOTCORR: powerRain, T2M: powerTemperature } },
+}
+globalThis.__fieldShiftPowerNormal = {
+  header: { range: '20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)' },
+  messages: [informationalClimatologyMessage],
+  parameters: { PRECTOTCORR: { units: 'mm/day' }, T2M: { units: 'C' } },
+  properties: { parameter: {
+    PRECTOTCORR: Object.fromEntries(powerMonthKeys.map(month => [month, 3])),
+    T2M: Object.fromEntries(powerMonthKeys.map(month => [month, 12])),
+  } },
+}
+try {
+  const climateWithInformationalMessage = await fetchPowerClimate(41.3, 69.24)
+  assert.equal(climateWithInformationalMessage.baselineAvailable, true, 'A valid 2001–2020 baseline should survive POWER’s informational message.')
+  assert.ok(climateWithInformationalMessage.normalRain > 0, 'Valid monthly rainfall normals should be included.')
+  assert.ok(climateWithInformationalMessage.tempAnomaly > 0, 'Valid monthly temperature normals should produce an anomaly.')
+  assert.equal(climateWithInformationalMessage.monthly.length, 12)
+  const incompleteNormal = structuredClone(globalThis.__fieldShiftPowerNormal)
+  delete incompleteNormal.properties.parameter.PRECTOTCORR.DEC
+  globalThis.__fieldShiftPowerNormal = incompleteNormal
+  const climateWithIncompleteNormal = await fetchPowerClimate(41.31, 69.25)
+  assert.equal(climateWithIncompleteNormal.baselineAvailable, false, 'Incomplete monthly normals must remain unavailable.')
+  assert.equal(climateWithIncompleteNormal.normalRain, null)
+  assert.equal(climateWithIncompleteNormal.tempAnomaly, null)
+} finally {
+  delete globalThis.__fieldShiftPowerDaily
+  delete globalThis.__fieldShiftPowerNormal
+}
+checks.push('NASA POWER climatology parsing: accepts its informational 2001–2020 message when the declared range, units, and all monthly values are valid; rejects incomplete normals.')
+
 const { getGibsLayerId, getGibsLayerConfig, getGibsObservationDate, getGibsTileMatrixSet } = await importTypeScript('src/lib/gibsLayers.ts')
 assert.equal(getGibsLayerId('ndvi'), 'MODIS_Terra_NDVI_8Day')
 assert.equal(getGibsTileMatrixSet('ndvi'), 'GoogleMapsCompatible_Level9')

@@ -117,7 +117,10 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   if (!dailyResponse.ok) throw new Error('NASA POWER is temporarily unavailable.')
   const daily=dailyResult.body as PowerResponse
   const normalCandidate=normalResult?.response.ok?normalResult.body as PowerResponse:null
-  const normal=normalCandidate&&!normalCandidate.messages?.length
+  // POWER includes an informational message for its standard 2001–2020
+  // climatology response. Validate the declared range, units, and all 12
+  // monthly values below instead of treating every message as an error.
+  const normal=normalCandidate
     &&normalCandidate.header?.range?.includes('January 2001 - December 2020')?normalCandidate:null
   const precipitation=getParameterSeries(daily,'PRECTOTCORR','mm/day')
   const temperature=getParameterSeries(daily,'T2M','C')
