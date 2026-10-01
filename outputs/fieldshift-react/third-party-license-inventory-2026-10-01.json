@@ -1,0 +1,1151 @@
+{
+  "snapshotDate": "2026-10-01",
+  "scope": "Installed package manifests under node_modules/.pnpm, enumerated with rg --files -g package.json. Duplicate name/version pairs deduplicated.",
+  "manifestFilesScanned": 211,
+  "uniquePackageVersions": 141,
+  "missingLicenseFieldCount": 0,
+  "declaredLicenseCounts": {
+    "(MIT AND Zlib)": 1,
+    "Apache-2.0": 4,
+    "BSD-2-Clause": 1,
+    "BSD-3-Clause": 3,
+    "CC-BY-4.0": 1,
+    "CC0-1.0": 1,
+    "Hippocratic-2.1": 2,
+    "ISC": 17,
+    "MIT": 108,
+    "MIT AND BSD-3-Clause": 1,
+    "MIT AND ISC": 2
+  },
+  "limitations": "Declared metadata only: does not verify full license texts or include source code authorship, app license ownership, bundled assets, data, fonts, imagery/tile terms, or pre-event reuse permission. The local pnpm indexed license report currently fails on missing package index metadata.",
+  "packages": [
+    {
+      "name": "@babel/code-frame",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-code-frame",
+      "packageManifest": "node_modules/.pnpm/@babel+code-frame@7.29.7/node_modules/@babel/code-frame/package.json"
+    },
+    {
+      "name": "@babel/compat-data",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@babel+compat-data@7.29.7/node_modules/@babel/compat-data/package.json"
+    },
+    {
+      "name": "@babel/core",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-core",
+      "packageManifest": "node_modules/.pnpm/@babel+core@7.29.7/node_modules/@babel/core/package.json"
+    },
+    {
+      "name": "@babel/generator",
+      "version": "7.29.8",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-generator",
+      "packageManifest": "node_modules/.pnpm/@babel+generator@7.29.8/node_modules/@babel/generator/package.json"
+    },
+    {
+      "name": "@babel/helper-compilation-targets",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@babel+helper-compilation-targets@7.29.7/node_modules/@babel/helper-compilation-targets/package.json"
+    },
+    {
+      "name": "@babel/helper-globals",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@babel+helper-globals@7.29.7/node_modules/@babel/helper-globals/package.json"
+    },
+    {
+      "name": "@babel/helper-module-imports",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-helper-module-imports",
+      "packageManifest": "node_modules/.pnpm/@babel+helper-module-imports@7.29.7/node_modules/@babel/helper-module-imports/package.json"
+    },
+    {
+      "name": "@babel/helper-module-transforms",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-helper-module-transforms",
+      "packageManifest": "node_modules/.pnpm/@babel+helper-module-transforms@7.29.7_@babel+core@7.29.7/node_modules/@babel/helper-module-transforms/package.json"
+    },
+    {
+      "name": "@babel/helper-plugin-utils",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-helper-plugin-utils",
+      "packageManifest": "node_modules/.pnpm/@babel+helper-plugin-utils@7.29.7/node_modules/@babel/helper-plugin-utils/package.json"
+    },
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-helper-string-parser",
+      "packageManifest": "node_modules/.pnpm/@babel+helper-string-parser@7.29.7/node_modules/@babel/helper-string-parser/package.json"
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@babel+helper-validator-identifier@7.29.7/node_modules/@babel/helper-validator-identifier/package.json"
+    },
+    {
+      "name": "@babel/helper-validator-option",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@babel+helper-validator-option@7.29.7/node_modules/@babel/helper-validator-option/package.json"
+    },
+    {
+      "name": "@babel/helpers",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-helpers",
+      "packageManifest": "node_modules/.pnpm/@babel+helpers@7.29.7/node_modules/@babel/helpers/package.json"
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.9",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-parser",
+      "packageManifest": "node_modules/.pnpm/@babel+parser@7.29.9/node_modules/@babel/parser/package.json"
+    },
+    {
+      "name": "@babel/plugin-transform-react-jsx-self",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-plugin-transform-react-jsx-self",
+      "packageManifest": "node_modules/.pnpm/@babel+plugin-transform-rea_ed9648de23b924cb1b0b4bfc07929da0/node_modules/@babel/plugin-transform-react-jsx-self/package.json"
+    },
+    {
+      "name": "@babel/plugin-transform-react-jsx-source",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-plugin-transform-react-jsx-source",
+      "packageManifest": "node_modules/.pnpm/@babel+plugin-transform-rea_309667e54d104a0a669c92d155cb27e1/node_modules/@babel/plugin-transform-react-jsx-source/package.json"
+    },
+    {
+      "name": "@babel/runtime",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-runtime",
+      "packageManifest": "node_modules/.pnpm/@babel+runtime@7.29.7/node_modules/@babel/runtime/package.json"
+    },
+    {
+      "name": "@babel/template",
+      "version": "7.29.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-template",
+      "packageManifest": "node_modules/.pnpm/@babel+template@7.29.7/node_modules/@babel/template/package.json"
+    },
+    {
+      "name": "@babel/traverse",
+      "version": "7.29.8",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-traverse",
+      "packageManifest": "node_modules/.pnpm/@babel+traverse@7.29.8/node_modules/@babel/traverse/package.json"
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.8",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/babel/babel.git",
+      "homepage": "https://babel.dev/docs/en/next/babel-types",
+      "packageManifest": "node_modules/.pnpm/@babel+types@7.29.8/node_modules/@babel/types/package.json"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.25.12",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/evanw/esbuild.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@esbuild+win32-x64@0.25.12/node_modules/@esbuild/win32-x64/package.json"
+    },
+    {
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git",
+      "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/gen-mapping",
+      "packageManifest": "node_modules/.pnpm/@jridgewell+gen-mapping@0.3.13/node_modules/@jridgewell/gen-mapping/package.json"
+    },
+    {
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git",
+      "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/remapping",
+      "packageManifest": "node_modules/.pnpm/@jridgewell+remapping@2.3.5/node_modules/@jridgewell/remapping/package.json"
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/jridgewell/resolve-uri",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@jridgewell+resolve-uri@3.1.2/node_modules/@jridgewell/resolve-uri/package.json"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git",
+      "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec",
+      "packageManifest": "node_modules/.pnpm/@jridgewell+sourcemap-codec@1.6.0/node_modules/@jridgewell/sourcemap-codec/package.json"
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git",
+      "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping",
+      "packageManifest": "node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/package.json"
+    },
+    {
+      "name": "@petamoriken/float16",
+      "version": "3.9.3",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/petamoriken/float16.git",
+      "homepage": "https://github.com/petamoriken/float16",
+      "packageManifest": "node_modules/.pnpm/@petamoriken+float16@3.9.3/node_modules/@petamoriken/float16/package.json"
+    },
+    {
+      "name": "@react-leaflet/core",
+      "version": "2.1.0",
+      "declaredLicense": "Hippocratic-2.1",
+      "repository": "https://github.com/PaulLeCam/react-leaflet.git",
+      "homepage": "https://react-leaflet.js.org/docs/core-introduction",
+      "packageManifest": "node_modules/.pnpm/@react-leaflet+core@2.1.0_l_a3fddfea1ffe1a9575405b638a449543/node_modules/@react-leaflet/core/package.json"
+    },
+    {
+      "name": "@reduxjs/toolkit",
+      "version": "2.12.0",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/reduxjs/redux-toolkit.git",
+      "homepage": "https://redux-toolkit.js.org",
+      "packageManifest": "node_modules/.pnpm/@reduxjs+toolkit@2.12.0_rea_a5e836f0d50f61e677403708a8876f33/node_modules/@reduxjs/toolkit/package.json"
+    },
+    {
+      "name": "@reduxjs/toolkit-query",
+      "version": "1.0.0",
+      "declaredLicense": "MIT",
+      "repository": null,
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@reduxjs+toolkit@2.12.0_rea_a5e836f0d50f61e677403708a8876f33/node_modules/@reduxjs/toolkit/query/package.json"
+    },
+    {
+      "name": "@reduxjs/toolkit-query-react",
+      "version": "1.0.0",
+      "declaredLicense": "MIT",
+      "repository": null,
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@reduxjs+toolkit@2.12.0_rea_a5e836f0d50f61e677403708a8876f33/node_modules/@reduxjs/toolkit/query/react/package.json"
+    },
+    {
+      "name": "@reduxjs/toolkit-react",
+      "version": "1.0.0",
+      "declaredLicense": "MIT",
+      "repository": null,
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@reduxjs+toolkit@2.12.0_rea_a5e836f0d50f61e677403708a8876f33/node_modules/@reduxjs/toolkit/react/package.json"
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.0-beta.27",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/rolldown/rolldown.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@rolldown+pluginutils@1.0.0-beta.27/node_modules/@rolldown/pluginutils/package.json"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "version": "4.63.5",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/rollup/rollup.git",
+      "homepage": "https://rollupjs.org/",
+      "packageManifest": "node_modules/.pnpm/@rollup+rollup-win32-x64-gnu@4.63.5/node_modules/@rollup/rollup-win32-x64-gnu/package.json"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "version": "4.63.5",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/rollup/rollup.git",
+      "homepage": "https://rollupjs.org/",
+      "packageManifest": "node_modules/.pnpm/@rollup+rollup-win32-x64-msvc@4.63.5/node_modules/@rollup/rollup-win32-x64-msvc/package.json"
+    },
+    {
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/standard-schema/standard-schema",
+      "homepage": "https://standardschema.dev",
+      "packageManifest": "node_modules/.pnpm/@standard-schema+spec@1.1.0/node_modules/@standard-schema/spec/package.json"
+    },
+    {
+      "name": "@standard-schema/utils",
+      "version": "0.3.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/standard-schema/standard-schema",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/@standard-schema+utils@0.3.0/node_modules/@standard-schema/utils/package.json"
+    },
+    {
+      "name": "@types/babel__core",
+      "version": "7.20.5",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/babel__core",
+      "packageManifest": "node_modules/.pnpm/@types+babel__core@7.20.5/node_modules/@types/babel__core/package.json"
+    },
+    {
+      "name": "@types/babel__generator",
+      "version": "7.27.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/babel__generator",
+      "packageManifest": "node_modules/.pnpm/@types+babel__generator@7.27.0/node_modules/@types/babel__generator/package.json"
+    },
+    {
+      "name": "@types/babel__template",
+      "version": "7.4.4",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/babel__template",
+      "packageManifest": "node_modules/.pnpm/@types+babel__template@7.4.4/node_modules/@types/babel__template/package.json"
+    },
+    {
+      "name": "@types/babel__traverse",
+      "version": "7.28.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/babel__traverse",
+      "packageManifest": "node_modules/.pnpm/@types+babel__traverse@7.28.0/node_modules/@types/babel__traverse/package.json"
+    },
+    {
+      "name": "@types/d3-array",
+      "version": "3.2.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-array",
+      "packageManifest": "node_modules/.pnpm/@types+d3-array@3.2.2/node_modules/@types/d3-array/package.json"
+    },
+    {
+      "name": "@types/d3-color",
+      "version": "3.1.3",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-color",
+      "packageManifest": "node_modules/.pnpm/@types+d3-color@3.1.3/node_modules/@types/d3-color/package.json"
+    },
+    {
+      "name": "@types/d3-ease",
+      "version": "3.0.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-ease",
+      "packageManifest": "node_modules/.pnpm/@types+d3-ease@3.0.2/node_modules/@types/d3-ease/package.json"
+    },
+    {
+      "name": "@types/d3-interpolate",
+      "version": "3.0.4",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-interpolate",
+      "packageManifest": "node_modules/.pnpm/@types+d3-interpolate@3.0.4/node_modules/@types/d3-interpolate/package.json"
+    },
+    {
+      "name": "@types/d3-path",
+      "version": "3.1.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-path",
+      "packageManifest": "node_modules/.pnpm/@types+d3-path@3.1.1/node_modules/@types/d3-path/package.json"
+    },
+    {
+      "name": "@types/d3-scale",
+      "version": "4.0.9",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-scale",
+      "packageManifest": "node_modules/.pnpm/@types+d3-scale@4.0.9/node_modules/@types/d3-scale/package.json"
+    },
+    {
+      "name": "@types/d3-shape",
+      "version": "3.2.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-shape",
+      "packageManifest": "node_modules/.pnpm/@types+d3-shape@3.2.0/node_modules/@types/d3-shape/package.json"
+    },
+    {
+      "name": "@types/d3-time",
+      "version": "3.0.4",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-time",
+      "packageManifest": "node_modules/.pnpm/@types+d3-time@3.0.4/node_modules/@types/d3-time/package.json"
+    },
+    {
+      "name": "@types/d3-timer",
+      "version": "3.0.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-timer",
+      "packageManifest": "node_modules/.pnpm/@types+d3-timer@3.0.2/node_modules/@types/d3-timer/package.json"
+    },
+    {
+      "name": "@types/estree",
+      "version": "1.0.9",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree",
+      "packageManifest": "node_modules/.pnpm/@types+estree@1.0.9/node_modules/@types/estree/package.json"
+    },
+    {
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/geojson",
+      "packageManifest": "node_modules/.pnpm/@types+geojson@7946.0.16/node_modules/@types/geojson/package.json"
+    },
+    {
+      "name": "@types/leaflet",
+      "version": "1.9.22",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/leaflet",
+      "packageManifest": "node_modules/.pnpm/@types+leaflet@1.9.22/node_modules/@types/leaflet/package.json"
+    },
+    {
+      "name": "@types/prop-types",
+      "version": "15.7.15",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/prop-types",
+      "packageManifest": "node_modules/.pnpm/@types+prop-types@15.7.15/node_modules/@types/prop-types/package.json"
+    },
+    {
+      "name": "@types/react",
+      "version": "18.3.31",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",
+      "packageManifest": "node_modules/.pnpm/@types+react@18.3.31/node_modules/@types/react/package.json"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "18.3.7",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom",
+      "packageManifest": "node_modules/.pnpm/@types+react-dom@18.3.7_@types+react@18.3.31/node_modules/@types/react-dom/package.json"
+    },
+    {
+      "name": "@types/use-sync-external-store",
+      "version": "0.0.6",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/use-sync-external-store",
+      "packageManifest": "node_modules/.pnpm/@types+use-sync-external-store@0.0.6/node_modules/@types/use-sync-external-store/package.json"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "4.7.0",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/vitejs/vite-plugin-react.git",
+      "homepage": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme",
+      "packageManifest": "node_modules/.pnpm/@vitejs+plugin-react@4.7.0_vite@6.4.3/node_modules/@vitejs/plugin-react/package.json"
+    },
+    {
+      "name": "baseline-browser-mapping",
+      "version": "2.11.26",
+      "declaredLicense": "Apache-2.0",
+      "repository": "git+https://github.com/web-platform-dx/baseline-browser-mapping.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/baseline-browser-mapping@2.11.26/node_modules/baseline-browser-mapping/package.json"
+    },
+    {
+      "name": "browserslist",
+      "version": "4.29.1",
+      "declaredLicense": "MIT",
+      "repository": "browserslist/browserslist",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/browserslist@4.29.1/node_modules/browserslist/package.json"
+    },
+    {
+      "name": "caniuse-lite",
+      "version": "1.0.30001812",
+      "declaredLicense": "CC-BY-4.0",
+      "repository": "browserslist/caniuse-lite",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/caniuse-lite@1.0.30001812/node_modules/caniuse-lite/package.json"
+    },
+    {
+      "name": "clsx",
+      "version": "2.1.1",
+      "declaredLicense": "MIT",
+      "repository": "lukeed/clsx",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/package.json"
+    },
+    {
+      "name": "convert-source-map",
+      "version": "2.0.0",
+      "declaredLicense": "MIT",
+      "repository": "git://github.com/thlorenz/convert-source-map.git",
+      "homepage": "https://github.com/thlorenz/convert-source-map",
+      "packageManifest": "node_modules/.pnpm/convert-source-map@2.0.0/node_modules/convert-source-map/package.json"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/frenic/csstype",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/csstype@3.2.3/node_modules/csstype/package.json"
+    },
+    {
+      "name": "d3-array",
+      "version": "3.2.4",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-array.git",
+      "homepage": "https://d3js.org/d3-array/",
+      "packageManifest": "node_modules/.pnpm/d3-array@3.2.4/node_modules/d3-array/package.json"
+    },
+    {
+      "name": "d3-color",
+      "version": "3.1.0",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-color.git",
+      "homepage": "https://d3js.org/d3-color/",
+      "packageManifest": "node_modules/.pnpm/d3-color@3.1.0/node_modules/d3-color/package.json"
+    },
+    {
+      "name": "d3-ease",
+      "version": "3.0.1",
+      "declaredLicense": "BSD-3-Clause",
+      "repository": "https://github.com/d3/d3-ease.git",
+      "homepage": "https://d3js.org/d3-ease/",
+      "packageManifest": "node_modules/.pnpm/d3-ease@3.0.1/node_modules/d3-ease/package.json"
+    },
+    {
+      "name": "d3-format",
+      "version": "3.1.2",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-format.git",
+      "homepage": "https://d3js.org/d3-format/",
+      "packageManifest": "node_modules/.pnpm/d3-format@3.1.2/node_modules/d3-format/package.json"
+    },
+    {
+      "name": "d3-interpolate",
+      "version": "3.0.1",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-interpolate.git",
+      "homepage": "https://d3js.org/d3-interpolate/",
+      "packageManifest": "node_modules/.pnpm/d3-interpolate@3.0.1/node_modules/d3-interpolate/package.json"
+    },
+    {
+      "name": "d3-path",
+      "version": "3.1.0",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-path.git",
+      "homepage": "https://d3js.org/d3-path/",
+      "packageManifest": "node_modules/.pnpm/d3-path@3.1.0/node_modules/d3-path/package.json"
+    },
+    {
+      "name": "d3-scale",
+      "version": "4.0.2",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-scale.git",
+      "homepage": "https://d3js.org/d3-scale/",
+      "packageManifest": "node_modules/.pnpm/d3-scale@4.0.2/node_modules/d3-scale/package.json"
+    },
+    {
+      "name": "d3-shape",
+      "version": "3.2.0",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-shape.git",
+      "homepage": "https://d3js.org/d3-shape/",
+      "packageManifest": "node_modules/.pnpm/d3-shape@3.2.0/node_modules/d3-shape/package.json"
+    },
+    {
+      "name": "d3-time",
+      "version": "3.1.0",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-time.git",
+      "homepage": "https://d3js.org/d3-time/",
+      "packageManifest": "node_modules/.pnpm/d3-time@3.1.0/node_modules/d3-time/package.json"
+    },
+    {
+      "name": "d3-time-format",
+      "version": "4.1.0",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-time-format.git",
+      "homepage": "https://d3js.org/d3-time-format/",
+      "packageManifest": "node_modules/.pnpm/d3-time-format@4.1.0/node_modules/d3-time-format/package.json"
+    },
+    {
+      "name": "d3-timer",
+      "version": "3.0.1",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/d3/d3-timer.git",
+      "homepage": "https://d3js.org/d3-timer/",
+      "packageManifest": "node_modules/.pnpm/d3-timer@3.0.1/node_modules/d3-timer/package.json"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "declaredLicense": "MIT",
+      "repository": "git://github.com/debug-js/debug.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/debug@4.4.3/node_modules/debug/package.json"
+    },
+    {
+      "name": "decimal.js-light",
+      "version": "2.5.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/MikeMcl/decimal.js-light.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/decimal.js-light@2.5.1/node_modules/decimal.js-light/package.json"
+    },
+    {
+      "name": "dom-helpers",
+      "version": "5.2.1",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/react-bootstrap/dom-helpers.git",
+      "homepage": "https://github.com/react-bootstrap/dom-helpers#readme",
+      "packageManifest": "node_modules/.pnpm/dom-helpers@5.2.1/node_modules/dom-helpers/package.json"
+    },
+    {
+      "name": "electron-to-chromium",
+      "version": "1.5.439",
+      "declaredLicense": "ISC",
+      "repository": "git+https://github.com/Kilian/electron-to-chromium.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/electron-to-chromium@1.5.439/node_modules/electron-to-chromium/package.json"
+    },
+    {
+      "name": "es-toolkit",
+      "version": "1.52.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/toss/es-toolkit.git",
+      "homepage": "https://es-toolkit.dev",
+      "packageManifest": "node_modules/.pnpm/es-toolkit@1.52.0/node_modules/es-toolkit/package.json"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.25.12",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/evanw/esbuild.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/package.json"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "declaredLicense": "MIT",
+      "repository": "lukeed/escalade",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/escalade@3.2.0/node_modules/escalade/package.json"
+    },
+    {
+      "name": "eventemitter3",
+      "version": "4.0.7",
+      "declaredLicense": "MIT",
+      "repository": "git://github.com/primus/eventemitter3.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/eventemitter3@4.0.7/node_modules/eventemitter3/package.json"
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.4",
+      "declaredLicense": "MIT",
+      "repository": "git://github.com/primus/eventemitter3.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/eventemitter3@5.0.4/node_modules/eventemitter3/package.json"
+    },
+    {
+      "name": "fast-equals",
+      "version": "5.4.3",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/planttheidea/fast-equals.git",
+      "homepage": "https://github.com/planttheidea/fast-equals#readme",
+      "packageManifest": "node_modules/.pnpm/fast-equals@5.4.3/node_modules/fast-equals/package.json"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/thecodrr/fdir.git",
+      "homepage": "https://github.com/thecodrr/fdir#readme",
+      "packageManifest": "node_modules/.pnpm/fdir@6.5.0_picomatch@4.0.7/node_modules/fdir/package.json"
+    },
+    {
+      "name": "gensync",
+      "version": "1.0.0-beta.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/loganfsmyth/gensync.git",
+      "homepage": "https://github.com/loganfsmyth/gensync",
+      "packageManifest": "node_modules/.pnpm/gensync@1.0.0-beta.2/node_modules/gensync/package.json"
+    },
+    {
+      "name": "geotiff",
+      "version": "3.0.5",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/geotiffjs/geotiff.js.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/geotiff@3.0.5/node_modules/geotiff/package.json"
+    },
+    {
+      "name": "immer",
+      "version": "11.1.18",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/immerjs/immer.git",
+      "homepage": "https://github.com/immerjs/immer#readme",
+      "packageManifest": "node_modules/.pnpm/immer@11.1.18/node_modules/immer/package.json"
+    },
+    {
+      "name": "internmap",
+      "version": "2.0.3",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/mbostock/internmap.git",
+      "homepage": "https://github.com/mbostock/internmap/",
+      "packageManifest": "node_modules/.pnpm/internmap@2.0.3/node_modules/internmap/package.json"
+    },
+    {
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "declaredLicense": "MIT",
+      "repository": "lydell/js-tokens",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/js-tokens@4.0.0/node_modules/js-tokens/package.json"
+    },
+    {
+      "name": "jsesc",
+      "version": "3.1.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/mathiasbynens/jsesc.git",
+      "homepage": "https://mths.be/jsesc",
+      "packageManifest": "node_modules/.pnpm/jsesc@3.1.0/node_modules/jsesc/package.json"
+    },
+    {
+      "name": "json5",
+      "version": "2.2.3",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/json5/json5.git",
+      "homepage": "http://json5.org/",
+      "packageManifest": "node_modules/.pnpm/json5@2.2.3/node_modules/json5/package.json"
+    },
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "declaredLicense": "BSD-2-Clause",
+      "repository": "git://github.com/Leaflet/Leaflet.git",
+      "homepage": "https://leafletjs.com/",
+      "packageManifest": "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/package.json"
+    },
+    {
+      "name": "lerc",
+      "version": "3.0.0",
+      "declaredLicense": "Apache-2.0",
+      "repository": "https://github.com/Esri/lerc.git",
+      "homepage": "https://github.com/Esri/lerc",
+      "packageManifest": "node_modules/.pnpm/lerc@3.0.0/node_modules/lerc/package.json"
+    },
+    {
+      "name": "lodash",
+      "version": "4.18.1",
+      "declaredLicense": "MIT",
+      "repository": "lodash/lodash",
+      "homepage": "https://lodash.com/",
+      "packageManifest": "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/package.json"
+    },
+    {
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "declaredLicense": "MIT",
+      "repository": "git://github.com/zertosh/loose-envify.git",
+      "homepage": "https://github.com/zertosh/loose-envify",
+      "packageManifest": "node_modules/.pnpm/loose-envify@1.4.0/node_modules/loose-envify/package.json"
+    },
+    {
+      "name": "lru-cache",
+      "version": "5.1.1",
+      "declaredLicense": "ISC",
+      "repository": "git://github.com/isaacs/node-lru-cache.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/lru-cache@5.1.1/node_modules/lru-cache/package.json"
+    },
+    {
+      "name": "lucide-react",
+      "version": "0.468.0",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/lucide-icons/lucide.git",
+      "homepage": "https://lucide.dev",
+      "packageManifest": "node_modules/.pnpm/lucide-react@0.468.0_react@18.3.1/node_modules/lucide-react/package.json"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "declaredLicense": "MIT",
+      "repository": "vercel/ms",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/ms@2.1.3/node_modules/ms/package.json"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.19",
+      "declaredLicense": "MIT",
+      "repository": "ai/nanoid",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/nanoid@3.3.19/node_modules/nanoid/package.json"
+    },
+    {
+      "name": "node-releases",
+      "version": "2.0.57",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/chicoxyzzy/node-releases.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/node-releases@2.0.57/node_modules/node-releases/package.json"
+    },
+    {
+      "name": "object-assign",
+      "version": "4.1.1",
+      "declaredLicense": "MIT",
+      "repository": "sindresorhus/object-assign",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/object-assign@4.1.1/node_modules/object-assign/package.json"
+    },
+    {
+      "name": "pako",
+      "version": "2.2.0",
+      "declaredLicense": "(MIT AND Zlib)",
+      "repository": "nodeca/pako",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/pako@2.2.0/node_modules/pako/package.json"
+    },
+    {
+      "name": "parse-headers",
+      "version": "2.0.6",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/kesla/parse-headers.git",
+      "homepage": "https://github.com/kesla/parse-headers",
+      "packageManifest": "node_modules/.pnpm/parse-headers@2.0.6/node_modules/parse-headers/package.json"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "declaredLicense": "ISC",
+      "repository": "alexeyraspopov/picocolors",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/picocolors@1.1.1/node_modules/picocolors/package.json"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "declaredLicense": "MIT",
+      "repository": "micromatch/picomatch",
+      "homepage": "https://github.com/micromatch/picomatch",
+      "packageManifest": "node_modules/.pnpm/picomatch@4.0.7/node_modules/picomatch/package.json"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.28",
+      "declaredLicense": "MIT",
+      "repository": "postcss/postcss",
+      "homepage": "https://postcss.org/",
+      "packageManifest": "node_modules/.pnpm/postcss@8.5.28/node_modules/postcss/package.json"
+    },
+    {
+      "name": "prop-types",
+      "version": "15.8.1",
+      "declaredLicense": "MIT",
+      "repository": "facebook/prop-types",
+      "homepage": "https://facebook.github.io/react/",
+      "packageManifest": "node_modules/.pnpm/prop-types@15.8.1/node_modules/prop-types/package.json"
+    },
+    {
+      "name": "quick-lru",
+      "version": "6.1.2",
+      "declaredLicense": "MIT",
+      "repository": "sindresorhus/quick-lru",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/quick-lru@6.1.2/node_modules/quick-lru/package.json"
+    },
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/facebook/react.git",
+      "homepage": "https://reactjs.org/",
+      "packageManifest": "node_modules/.pnpm/react@18.3.1/node_modules/react/package.json"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/facebook/react.git",
+      "homepage": "https://reactjs.org/",
+      "packageManifest": "node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/package.json"
+    },
+    {
+      "name": "react-is",
+      "version": "16.13.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/facebook/react.git",
+      "homepage": "https://reactjs.org/",
+      "packageManifest": "node_modules/.pnpm/react-is@16.13.1/node_modules/react-is/package.json"
+    },
+    {
+      "name": "react-is",
+      "version": "18.3.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/facebook/react.git",
+      "homepage": "https://reactjs.org/",
+      "packageManifest": "node_modules/.pnpm/react-is@18.3.1/node_modules/react-is/package.json"
+    },
+    {
+      "name": "react-leaflet",
+      "version": "4.2.1",
+      "declaredLicense": "Hippocratic-2.1",
+      "repository": "https://github.com/PaulLeCam/react-leaflet.git",
+      "homepage": "https://react-leaflet.js.org",
+      "packageManifest": "node_modules/.pnpm/react-leaflet@4.2.1_leaflet_3f065f821da0359535e45ec96306e5de/node_modules/react-leaflet/package.json"
+    },
+    {
+      "name": "react-redux",
+      "version": "9.3.0",
+      "declaredLicense": "MIT",
+      "repository": "github:reduxjs/react-redux",
+      "homepage": "https://github.com/reduxjs/react-redux",
+      "packageManifest": "node_modules/.pnpm/react-redux@9.3.0_@types+re_996dd1492c1487740e8171b410aeb487/node_modules/react-redux/package.json"
+    },
+    {
+      "name": "react-refresh",
+      "version": "0.17.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/facebook/react.git",
+      "homepage": "https://react.dev/",
+      "packageManifest": "node_modules/.pnpm/react-refresh@0.17.0/node_modules/react-refresh/package.json"
+    },
+    {
+      "name": "react-smooth",
+      "version": "4.0.4",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/recharts/react-smooth.git",
+      "homepage": "https://github.com/recharts/react-smooth#readme",
+      "packageManifest": "node_modules/.pnpm/react-smooth@4.0.4_react-do_b6c06f245dfc0c697fe8a346e1e2c144/node_modules/react-smooth/package.json"
+    },
+    {
+      "name": "react-transition-group",
+      "version": "4.4.5",
+      "declaredLicense": "BSD-3-Clause",
+      "repository": "https://github.com/reactjs/react-transition-group.git",
+      "homepage": "https://github.com/reactjs/react-transition-group#readme",
+      "packageManifest": "node_modules/.pnpm/react-transition-group@4.4._ea827a607bbb9ce48eba17f05126488f/node_modules/react-transition-group/package.json"
+    },
+    {
+      "name": "recharts",
+      "version": "2.15.4",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/recharts/recharts.git",
+      "homepage": "https://github.com/recharts/recharts",
+      "packageManifest": "node_modules/.pnpm/recharts@2.15.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/recharts/package.json"
+    },
+    {
+      "name": "recharts",
+      "version": "3.10.1",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/recharts/recharts.git",
+      "homepage": "https://github.com/recharts/recharts",
+      "packageManifest": "node_modules/.pnpm/recharts@3.10.1_@types+reac_1a16508c7e8898bf6b3e121b2bcf0966/node_modules/recharts/package.json"
+    },
+    {
+      "name": "recharts-scale",
+      "version": "0.4.5",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/recharts/recharts-scale.git",
+      "homepage": "https://github.com/recharts/recharts-scale",
+      "packageManifest": "node_modules/.pnpm/recharts-scale@0.4.5/node_modules/recharts-scale/package.json"
+    },
+    {
+      "name": "redux",
+      "version": "5.0.1",
+      "declaredLicense": "MIT",
+      "repository": "github:reduxjs/redux",
+      "homepage": "http://redux.js.org",
+      "packageManifest": "node_modules/.pnpm/redux@5.0.1/node_modules/redux/package.json"
+    },
+    {
+      "name": "redux-thunk",
+      "version": "3.1.0",
+      "declaredLicense": "MIT",
+      "repository": "github:reduxjs/redux-thunk",
+      "homepage": "https://github.com/reduxjs/redux-thunk",
+      "packageManifest": "node_modules/.pnpm/redux-thunk@3.1.0_redux@5.0.1/node_modules/redux-thunk/package.json"
+    },
+    {
+      "name": "reselect",
+      "version": "5.2.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/reduxjs/reselect.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/reselect@5.2.0/node_modules/reselect/package.json"
+    },
+    {
+      "name": "rollup",
+      "version": "4.63.5",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/rollup/rollup.git",
+      "homepage": "https://rollupjs.org/",
+      "packageManifest": "node_modules/.pnpm/rollup@4.63.5/node_modules/rollup/package.json"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.23.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/facebook/react.git",
+      "homepage": "https://reactjs.org/",
+      "packageManifest": "node_modules/.pnpm/scheduler@0.23.2/node_modules/scheduler/package.json"
+    },
+    {
+      "name": "semver",
+      "version": "6.3.1",
+      "declaredLicense": "ISC",
+      "repository": "https://github.com/npm/node-semver.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/semver@6.3.1/node_modules/semver/package.json"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.2.1",
+      "declaredLicense": "BSD-3-Clause",
+      "repository": "7rulnik/source-map-js",
+      "homepage": "https://github.com/7rulnik/source-map-js",
+      "packageManifest": "node_modules/.pnpm/source-map-js@1.2.1/node_modules/source-map-js/package.json"
+    },
+    {
+      "name": "tiny-invariant",
+      "version": "1.3.3",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/alexreardon/tiny-invariant.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/tiny-invariant@1.3.3/node_modules/tiny-invariant/package.json"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/SuperchupuDev/tinyglobby.git",
+      "homepage": "https://superchupu.dev/tinyglobby",
+      "packageManifest": "node_modules/.pnpm/tinyglobby@0.2.17/node_modules/tinyglobby/package.json"
+    },
+    {
+      "name": "typescript",
+      "version": "5.7.3",
+      "declaredLicense": "Apache-2.0",
+      "repository": "https://github.com/microsoft/TypeScript.git",
+      "homepage": "https://www.typescriptlang.org/",
+      "packageManifest": "node_modules/.pnpm/typescript@5.7.3/node_modules/typescript/package.json"
+    },
+    {
+      "name": "update-browserslist-db",
+      "version": "1.3.3",
+      "declaredLicense": "MIT",
+      "repository": "browserslist/update-db",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/update-browserslist-db@1.3.3_browserslist@4.29.1/node_modules/update-browserslist-db/package.json"
+    },
+    {
+      "name": "use-sync-external-store",
+      "version": "1.7.0",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/react/react.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/use-sync-external-store@1.7.0_react@18.3.1/node_modules/use-sync-external-store/package.json"
+    },
+    {
+      "name": "victory-vendor",
+      "version": "36.9.2",
+      "declaredLicense": "MIT AND ISC",
+      "repository": "https://github.com/FormidableLabs/victory",
+      "homepage": "https://commerce.nearform.com/open-source/victory",
+      "packageManifest": "node_modules/.pnpm/victory-vendor@36.9.2/node_modules/victory-vendor/package.json"
+    },
+    {
+      "name": "victory-vendor",
+      "version": "37.3.6",
+      "declaredLicense": "MIT AND ISC",
+      "repository": "https://github.com/FormidableLabs/victory",
+      "homepage": "https://commerce.nearform.com/open-source/victory",
+      "packageManifest": "node_modules/.pnpm/victory-vendor@37.3.6/node_modules/victory-vendor/package.json"
+    },
+    {
+      "name": "vite",
+      "version": "6.4.3",
+      "declaredLicense": "MIT",
+      "repository": "git+https://github.com/vitejs/vite.git",
+      "homepage": "https://vite.dev",
+      "packageManifest": "node_modules/.pnpm/vite@6.4.3/node_modules/vite/package.json"
+    },
+    {
+      "name": "web-worker",
+      "version": "1.5.0",
+      "declaredLicense": "Apache-2.0",
+      "repository": "developit/web-worker",
+      "homepage": "https://github.com/developit/web-worker",
+      "packageManifest": "node_modules/.pnpm/web-worker@1.5.0/node_modules/web-worker/package.json"
+    },
+    {
+      "name": "xml-utils",
+      "version": "1.10.2",
+      "declaredLicense": "CC0-1.0",
+      "repository": "git+https://github.com/DanielJDufour/xml-utils.git",
+      "homepage": "https://github.com/DanielJDufour/xml-utils#readme",
+      "packageManifest": "node_modules/.pnpm/xml-utils@1.10.2/node_modules/xml-utils/package.json"
+    },
+    {
+      "name": "yallist",
+      "version": "3.1.1",
+      "declaredLicense": "ISC",
+      "repository": "git+https://github.com/isaacs/yallist.git",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/yallist@3.1.1/node_modules/yallist/package.json"
+    },
+    {
+      "name": "zstddec",
+      "version": "0.2.0",
+      "declaredLicense": "MIT AND BSD-3-Clause",
+      "repository": "github:donmccurdy/zstddec",
+      "homepage": null,
+      "packageManifest": "node_modules/.pnpm/zstddec@0.2.0/node_modules/zstddec/package.json"
+    }
+  ]
+}

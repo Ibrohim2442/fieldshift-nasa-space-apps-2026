@@ -58,7 +58,7 @@ These items apply to publishing/submitting this project for Space Apps; they do 
 
 - [ ] Confirm the selected Local Event permits reuse of this pre-event codebase; current local-event instructions are not universal.
 - [ ] Obtain the copyright owners' license choice and document it in a root `LICENSE`; none is currently present.
-- [ ] Re-run a complete dependency license inventory from a clean frozen install and review all runtime, build, bundled, data, font, icon, and tile materials.
+- [ ] Re-run the dependency license inventory from a clean frozen install and review all runtime, build, bundled, data, font, icon, and tile materials. The installed-package declaration snapshot is in `third-party-license-inventory-2026-10-01.json`; it does not replace license-text or provenance review.
 - [ ] Resolve the reported `react-leaflet` / `@react-leaflet/core` `Hippocratic-2.1` license compatibility risk before submission. Ask the event organizer/licensor or evaluate a different map integration; any migration must retain and regression-check current map features.
 - [ ] Include third-party license notices and source citations in the submitted documentation.
 
