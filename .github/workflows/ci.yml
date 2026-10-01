@@ -18,14 +18,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Node.js and pnpm
+        uses: pnpm/setup@v1
         with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Enable pinned pnpm
-        run: corepack enable && corepack prepare pnpm@11.19.0 --activate
+          runtime: node@24
+          cache: true
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
