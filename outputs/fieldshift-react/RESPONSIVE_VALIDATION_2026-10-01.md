@@ -1,5 +1,12 @@
 # Responsive readability and accessibility validation - 1 October 2026
 
+## v78 NASA map controls
+
+- The NASA imagery and field-location controls and the monthly NDVI timeline are exposed as named groups. The month slider now announces its displayed calendar date instead of only its numeric index.
+- The GeoJSON file input stays available to the visible “Import GeoJSON” button but is removed as a separate, visually hidden tab stop.
+- `pnpm build` passed with `index-C5IdtcjU.js` and `NasaMap-BnrAFxqS.js`; `pnpm test:functional` passed with zero external calls and static regression assertions for the new accessibility contracts.
+- The live local preview served the current page, `/healthz`, and all current app/map JavaScript and CSS assets with HTTP 200. This does not replace rendered browser keyboard and screen-reader review, which remains pending.
+
 ## v75 selection states
 
 - NASA map-layer and rotation-pathway buttons now expose their active selection with `aria-pressed`. Their existing labels, state updates, and score/map behavior are unchanged.

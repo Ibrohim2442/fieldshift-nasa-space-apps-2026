@@ -381,11 +381,15 @@ assert.match(dockerIgnore, /^!src\/\*\*$/m, 'The container context should re-inc
 assert.doesNotMatch(dockerIgnore, /^!\.env(?:\.|$)/m, 'The container context must not re-include environment secrets.')
 assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion preferences should be honored.')
 assert.match(responsiveCss, /forced-colors:\s*active/, 'High-contrast focus outlines should use system colors.')
+assert.ok(appSource.includes('className="map-tools" role="group" aria-label="NASA map layer and field location controls"'), 'NASA map layer and location controls should have a named group.')
+assert.ok(appSource.includes('className="map-timeline-controls" role="group" aria-label="Monthly NASA MODIS NDVI timeline controls"'), 'Monthly map timeline controls should have a named group.')
+assert.ok(appSource.includes("aria-valuetext={displayMapDate(props.gibsMonthDates[props.gibsMonthIndex]??getGibsObservationDate('ndvi'))||'Latest available date'}"), 'The monthly map slider should announce its visible date instead of only its numeric index.')
+assert.ok(appSource.includes('className="visually-hidden" type="file" accept=".geojson,.json,application/geo+json,application/json" tabIndex={-1} aria-hidden="true"'), 'The visible GeoJSON import button should be the only tab stop for its hidden file chooser.')
 assert.match(appSource, /className="side-item active" onClick=\{\(\) => scrollToSection\('top'\)\}/, 'Planner navigation should scroll to the planner.')
 assert.match(appSource, /\(props\.hlsStatus==='archive'\|\|hlsAge!==null&&hlsAge>30\)&&<p className="hls-archive-note"/, 'Live HLS pixels older than 30 days should receive the archive caveat.')
 assert.match(appSource, /historical context only, not current crop status/, 'The HLS archive caveat should distinguish old imagery from current crop status.')
 assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"/, 'The station CSV chooser should remain a labeled file input.')
-checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, higher-contrast secondary text with error/success colors preserved, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
+checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, higher-contrast secondary text with error/success colors preserved, named NASA map control groups, date-valued NDVI slider, single GeoJSON import tab stop, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
 
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')

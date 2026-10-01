@@ -5,7 +5,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 ## Build and runtime
 
 - [x] Validation runtime is Node.js 24.19.0 and pnpm 11.19.0; `packageManager` pins pnpm 11.19.0 and Node.js engine minimum remains 22.9.
-- [x] `pnpm audit --prod` reports no known vulnerabilities in the locked production dependency graph; repeat the audit before release.
+- [x] Fresh `pnpm audit --prod` completed against the npm advisory registry on 1 October 2026 and reported no known vulnerabilities in the locked production dependency graph; repeat before release.
 - [x] `pnpm install --frozen-lockfile --offline` passed in an isolated clean source copy; repeat installation in the selected deployment image.
 - [x] Production-only frozen lockfile installation passed in an isolated runtime copy; Node production server served `/healthz`, the app, and current JS/CSS with HTTP 200, and its NEX input guard returned 400 without NASA traffic. This validates the files/dependency shape used by the runtime image, not a Docker build.
 - [x] Functional regression checks assert the multi-stage container, production dependency install, non-root runtime, `/healthz` healthcheck, API entrypoint, and `.dockerignore` secret boundary. The Node healthcheck probe also succeeded against the local production process.
@@ -16,7 +16,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [x] A second 1,000-request real-router batch used unique coordinates from one client: 29 were admitted and 971 received HTTP 429 within 130 ms; rejected requests caused no upstream calls. This confirms the local per-client limit under burst load, not multi-client deployment capacity.
 - [x] Static HTTP policy checks confirm health GET/HEAD, HTML revalidation, fingerprinted asset caching, SPA routing, and path protections. Verify these again on the chosen host.
 - [x] Markdown brief and GeoJSON file downloads use a shared browser helper; mocked browser tests verify their content types, filenames, attached links, and delayed object-URL cleanup.
-- [x] Latest open production preview on port 4177 returned HTTP 200 for `/healthz`, `/`, the current app JavaScript/CSS, and map-vendor JavaScript/CSS assets.
+- [x] Latest open production preview on port 4177 returned HTTP 200 for `/healthz`, `/`, the latest app bundles `index-C5IdtcjU.js` / `index-FfG8KGxZ.css`, and map bundles `NasaMap-BnrAFxqS.js` / `map-vendor-SUIWnIc-.js` / `map-vendor-CIGW-MKW.css`.
 - [x] `pnpm preview` now starts the production Node router, not the static-only Vite preview. A live local run on PORT 4181 served the app, `/healthz`, and advisor status with 200; invalid POWER/HLS inputs returned 400 without external calls.
 - [ ] Start on the host-provided `PORT`; verify the deployed process binds and `GET /healthz` returns `200`.
 - [ ] Set the host's termination allowance above `FIELDSHIFT_SHUTDOWN_GRACE_MS` (default 25 seconds); check real `SIGTERM` delivery and draining in the deployment environment.
