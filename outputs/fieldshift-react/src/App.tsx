@@ -213,7 +213,7 @@ function SatelliteWorkspace(props: SatelliteWorkspaceProps) {
     <div className="orbit-grid">
       <div className="map-column">
         <div className="map-tools">
-          {layers.map(([id,label])=><button key={id} className={'map-chip ' + (props.mapLayer===id?'active':'')} onClick={()=>props.setMapLayer(id)}>{label}</button>)}
+          {layers.map(([id,label])=><button key={id} className={'map-chip ' + (props.mapLayer===id?'active':'')} aria-pressed={props.mapLayer===id} onClick={()=>props.setMapLayer(id)}>{label}</button>)}
           <button className={'map-pick-button ' + (props.mapPickMode?'active':'')} aria-pressed={props.mapPickMode} onClick={()=>{setDrawBoundary(false);props.setMapPickMode(value=>!value)}} disabled={!props.fieldCoordinates}>{props.mapPickMode?'Click map to select…':'Pick field on map'}</button>
         </div>
         <div className="field-boundary-tools">
@@ -1215,7 +1215,7 @@ function App() {
           <div className="pathway-list">
             {pathways.map((p, i) => (
               <article key={p.name} className={`pathway-card ${selected === i ? 'selected' : ''}`}>
-                <button type="button" className="pathway-select" aria-label={`${selected === i ? 'Selected' : 'Select'} rotation pathway: ${p.name}`} onClick={() => setSelected(i)}>
+                <button type="button" className="pathway-select" aria-label={`Rotation pathway: ${p.name}`} aria-pressed={selected === i} onClick={() => setSelected(i)}>
                   <div className="pathway-top">
                     <div className="pathway-heading">
                       <span className="rank">0{i + 1}</span>

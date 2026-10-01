@@ -1,5 +1,11 @@
 # Responsive readability and accessibility validation - 1 October 2026
 
+## v75 selection states
+
+- NASA map-layer and rotation-pathway buttons now expose their active selection with `aria-pressed`. Their existing labels, state updates, and score/map behavior are unchanged.
+- `pnpm build` passed with `index-CrVLaSIM.js`; `pnpm test:functional` passed with zero external requests.
+- The v74 1,000-request mocked load and graceful-shutdown validations remain applicable because this update only adds accessibility attributes to React controls.
+
 ## v74 selection semantics
 
 - Planning priority controls now form a named accessible group and expose each option's pressed state, including the optional measured-salinity choice. Visual classes and click handlers are unchanged.

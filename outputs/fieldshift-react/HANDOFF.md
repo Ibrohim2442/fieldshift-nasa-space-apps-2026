@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v74 (1 October 2026)
+## Latest verified state - v75 (1 October 2026)
+
+- NASA map-layer and rotation-pathway controls now expose their active choice to screen readers with `aria-pressed`; pathway accessible names no longer encode a stale selected/unselected verb. Map switching, pathway selection, and ranking functions are unchanged.
+- `pnpm build` passed, producing `index-CrVLaSIM.js` and `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests. The v74 load and shutdown evidence remains current because no server module or dependency changed.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v75.zip`, with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v75.mjs`.
+- Remaining: browser keyboard/screen-reader review, Docker image build and real host signal test, and selected-host staging.
+
+## Previous verified state - v74 (1 October 2026)
 
 - Planning priority controls are now grouped under an accessible name and communicate each button's pressed state, including measured salinity. This changes screen-reader semantics only; score calculations and click handlers are unchanged.
 - `pnpm build` passed, producing `index-9cYQaP1r.js` and `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests. The v73 mocked load and shutdown evidence remains current because server code and dependencies did not change.
