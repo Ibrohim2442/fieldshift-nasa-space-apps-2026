@@ -370,6 +370,7 @@ assert.match(dockerfile, /FROM node:24-alpine AS pnpm-base[\s\S]*FROM pnpm-base 
 assert.match(dockerfile, /pnpm install --prod --frozen-lockfile/, 'The runtime dependency stage should use the frozen production dependency graph.')
 assert.match(dockerfile, /COPY --from=build --chown=node:node \/app\/server \.\/server/, 'The runtime image should include the same-origin API server.')
 assert.match(dockerfile, /USER node/, 'The runtime container should run without root privileges.')
+assert.match(dockerfile, /HEALTHCHECK[^\n]+\/healthz/, 'The container should check its production readiness endpoint.')
 assert.match(dockerfile, /CMD \["node", "server\/index\.mjs"\]/, 'The container should start the production API and static server.')
 assert.match(dockerIgnore, /^\*\*$/m, 'The container context should default to excluding all workspace files.')
 assert.match(dockerIgnore, /^!src\/\*\*$/m, 'The container context should re-include app source for the production build.')
@@ -380,7 +381,7 @@ assert.match(appSource, /className="side-item active" onClick=\{\(\) => scrollTo
 assert.match(appSource, /\(props\.hlsStatus==='archive'\|\|hlsAge!==null&&hlsAge>30\)&&<p className="hls-archive-note"/, 'Live HLS pixels older than 30 days should receive the archive caveat.')
 assert.match(appSource, /historical context only, not current crop status/, 'The HLS archive caveat should distinguish old imagery from current crop status.')
 assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"/, 'The station CSV chooser should remain a labeled file input.')
-checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, touch targets, source/secret boundaries in the multi-stage container, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
+checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, touch targets, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
 
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')

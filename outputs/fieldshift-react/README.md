@@ -39,7 +39,7 @@ For a production build, run `pnpm build`, then `pnpm start` to serve the applica
 
 ### Docker image
 
-The repository includes a multi-stage `Dockerfile`. It builds with the pinned pnpm version, installs only production dependencies in the runtime image, copies the built app and Node API, and runs as the unprivileged `node` user. The `.dockerignore` allowlists only the source and build inputs, so research documents, local build output, `node_modules`, and `.env` files stay out of the build context.
+The repository includes a multi-stage `Dockerfile`. It builds with the pinned pnpm version, installs only production dependencies in the runtime image, copies the built app and Node API, runs as the unprivileged `node` user, and checks `/healthz` with a container healthcheck. The `.dockerignore` allowlists only the source and build inputs, so research documents, local build output, `node_modules`, and `.env` files stay out of the build context.
 
 ```sh
 docker build -t fieldshift:local .

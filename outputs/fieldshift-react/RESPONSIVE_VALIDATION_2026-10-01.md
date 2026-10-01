@@ -5,7 +5,7 @@ The v65–v67 presentation updates are limited to responsive styling and a CSS r
 Validation after the CSS edit:
 
 - `pnpm build`: passed after the medium-width adjustment; TypeScript and Vite produced `index-CEUAQKQi.js` and `index-By8co8qM.css`.
-- `pnpm test:functional`: passed with zero external requests and now checks the small- and medium-width layout rules.
+- `pnpm test:functional`: passed with zero external requests and now checks the small-/medium-width layout rules and static container configuration.
 - `pnpm test:load`: passed after the v67 medium-width adjustment: 1,000 unique handler reads in 358 ms, 1,000 same-key real-router reads in 375 ms, and 1,000 unique real-router coordinates from one client in 79 ms (29 accepted, 971 rate-limited). All service outage batches stayed bounded at 32 mock upstream calls.
 - `node work/fieldshift-pitch-v8-build/verify_functionality_sources_v67.mjs`: all 41 app, server, API-router, package, and dependency-lock files matched v66 byte for byte. No feature implementation, NASA parser, route, scoring rule, or dependency file changed.
 

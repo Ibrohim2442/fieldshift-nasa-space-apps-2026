@@ -3,7 +3,13 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v68 (1 October 2026)
+## Latest verified state - v69 (1 October 2026)
+
+- Added a bounded Docker `HEALTHCHECK` for the existing `/healthz` endpoint. The functional suite asserts the healthcheck config, runtime user, production-only install, API entrypoint, and `.dockerignore` exclusions; `pnpm test:functional` passed with zero external calls. The same Node probe returned success against the current production server.
+- v68's build and 1,000-request mocked load rerun remain current; the healthcheck change touches only container configuration and regression assertions. The production-only dependency smoke still confirms the runtime layout, while Docker itself remains unavailable locally.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v69.zip`, created from v68 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v69.mjs`.
+
+## Previous verified state - v68 (1 October 2026)
 
 - Added regression assertions for the Dockerfile build/runtime stages, pinned production-only dependency install, API server entrypoint, non-root runtime, and `.dockerignore` secret boundary. `pnpm test:functional` passes with no external requests. The Docker image itself still cannot be built on this workstation because the Docker CLI is unavailable.
 - Reran `pnpm test:load`: 1,000 unique POWER handler reads returned 200 in 358 ms at concurrency 32; 1,000 same-key production-router reads returned 200 in 375 ms at 128 concurrent HTTP requests and one upstream read; 1,000 unique-coordinate requests through the production router returned 29×200 and 971×429 in 79 ms. All 1,000-request mocked outage batches stayed bounded.
