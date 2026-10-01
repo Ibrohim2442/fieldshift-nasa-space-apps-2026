@@ -6,9 +6,11 @@ import { Agent, request as httpRequest } from 'node:http'
 import { createServer as createPortServer } from 'node:net'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { Readable } from 'node:stream'
+import { gunzipSync } from 'node:zlib'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(scriptDir, '..')
+process.env.FIELDSHIFT_POWER_CONCURRENCY = '5'
 const nodeCount = 1_000
 let activeFetches = 0
 let peakFetches = 0
@@ -102,6 +104,8 @@ async function isolatedProductionServerBurst() {
       FIELDSHIFT_TRUSTED_PROXY_HOPS: '1',
       FIELDSHIFT_UPSTREAM_CONCURRENCY: '32',
       FIELDSHIFT_UPSTREAM_QUEUE_LIMIT: '2048',
+      FIELDSHIFT_POWER_CONCURRENCY: '5',
+      FIELDSHIFT_MOCK_FETCH_DELAY_MS: '5',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
@@ -142,7 +146,7 @@ async function isolatedProductionServerBurst() {
     clearTimeout(readyTimeout)
     const requestPath = '/api/power-climate-history?latitude=52.125&longitude=-70.25'
     const requestOverHttp = (path = requestPath, headers = {}) => new Promise((resolve, reject) => {
-      const request = httpRequest({ hostname: '127.0.0.1', port, path, method: 'GET', headers, agent: clientAgent }, response => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path, method: 'GET', headers: { 'accept-encoding': 'gzip', ...headers }, agent: clientAgent }, response => {
         response.resume()
         response.once('end', () => resolve(response.statusCode))
       })
@@ -153,12 +157,16 @@ async function isolatedProductionServerBurst() {
     const statuses = await Promise.all(Array.from({ length: nodeCount }, requestOverHttp))
     const elapsedMs = Math.round(performance.now() - started)
     const fetchCallsBeforeUniqueBurst = samples.at(-1)?.fetchCalls ?? 1
+    const now = new Date()
+    const monthEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0))
+    const monthStart = new Date(Date.UTC(monthEnd.getUTCFullYear() - 1, monthEnd.getUTCMonth() + 1, 1))
+    const formatDate = date => `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}`
     const uniqueStarted = performance.now()
     const uniqueStatuses = await Promise.all(Array.from({ length: nodeCount }, (_, index) => {
       const latitude = (20 + index * 0.0001).toFixed(4)
       const longitude = (-130 + index * 0.0001).toFixed(4)
       const forwardedClient = `10.0.${Math.floor(index / 256)}.${index % 256}`
-      const uniquePath = `/api/power-climate-history?latitude=${latitude}&longitude=${longitude}`
+      const uniquePath = `/api/power-climate?latitude=${latitude}&longitude=${longitude}&start=${formatDate(monthStart)}&end=${formatDate(monthEnd)}`
       return requestOverHttp(uniquePath, { 'x-forwarded-for': forwardedClient })
     }))
     const uniqueElapsedMs = Math.round(performance.now() - uniqueStarted)
@@ -184,8 +192,8 @@ async function isolatedProductionServerBurst() {
     assert.ok(statuses.every(status => status === 200), `Isolated production server should return 200 for all requests; got ${JSON.stringify(statusCounts)}`)
     assert.equal(fetchCallsBeforeUniqueBurst, 1, 'Isolated production server should coalesce one thousand same-key requests into one upstream read')
     assert.ok(uniqueStatuses.every(status => status === 200), `Isolated production server should admit one thousand unique client coordinates; got ${JSON.stringify(uniqueStatusCounts)}`)
-    assert.equal(uniqueMockedUpstreamRequests, nodeCount, 'Every accepted unique coordinate should reach exactly one mocked upstream read')
-    assert.ok(peakActiveUpstreamFetches > 1 && peakActiveUpstreamFetches <= 32, `Unique-coordinate router load should use bounded parallel upstream work; peak was ${peakActiveUpstreamFetches}`)
+    assert.equal(uniqueMockedUpstreamRequests, nodeCount * 2, 'Every accepted unique coordinate should read daily POWER and climatology exactly once')
+    assert.ok(peakActiveUpstreamFetches > 1 && peakActiveUpstreamFetches <= 5, `NASA POWER unique-coordinate router load should honor the five-request provider cap; peak was ${peakActiveUpstreamFetches}`)
     assert.ok(samples.length >= 2, 'Isolated production server should emit repeated memory samples')
     return {
       requests: statuses.length,
@@ -200,8 +208,10 @@ async function isolatedProductionServerBurst() {
         elapsedMs: uniqueElapsedMs,
         mockedUpstreamRequests: uniqueMockedUpstreamRequests,
         peakActiveUpstreamFetches,
+        providerConcurrencyLimit: 5,
+        requestsPerLocation: 2,
       },
-      memoryScope: 'isolated production server child process; parent sends 1,000 same-key requests then 1,000 unique-coordinate requests using distinct synthetic trusted-proxy client addresses; upstream fetches are mocked',
+      memoryScope: 'isolated production server child process; parent sends 1,000 same-key monthly-history requests then 1,000 unique-coordinate recent-climate requests using distinct synthetic trusted-proxy addresses; NASA POWER daily and climatology fetches are mocked and capped at five active requests',
       memoryBytes: {
         start: { rss: initial.rss, heapUsed: initial.heapUsed, external: initial.external, arrayBuffers: initial.arrayBuffers },
         peak,
@@ -243,7 +253,8 @@ try {
   const elapsedMs = Math.round(performance.now() - startedAt)
   assert.equal(results.length, nodeCount)
   assert.ok(results.every(result => result.status === 200), `Expected all ${nodeCount} synthetic POWER reads to succeed; got statuses ${JSON.stringify(results.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {}))}`)
-  assert.ok(peakFetches <= upstreamGateSnapshot().maxConcurrent, `Peak ${peakFetches} exceeded configured upstream limit`)
+  const powerHistoryPeakFetches = peakFetches
+  assert.ok(powerHistoryPeakFetches <= 5, `NASA POWER monthly history exceeded the five-request provider cap: ${powerHistoryPeakFetches}`)
   assert.equal(upstreamGateSnapshot().active, 0)
   assert.equal(upstreamGateSnapshot().queued, 0)
   const isolatedServerMemory = await isolatedProductionServerBurst()
@@ -276,6 +287,8 @@ try {
   let integrationServer
   let httpClientAgent
   let httpResults
+  let powerClimateHttpResults
+  let powerClimateHttpUpstreamRequests = 0
   let uniqueHttpResults
   let uniqueHttpElapsedMs = 0
   let uniqueHttpUpstreamRequests = 0
@@ -301,17 +314,39 @@ try {
       httpPeakConcurrentRequests = Math.max(httpPeakConcurrentRequests, httpActiveRequests)
       response.once('finish', () => { httpActiveRequests-- })
     })
-    const requestOverHttp = (requestPath) => new Promise((resolve, reject) => {
-      const request = httpRequest({ hostname: '127.0.0.1', port, path: requestPath, method: 'GET', agent: httpClientAgent }, response => {
+    const requestOverHttp = (requestPath, headers = {}) => new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path: requestPath, method: 'GET', headers, agent: httpClientAgent }, response => {
         const chunks = []
         response.on('data', chunk => chunks.push(chunk))
-        response.on('end', () => resolve({ status: response.statusCode, body: Buffer.concat(chunks).toString('utf8') }))
+        response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks).toString('utf8') }))
       })
       request.once('error', reject)
       request.end()
     })
     const coalescedPath = '/api/power-climate-history?latitude=52.125&longitude=-70.25'
     httpResults = await Promise.all(Array.from({ length: nodeCount }, () => requestOverHttp(coalescedPath)))
+    const climateCallsBefore = fetchCount
+    const dateNow = new Date()
+    const climateEnd = new Date(Date.UTC(dateNow.getUTCFullYear(), dateNow.getUTCMonth(), 0))
+    const climateStart = new Date(Date.UTC(climateEnd.getUTCFullYear() - 1, climateEnd.getUTCMonth() + 1, 1))
+    const formatClimateDate = date => `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}`
+    const powerClimatePath = `/api/power-climate?latitude=52.125&longitude=-70.25&start=${formatClimateDate(climateStart)}&end=${formatClimateDate(climateEnd)}`
+    powerClimateHttpResults = await Promise.all(Array.from({ length: nodeCount }, () => requestOverHttp(powerClimatePath, { 'accept-encoding': 'gzip' })))
+    powerClimateHttpUpstreamRequests = fetchCount - climateCallsBefore
+    const gzipCheck = await new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path: powerClimatePath, method: 'GET', headers: { 'accept-encoding': 'br, gzip;q=1' }, agent: httpClientAgent }, response => {
+        const chunks = []
+        response.on('data', chunk => chunks.push(chunk))
+        response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }))
+      })
+      request.once('error', reject)
+      request.end()
+    })
+    assert.equal(gzipCheck.status, 200)
+    assert.equal(gzipCheck.headers['content-encoding'], 'gzip')
+    assert.equal(gzipCheck.headers.vary, 'Accept-Encoding')
+    const decompressedClimate = JSON.parse(gunzipSync(gzipCheck.body).toString('utf8'))
+    assert.ok(decompressedClimate.daily?.properties?.parameter?.PRECTOTCORR, 'Compressed current-climate payload should decode to the expected NASA daily dataset shape.')
     const uniqueHttpFetchesBefore = fetchCount
     mockedSuccessDelayMs = 2
     const uniqueHttpStartedAt = performance.now()
@@ -335,13 +370,17 @@ try {
   assert.ok(httpResults.every(result => result.status === 200), `Expected all ${nodeCount} real HTTP requests to succeed; got ${JSON.stringify(httpStatusCounts)}`)
   assert.ok(httpPeakConcurrentRequests >= 100, `Expected hundreds of concurrent HTTP requests; saw ${httpPeakConcurrentRequests}`)
   assert.equal(JSON.parse(httpResults[0].body).available, true, 'HTTP route should return its parsed POWER history body')
+  const powerClimateStatusCounts = powerClimateHttpResults.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {})
+  assert.ok(powerClimateHttpResults.every(result => result.status === 200), `Same-key current-climate HTTP requests should all succeed: ${JSON.stringify(powerClimateStatusCounts)}`)
+  assert.ok(powerClimateHttpResults.every(result => result.headers['content-encoding'] === 'gzip'), 'Same-key current-climate results should use cached gzip encoding for clients that advertise support.')
+  assert.equal(powerClimateHttpUpstreamRequests, 2, 'The actual HTTP router should coalesce 1,000 current-climate requests to one daily and one normal read')
   const uniqueHttpStatusCounts = uniqueHttpResults.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {})
   assert.equal(uniqueHttpResults.length, nodeCount)
   assert.equal(httpStatusCounts[200], nodeCount)
   assert.ok(uniqueHttpStatusCounts[200] > 0 && uniqueHttpStatusCounts[200] <= 30, 'One client should receive its bounded allowance of distinct cold reads')
   assert.equal(uniqueHttpStatusCounts[200] + uniqueHttpStatusCounts[429], nodeCount, `Unique HTTP burst should succeed or be rate limited, got ${JSON.stringify(uniqueHttpStatusCounts)}`)
   assert.equal(uniqueHttpUpstreamRequests, uniqueHttpStatusCounts[200], 'Rate-limited requests must not reach NASA POWER')
-  assert.equal(fetchCount - callsAfterWarm, 1 + uniqueHttpUpstreamRequests, 'The actual HTTP router should coalesce its 1,000 same-key cold requests to one mocked upstream read')
+  assert.equal(fetchCount - callsAfterWarm, 3 + uniqueHttpUpstreamRequests, 'The actual HTTP router should coalesce 1,000 monthly and 1,000 recent-climate requests to three mocked reads total')
   assert.equal(upstreamGateSnapshot().active, 0)
   assert.equal(upstreamGateSnapshot().queued, 0)
 
@@ -505,7 +544,8 @@ try {
       concurrentUniqueRequests: nodeCount,
       statusCounts: results.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {}),
       elapsedMs,
-      peakMockUpstreamRequests: peakFetches,
+      peakMockUpstreamRequests: powerHistoryPeakFetches,
+      configuredProviderConcurrency: 5,
       configuredMaxConcurrent: upstreamGateSnapshot().maxConcurrent,
       warmCacheHits: cachedResults.length,
       coalescedSameKeyCacheMisses: duplicateMisses.length,
@@ -518,6 +558,7 @@ try {
       peakConcurrentServerRequests: httpPeakConcurrentRequests,
       elapsedMs: httpElapsedMs,
       upstreamRequestsForCoalescedBurst: 1,
+      powerClimateBurst: { requests: powerClimateHttpResults.length, statusCounts: powerClimateStatusCounts, upstreamRequests: powerClimateHttpUpstreamRequests },
       uniqueCoordinateBurst: { requestsFromOneClient: uniqueHttpResults.length, statusCounts: uniqueHttpStatusCounts, elapsedMs: uniqueHttpElapsedMs, mockedUpstreamRequests: uniqueHttpUpstreamRequests },
       createdServerPort: 'ephemeral; production router factory',
       isolatedServerProcessMemory: isolatedServerMemory,

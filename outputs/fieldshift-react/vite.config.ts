@@ -6,6 +6,7 @@ import { handleHlsFieldSample } from './server/hls-field.mjs'
 import { handleNexClimateHorizon } from './server/nex.mjs'
 import { handleSoilGridsContext } from './server/soilgrids.mjs'
 import { handlePowerHistory } from './server/power-history.mjs'
+import { handlePowerClimate } from './server/power-climate.mjs'
 
 declare const process: { env: Record<string, string | undefined>; cwd(): string }
 
@@ -19,6 +20,7 @@ export default defineConfig(({ mode }) => {
       server.middlewares.use('/api/nex-climate-horizon', (req, res) => { void handleNexClimateHorizon(req, res) })
       server.middlewares.use('/api/soilgrids-context', (req, res) => { void handleSoilGridsContext(req, res) })
       server.middlewares.use('/api/power-climate-history', (req, res) => { void handlePowerHistory(req, res) })
+      server.middlewares.use('/api/power-climate', (req, res) => { void handlePowerClimate(req, res) })
     } }],
     build: {
       rollupOptions: {

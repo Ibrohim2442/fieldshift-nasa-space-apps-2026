@@ -114,6 +114,29 @@ const serverCmrSource = await fs.readFile(path.join(appRoot, 'server/hls-scene-d
 assert.match(serverCmrSource, /Client-Id': 'FieldShift\/SpaceApps2026'/, 'Server-side NASA CMR queries should also identify FieldShift.')
 checks.push('NASA CMR client identification: JSON accept and stable FieldShift Client-Id are sent by browser collection, NISAR, ECOSTRESS, HLS catalog, and server HLS discovery queries.')
 
+const defaultGate = await import(pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href)
+const originalGateFetch = globalThis.fetch
+let powerActive = 0
+let powerPeak = 0
+globalThis.fetch = async input => {
+  const hostname = new URL(input).hostname
+  powerActive++
+  powerPeak = Math.max(powerPeak, powerActive)
+  await new Promise(resolve => setTimeout(resolve, 5))
+  powerActive--
+  return new Response('{}', { status: 200 })
+}
+try {
+  await Promise.all(Array.from({ length: 40 }, (_, index) => defaultGate.guardedFetch(`https://power.larc.nasa.gov/mock/${index}`)))
+  assert.equal(powerPeak, 5, 'NASA POWER upstream concurrency should follow the conservative five-request service guidance.')
+  powerPeak = 0
+  await Promise.all(Array.from({ length: 24 }, (_, index) => defaultGate.guardedFetch(`https://example.test/mock/${index}`)))
+  assert.equal(powerPeak, 24, 'Other providers should retain the independent global concurrency capacity.')
+} finally {
+  globalThis.fetch = originalGateFetch
+}
+checks.push('Provider-aware upstream gate: NASA POWER is capped at five concurrent requests while unrelated providers retain the global concurrency limit.')
+
 const baseInput = {
   system: 'dryland', priority: 'Save water', soil: 'Loam', water: 'Limited',
   previousCrop: 'Cotton', horizon: 5, rainMatchedEt0Mm: 200, precipitationMinusEt0Mm: -100,
@@ -144,7 +167,7 @@ checks.push('FAO-56 ET0: plausible-day calculation and invalid humidity, latitud
 
 const powerSource = await fs.readFile(path.join(appRoot, 'src/lib/power.ts'), 'utf8')
 const powerImports = /import \{ estimateReferenceEt0 \} from '\.\/eto'\r?\nimport \{ fetchJsonWithTimeout \} from '\.\/http'\r?\n/
-const powerTestSource = powerSource.replace(powerImports, 'function estimateReferenceEt0() { return null }\nasync function fetchJsonWithTimeout(input) { const body = String(input).includes("/climatology/") ? globalThis.__fieldShiftPowerNormal : globalThis.__fieldShiftPowerDaily; return { response: new Response(JSON.stringify(body), { status: 200 }), body } }\n')
+const powerTestSource = powerSource.replace(powerImports, 'function estimateReferenceEt0() { return null }\nasync function fetchJsonWithTimeout(input) { globalThis.__fieldShiftPowerInput = String(input); const body = { daily: globalThis.__fieldShiftPowerDaily, normal: globalThis.__fieldShiftPowerNormal }; return { response: new Response(JSON.stringify(body), { status: 200 }), body } }\n')
 assert.notEqual(powerTestSource, powerSource, 'POWER test harness should replace its two external dependencies.')
 const { outputText: powerOutput, diagnostics: powerDiagnostics } = ts.transpileModule(powerTestSource, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
@@ -178,6 +201,7 @@ globalThis.__fieldShiftPowerNormal = {
 }
 try {
   const climateWithInformationalMessage = await fetchPowerClimate(41.3, 69.24)
+  assert.match(globalThis.__fieldShiftPowerInput, /^\/api\/power-climate\?/, 'POWER climate should load through the same-origin bounded server route.')
   assert.equal(climateWithInformationalMessage.baselineAvailable, true, 'A valid 2001–2020 baseline should survive POWER’s informational message.')
   assert.ok(climateWithInformationalMessage.normalRain > 0, 'Valid monthly rainfall normals should be included.')
   assert.ok(climateWithInformationalMessage.tempAnomaly > 0, 'Valid monthly temperature normals should produce an anomaly.')
@@ -192,6 +216,7 @@ try {
 } finally {
   delete globalThis.__fieldShiftPowerDaily
   delete globalThis.__fieldShiftPowerNormal
+  delete globalThis.__fieldShiftPowerInput
 }
 checks.push('NASA POWER climatology parsing: accepts its informational 2001–2020 message when the declared range, units, and all monthly values are valid; rejects incomplete normals.')
 
@@ -206,6 +231,8 @@ checks.push('NASA GIBS layer catalog: NDVI product, matrix, explicit date, fallb
 const routes = [
   ['power history', 'server/power-history.mjs', 'handlePowerHistory', 'GET', '/?latitude=91&longitude=0', 400],
   ['power history method', 'server/power-history.mjs', 'handlePowerHistory', 'POST', '/', 405],
+  ['power climate', 'server/power-climate.mjs', 'handlePowerClimate', 'GET', '/?latitude=91&longitude=0', 400],
+  ['power climate method', 'server/power-climate.mjs', 'handlePowerClimate', 'POST', '/', 405],
   ['SoilGrids', 'server/soilgrids.mjs', 'handleSoilGridsContext', 'GET', '/?latitude=91&longitude=0', 400],
   ['SoilGrids method', 'server/soilgrids.mjs', 'handleSoilGridsContext', 'POST', '/', 405],
   ['HLS point', 'server/hls.mjs', 'handleHlsSample', 'GET', '/?latitude=91&longitude=0', 400],
@@ -229,7 +256,71 @@ assert.equal(advisorStatus.status, 200)
 assert.equal(advisorStatus.body.available, Boolean(process.env.OPENAI_API_KEY))
 checks.push('Server API input/method checks: expected 400/405 for invalid or unsupported POWER, SoilGrids, HLS, and NEX requests; advisor status responds without calling OpenAI.')
 
-const defaultGate = await import(pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href)
+const { handlePowerClimate } = await import(`${pathToFileURL(path.join(appRoot, 'server/power-climate.mjs')).href}?mocked-provider-cache-regression`)
+const originalPowerFetch = globalThis.fetch
+const powerUpstreamCalls = []
+const recentDailyFixture = {
+  parameters: { PRECTOTCORR: { units: 'mm/day' }, T2M: { units: 'C' } },
+  properties: { parameter: { PRECTOTCORR: { '20250101': 1 }, T2M: { '20250101': 12 } } },
+}
+const normalFixture = { header: { range: 'January 2001 - December 2020' } }
+globalThis.fetch = async input => {
+  const url = new URL(input)
+  powerUpstreamCalls.push(url)
+  if (url.pathname.includes('/climatology/') && url.searchParams.get('latitude') === '44.5') return new Response('{}', { status: 503 })
+  return new Response(JSON.stringify(url.pathname.includes('/climatology/') ? normalFixture : recentDailyFixture), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+function powerClimateRequest(latitude = 41.3, address = 'power-climate-test') {
+  const now = new Date()
+  const monthEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0))
+  const monthStart = new Date(Date.UTC(monthEnd.getUTCFullYear() - 1, monthEnd.getUTCMonth() + 1, 1))
+  const format = date => `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}`
+  return {
+    req: { method: 'GET', url: `/?latitude=${latitude}&longitude=69.24&start=${format(monthStart)}&end=${format(monthEnd)}`, socket: { remoteAddress: address } },
+    capture: responseCapture(),
+  }
+}
+try {
+  const sharedRequests = Array.from({ length: 24 }, (_, index) => {
+    const { req, capture } = powerClimateRequest(41.3, `shared-climate-${index}`)
+    return handlePowerClimate(req, capture.res).then(() => capture.output)
+  })
+  const sharedResponses = await Promise.all(sharedRequests)
+  assert.ok(sharedResponses.every(item => item.status === 200))
+  assert.equal(powerUpstreamCalls.length, 2, 'Concurrent same-coordinate requests should share the NASA POWER daily and climatology reads.')
+  assert.ok(powerUpstreamCalls.every(url => url.hostname === 'power.larc.nasa.gov'))
+  const forwardedClimate = JSON.parse(sharedResponses[0].body)
+  assert.equal(forwardedClimate.daily.properties.parameter.PRECTOTCORR['20250101'], 1, "The proxy should preserve NASA POWER's daily observations in its cached response envelope.")
+  assert.equal(forwardedClimate.normal.header.range, 'January 2001 - December 2020')
+  const cached = powerClimateRequest(41.3, 'different-client')
+  await handlePowerClimate(cached.req, cached.capture.res)
+  assert.equal(cached.capture.output.status, 200)
+  assert.equal(powerUpstreamCalls.length, 2, 'The server cache should reuse the six-hour climate payload for another client.')
+  assert.match(cached.capture.output.headers['Cache-Control'], /max-age=21600/)
+  assert.equal(cached.capture.output.headers.Vary, 'Accept-Encoding', 'Compressed and identity cache responses must vary by client encoding.')
+  const partial = powerClimateRequest(44.5, 'partial-climate')
+  await handlePowerClimate(partial.req, partial.capture.res)
+  assert.equal(partial.capture.output.status, 200, 'Unavailable optional POWER normals should not hide valid daily observations.')
+  assert.equal(JSON.parse(partial.capture.output.body).normal, null)
+  const callsBeforeCachePressure = powerUpstreamCalls.length
+  for (let index = 0; index < 100; index++) {
+    const request = powerClimateRequest(30 + index / 1_000, `cache-pressure-${index}`)
+    await handlePowerClimate(request.req, request.capture.res)
+    assert.equal(request.capture.output.status, 200)
+  }
+  assert.equal(powerUpstreamCalls.length, callsBeforeCachePressure + 200, 'Each unique cache-pressure coordinate should load daily and normal data once.')
+  const evicted = powerClimateRequest(41.3, 'cache-eviction-check')
+  await handlePowerClimate(evicted.req, evicted.capture.res)
+  assert.equal(evicted.capture.output.status, 200)
+  assert.equal(powerUpstreamCalls.length, callsBeforeCachePressure + 202, 'The bounded 100-entry cache should evict old coordinates and refetch them on demand.')
+} finally {
+  globalThis.fetch = originalPowerFetch
+}
+checks.push('NASA POWER shared proxy: 24 concurrent callers coalesce to two provider reads; daily/normals payloads preserve NASA shape; six-hour cross-client cache, 100-entry eviction, and unavailable optional climatology behavior are verified.')
+
 assert.equal(defaultGate.requestClientKey({ socket: { remoteAddress: 'proxy-address' }, headers: { 'x-forwarded-for': '203.0.113.8' } }), 'proxy-address', 'Forwarded headers must be ignored by default')
 process.env.FIELDSHIFT_TRUSTED_PROXY_HOPS = '1'
 const trustedGate = await import(`${pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href}?trusted-proxy-test=1`)
@@ -281,7 +372,7 @@ assert.equal((await healthResponse('HEAD')).body, '')
 assert.equal((await healthResponse('POST')).status, 405)
 checks.push('Deployment HTTP behavior: /healthz GET/HEAD; HTML revalidation; fingerprinted asset immutable caching; SPA fallback; missing-asset 404; path traversal rejection; static method 405; security headers.')
 
-const routeNames = ['advisor', 'hls-sample', 'hls-field-sample', 'nex-climate-horizon', 'soilgrids-context', 'power-climate-history']
+const routeNames = ['advisor', 'hls-sample', 'hls-field-sample', 'nex-climate-horizon', 'soilgrids-context', 'power-climate-history', 'power-climate']
 const packageManifest = JSON.parse(await fs.readFile(path.join(appRoot, 'package.json'), 'utf8'))
 assert.equal(packageManifest.scripts.preview, 'node --env-file-if-exists=.env server/index.mjs', 'The production preview command should use the Node server that includes API routes.')
 checks.push('Production preview command: pnpm preview launches the Node router and serves the same /api endpoints as pnpm start.')
@@ -292,7 +383,7 @@ for (const name of routeNames) {
   assert.ok(productionRouter.includes(`/api/${name}`), `Production server should dispatch /api/${name}`)
   assert.ok(devRouter.includes(`/api/${name}`), `Vite development server should dispatch /api/${name}`)
 }
-checks.push('API route parity: all six same-origin API routes are registered in both production and Vite development servers.')
+checks.push('API route parity: all seven same-origin API routes are registered in both production and Vite development servers.')
 
 const { createServer: createViteServer } = await import('vite')
 const devServer = await createViteServer({
@@ -314,6 +405,7 @@ try {
     ['/api/nex-climate-horizon?latitude=91&longitude=0', 400],
     ['/api/soilgrids-context?latitude=91&longitude=0', 400],
     ['/api/power-climate-history?latitude=91&longitude=0', 400],
+    ['/api/power-climate?latitude=91&longitude=0', 400],
   ]
   for (const [route, expected] of devRouteChecks) {
     const response = await fetch(new URL(route, origin))
@@ -376,6 +468,8 @@ assert.match(responsiveCss, /body\s*\{\s*min-width:\s*320px;/, 'The layout shoul
 assert.match(responsiveCss, /\.top-actions \.evidence-export\s*\{\s*display:\s*flex;/, 'GeoJSON export should remain available on mobile.')
 assert.match(responsiveCss, /\.side-item[\s\S]*?min-height:\s*54px;/, 'Mobile navigation labels should remain legible within a 54 px minimum target.')
 assert.match(responsiveCss, /\.top-actions \.export-button,[\s\S]*?min-height:\s*44px;/, 'Mobile top actions should meet the 44 px target height.')
+assert.match(responsiveCss, /@media\s*\(max-width:\s*680px\)[\s\S]*?:where\(\.map-chip,\s*\.map-pick-button,\s*\.timeline-step\)\s*\{[^}]*min-height:\s*44px;/, 'Mobile NASA map buttons should use 44 px touch targets.')
+assert.match(responsiveCss, /\.map-timeline-controls\s*\{\s*grid-template-columns:\s*44px\s+minmax\(0,\s*1fr\)\s+44px;/, 'Monthly map step buttons should remain 44 px wide on mobile.')
 assert.match(responsiveCss, /@media\s*\(min-width:\s*1051px\)\s*and\s*\(max-width:\s*1087px\)[\s\S]*?\.workspace-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/, 'The planner and results should collapse before their minimum desktop columns overflow.')
 assert.match(responsiveCss, /@media\s*\(max-width:\s*420px\)[\s\S]*?\.form-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/, 'Small-screen field controls should use one column.')
 assert.match(responsiveCss, /#root\s+\.app-shell\s+:where\([\s\S]*?\.field-hint[\s\S]*?\)\s*\{\s*color:\s*#526557;/, 'Secondary text should use the tested higher-contrast color on light surfaces.')

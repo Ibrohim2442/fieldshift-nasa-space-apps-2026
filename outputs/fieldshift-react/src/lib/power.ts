@@ -90,7 +90,7 @@ function getParameterSeries(response: PowerResponse | null, parameter: string, e
 /** NASA POWER daily data over the previous 12 complete calendar months. */
 export async function fetchPowerClimate(latitude: number, longitude: number, signal?: AbortSignal): Promise<ClimateSnapshot> {
   if (!coordinateIsValid(latitude,longitude)) throw new Error('Enter valid latitude and longitude coordinates.')
-  // Keep nearby farms distinct in the browser cache; do not round to POWER's grid.
+  // Keep nearby farms distinct in the browser and shared server caches.
   const cacheKey = `${latitude.toFixed(6)},${longitude.toFixed(6)}`
   const cached = climateCache.get(cacheKey)
   if (cached && Date.now() - cached.savedAt < cacheTtlMs) {
@@ -104,19 +104,20 @@ export async function fetchPowerClimate(latitude: number, longitude: number, sig
   const formatDate = (date: Date) => `${date.getFullYear()}${String(date.getMonth()+1).padStart(2,'0')}${String(date.getDate()).padStart(2,'0')}`
   const startKey=formatDate(start), endKey=formatDate(end)
   const expectedDays=Math.round((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86_400_000)+1
-  // POWER Daily defaults to Local Solar Time; pin UTC so report dates are unambiguous.
-  const query = new URLSearchParams({ community:'AG', longitude:String(longitude), latitude:String(latitude), format:'JSON', 'time-standard':'UTC' })
-  const parameters = 'PRECTOTCORR,T2M,T2M_MAX,T2M_MIN,RH2M,WS2M,ALLSKY_SFC_SW_DWN,PS,GWETROOT'
-  const dailyUrl = `https://power.larc.nasa.gov/api/temporal/daily/point?parameters=${parameters}&${query}&start=${formatDate(start)}&end=${formatDate(end)}`
-  const normalUrl = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M,GWETROOT&${query}`
-  const [dailyResult, normalResult] = await Promise.all([
-    fetchJsonWithTimeout(dailyUrl,{signal},25_000,'NASA POWER daily data request timed out.'),
-    fetchJsonWithTimeout(normalUrl,{signal},15_000,'NASA POWER climatology request timed out.').catch(()=>null),
-  ])
-  const dailyResponse=dailyResult.response
-  if (!dailyResponse.ok) throw new Error('NASA POWER is temporarily unavailable.')
-  const daily=dailyResult.body as PowerResponse
-  const normalCandidate=normalResult?.response.ok?normalResult.body as PowerResponse:null
+  // POWER Daily defaults to Local Solar Time; the server pins UTC for reproducible report dates.
+  const query = new URLSearchParams({
+    longitude:String(longitude), latitude:String(latitude), start:formatDate(start), end:formatDate(end),
+  })
+  const climateResult = await fetchJsonWithTimeout(`/api/power-climate?${query}`,{signal,cache:'no-store'},30_000,'NASA POWER daily data request timed out.')
+  if (!climateResult.response.ok) {
+    const message = climateResult.body && typeof climateResult.body === 'object' && 'error' in climateResult.body && typeof climateResult.body.error === 'string'
+      ? climateResult.body.error : 'NASA POWER is temporarily unavailable.'
+    throw new Error(message)
+  }
+  const bundle = climateResult.body as { daily?: PowerResponse; normal?: PowerResponse | null }
+  if (!bundle || typeof bundle !== 'object' || !bundle.daily || typeof bundle.daily !== 'object') throw new Error('NASA POWER returned an incomplete climate response.')
+  const daily=bundle.daily
+  const normalCandidate=bundle.normal&&typeof bundle.normal==='object'?bundle.normal:null
   // POWER includes an informational message for its standard 2001–2020
   // climatology response. Validate the declared range, units, and all 12
   // monthly values below instead of treating every message as an error.

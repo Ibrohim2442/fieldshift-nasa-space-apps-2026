@@ -7,6 +7,7 @@ import { handleHlsFieldSample } from './hls-field.mjs'
 import { handleNexClimateHorizon } from './nex.mjs'
 import { handleSoilGridsContext } from './soilgrids.mjs'
 import { handlePowerHistory } from './power-history.mjs'
+import { handlePowerClimate } from './power-climate.mjs'
 import { handleHealthCheck } from './http-policy.mjs'
 import { handleStatic } from './static.mjs'
 
@@ -26,6 +27,7 @@ export function createFieldShiftServer() {
     if (pathname === '/api/nex-climate-horizon') return handleNexClimateHorizon(req, res)
     if (pathname === '/api/soilgrids-context') return handleSoilGridsContext(req, res)
     if (pathname === '/api/power-climate-history') return handlePowerHistory(req, res)
+    if (pathname === '/api/power-climate') return handlePowerClimate(req, res)
     return handleStatic(req, res, pathname, root)
   })
   server.requestTimeout = Number(process.env.FIELDSHIFT_REQUEST_TIMEOUT_MS) || 75_000

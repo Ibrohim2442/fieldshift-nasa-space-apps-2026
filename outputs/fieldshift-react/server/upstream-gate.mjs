@@ -6,10 +6,12 @@ const configured = (value, fallback, maximum) => {
 }
 
 const maxConcurrent = configured(process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY, 32, 128)
+const maxPowerConcurrent = configured(process.env.FIELDSHIFT_POWER_CONCURRENCY, 5, 32)
 const maxQueued = configured(process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT, 2_048, 20_000)
 const maxResponseBytes = configured(process.env.FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES, 2_000_000, 16_000_000)
 const trustedProxyHops = configured(process.env.FIELDSHIFT_TRUSTED_PROXY_HOPS, 0, 8)
 let active = 0
+const activeByHost = new Map()
 const pending = []
 let rateLimitCalls = 0
 
@@ -123,19 +125,36 @@ function start(task) {
   }
   task.cleanup()
   active++
+  activeByHost.set(task.host, (activeByHost.get(task.host) || 0) + 1)
   Promise.resolve()
     .then(() => globalThis.fetch(task.input, task.options))
     .then(response => bufferResponse(response, task.maxResponseBytes, task.signal))
     .then(task.resolve, task.reject)
     .finally(() => {
       active--
+      const hostActive = (activeByHost.get(task.host) || 1) - 1
+      if (hostActive > 0) activeByHost.set(task.host, hostActive)
+      else activeByHost.delete(task.host)
       drain()
     })
 }
 
+function requestHost(input) {
+  const raw = typeof input === 'string' ? input : input?.url
+  try { return new URL(raw).hostname.toLowerCase() } catch { return 'unknown' }
+}
+
+function canStart(task) {
+  if (active >= maxConcurrent) return false
+  const hostLimit = task.host === 'power.larc.nasa.gov' ? Math.min(maxConcurrent, maxPowerConcurrent) : maxConcurrent
+  return (activeByHost.get(task.host) || 0) < hostLimit
+}
+
 function drain() {
   while (active < maxConcurrent && pending.length) {
-    const task = pending.shift()
+    const index = pending.findIndex(canStart)
+    if (index < 0) return
+    const [task] = pending.splice(index, 1)
     if (task) start(task)
   }
 }
@@ -146,11 +165,11 @@ export function guardedFetch(input, options = {}) {
     if (signal?.aborted) return reject(signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'))
     const fetchOptions = { ...options }
     delete fetchOptions.maxResponseBytes
-    const task = { input, options: fetchOptions, signal, maxResponseBytes: configured(options.maxResponseBytes, maxResponseBytes, 16_000_000), resolve, reject, abortListener: null, cleanup() {
+    const task = { input, options: fetchOptions, signal, host: requestHost(input), maxResponseBytes: configured(options.maxResponseBytes, maxResponseBytes, 16_000_000), resolve, reject, abortListener: null, cleanup() {
       if (task.abortListener) signal?.removeEventListener('abort', task.abortListener)
       task.abortListener = null
     } }
-    if (active < maxConcurrent) return start(task)
+    if (canStart(task)) return start(task)
     if (pending.length >= maxQueued) return reject(new UpstreamCapacityError())
     if (signal) {
       task.abortListener = () => {

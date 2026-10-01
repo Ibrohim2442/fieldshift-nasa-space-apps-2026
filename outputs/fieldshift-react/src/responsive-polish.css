@@ -305,6 +305,24 @@ body {
   .salinity-priority span {
     font-size: 10px;
   }
+
+  :where(.map-chip, .map-pick-button, .timeline-step) {
+    min-height: 44px;
+    font-size: 10px;
+  }
+
+  .map-timeline-controls {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 6px;
+  }
+
+  .timeline-step {
+    width: 44px;
+  }
+
+  .map-timeline-controls input {
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 420px) {
