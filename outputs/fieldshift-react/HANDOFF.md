@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v66 (1 October 2026)
+## Latest verified state - v67 (1 October 2026)
+
+- Added a 1051–1087 px one-column breakpoint before the desktop planner/results columns can exceed the width remaining after sidebar and page gutters. The responsive suite now checks this boundary plus the <=420 px single-column field form.
+- `pnpm test:functional` and `pnpm build` passed after the change. `verify_functionality_sources_v67.mjs` confirms all 41 app TypeScript, server/API, route, package, and dependency-lock files match v66 byte for byte; only presentation CSS and its regression assertion changed.
+- The v66 Docker setup and isolated production runtime smoke evidence remain current. The Docker image build itself is unverified because Docker is not installed on this workstation.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v67.zip`, created from v66 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v67.mjs`.
+- Remaining: target-browser layout/keyboard/screen-reader review, Docker image build, and selected-host TLS/proxy/secrets/origin/multi-replica staging checks.
+
+## Previous verified state - v66 (1 October 2026)
 
 - Added a multi-stage Node 24 Dockerfile pinned to pnpm 11.19.0. The final stage installs production dependencies only, copies the built static app and API server, and runs as the unprivileged `node` user. `.dockerignore` allowlists source/build inputs and excludes `.env`, local dependencies, and research files.
 - Docker is unavailable on this workstation, so the Docker image itself is not yet verified. An isolated production-only install passed offline; the production server served `/healthz`, HTML, JS, and CSS with 200 on PORT 4183, and malformed NEX input returned 400 without an upstream call. See `CONTAINER_DEPLOYMENT_VALIDATION_2026-10-01.md`.

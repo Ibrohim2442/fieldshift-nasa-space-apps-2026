@@ -209,6 +209,13 @@ body {
   border: 0;
 }
 
+/* The desktop columns need about 769 px after the sidebar and page gutters. */
+@media (min-width: 1051px) and (max-width: 1087px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Keep the planning controls legible when the desktop layout collapses. */
 @media (max-width: 680px) {
   .side-item,

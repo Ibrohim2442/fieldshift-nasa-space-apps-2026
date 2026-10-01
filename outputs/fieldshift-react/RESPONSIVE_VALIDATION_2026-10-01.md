@@ -1,12 +1,12 @@
 # Responsive readability pass — 1 October 2026
 
-The v65 change is limited to `src/responsive-polish.css`. At widths up to 680 px, the mobile navigation label size increases to 10 px and the page reserves more bottom space for it. Field profile labels, help text, selectors, coordinate inputs, and priority controls become larger, with 44 px minimum heights for the primary form controls. At widths up to 420 px, the form switches to one column.
+The v65–v67 presentation updates are limited to responsive styling and a CSS regression assertion. At widths up to 680 px, the mobile navigation label size increases to 10 px and the page reserves more bottom space for it. Field profile labels, help text, selectors, coordinate inputs, and priority controls become larger, with 44 px minimum heights for the primary form controls. At widths up to 420 px, the form switches to one column. At 1051–1087 px, the planner/results columns collapse before their combined minimum width overflows the space left by the sidebar and gutters.
 
 Validation after the CSS edit:
 
-- `pnpm build`: passed; TypeScript and Vite produced `index-BgtiJPcH.js` and `index--tZcPwIn.css`.
-- `pnpm test:functional`: passed with zero external requests.
-- `pnpm test:load`: passed with fully mocked upstreams; the real-router 1,000-request batches and outage cases remained bounded. See `SERVER_LOAD_VALIDATION_2026-10-01.md`.
-- `node work/fieldshift-pitch-v8-build/verify_ui_only_v65.mjs`: all 43 protected TypeScript, Node server, script, package, and lock files matched the v64 checkpoint byte for byte. No feature implementation, NASA parser, route, scoring rule, or dependency file changed.
+- `pnpm build`: passed after the medium-width adjustment; TypeScript and Vite produced `index-CEUAQKQi.js` and `index-By8co8qM.css`.
+- `pnpm test:functional`: passed with zero external requests and now checks the small- and medium-width layout rules.
+- `pnpm test:load`: passed in v66 with fully mocked upstreams; the real-router 1,000-request batches and outage cases remained bounded. The medium-width edit changes CSS only.
+- `node work/fieldshift-pitch-v8-build/verify_functionality_sources_v67.mjs`: all 41 app, server, API-router, package, and dependency-lock files matched v66 byte for byte. No feature implementation, NASA parser, route, scoring rule, or dependency file changed.
 
-Browser layout and keyboard/screen-reader behavior at 320, 375, 420, 680, and desktop widths still require visual and interaction review in an allowed target browser. A successful build and source comparison do not prove that text never clips or wraps awkwardly.
+Browser layout and keyboard/screen-reader behavior at 320, 375, 420, 680, 1050, 1051, 1087, 1088, and desktop widths still require visual and interaction review in an allowed target browser. A successful build and source comparison do not prove that text never clips or wraps awkwardly.
