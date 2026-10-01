@@ -11,9 +11,9 @@ FieldShift is a React and TypeScript decision-support prototype for exploring cr
 
 ## Checkpoint history
 
-The repository preserves every available saved workspace checkpoint as a chronological commit and a `checkpoint-vN` tag/release. Each release carries the original portable ZIP and a SHA-256 sidecar. [`CHECKPOINT-HISTORY.csv`](CHECKPOINT-HISTORY.csv) records the source archive, its saved UTC timestamp, size, checksum, and tag. Commit author and committer dates use that recorded archive timestamp; they describe when the checkpoint was saved, not the duration of work on it. Release publication dates reflect when the releases were uploaded.
+The repository preserves all 86 recovered source archives as chronological commits and `checkpoint-vN` tags, plus the current import snapshot `checkpoint-v88` created on 2026-10-01. GitHub Releases and original ZIP release assets have not been published yet; the checkpoint commits and tags are available now. [`CHECKPOINT-HISTORY.csv`](CHECKPOINT-HISTORY.csv) records each original source archive, its saved UTC timestamp, size, checksum, and tag. Commit author and committer dates use the recorded archive timestamp; they describe when each checkpoint was saved, not the duration of work on it. The import snapshot uses its actual package-creation time.
 
-There are 86 source archives: v1–v50 and v52–v87. No v51 archive was present, so no v51 commit or release is fabricated. v1–v14 did not have sidecars; their SHA-256 values were computed during this import. Existing sidecars for the other checkpoints were independently matched to their ZIP files.
+There are 86 original source archives: v1–v50 and v52–v87. No v51 archive was present, so no v51 commit or tag is fabricated. v1–v14 did not have sidecars; their SHA-256 values were computed during this import. Existing sidecars for the other checkpoints were independently matched to their ZIP files.
 
 ## Team and submission status
 
@@ -23,4 +23,4 @@ The repository is private while project ownership, the project license, and thir
 
 ---
 
-**Jamoa uchun:** ilova, NASA ma'lumotlari bo'yicha dalillar, taqdimot materiallari va deployment tekshiruvlari yuqoridagi havolalarda. Har bir mavjud checkpoint alohida commit va release sifatida saqlangan; tarix vaqtlari checkpoint ZIP fayllarining asl saqlangan UTC vaqtidan olingan.
+**Jamoa uchun:** ilova, NASA ma'lumotlari bo'yicha dalillar, taqdimot materiallari va deployment tekshiruvlari yuqoridagi havolalarda. Har bir mavjud checkpoint alohida commit va tag sifatida saqlangan; GitHub Release sahifalari va ZIP fayl assetlari hali yuklanmagan. Tarix vaqtlari checkpoint ZIP fayllarining asl saqlangan UTC vaqtidan olingan.
