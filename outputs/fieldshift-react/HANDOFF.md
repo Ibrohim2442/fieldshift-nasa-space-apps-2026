@@ -6,8 +6,9 @@
 ## Latest verified state - v75 (1 October 2026)
 
 - NASA map-layer and rotation-pathway controls now expose their active choice to screen readers with `aria-pressed`; pathway accessible names no longer encode a stale selected/unselected verb. Map switching, pathway selection, and ranking functions are unchanged.
-- `pnpm build` passed, producing `index-CrVLaSIM.js` and `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests. The v74 load and shutdown evidence remains current because no server module or dependency changed.
-- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v75.zip`, with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v75.mjs`.
+- `pnpm build` and `pnpm test:functional` passed; the functional run made zero external requests. Fresh v75 `pnpm test:load` passed: 1,000 same-key production-router requests returned HTTP 200 with one mocked upstream read; the separate production child peaked at 79.8 MiB RSS. `pnpm test:shutdown` passed both graceful-drain and bounded-deadline cases. The exact measurements are recorded in `SERVER_LOAD_VALIDATION_2026-10-01.md` and `validation-results/`.
+- The current preview on port 4177 returned HTTP 200 for `/`, `/healthz`, and its current app/map JavaScript and CSS assets.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v76.zip`, with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v76.mjs`.
 - Remaining: browser keyboard/screen-reader review, Docker image build and real host signal test, and selected-host staging.
 
 ## Previous verified state - v74 (1 October 2026)
