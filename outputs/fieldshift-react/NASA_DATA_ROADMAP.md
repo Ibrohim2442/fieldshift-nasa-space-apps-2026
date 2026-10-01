@@ -1,6 +1,6 @@
 # FieldShift · NASA data research and build roadmap
 
-**Research snapshot:** 30 September 2026  
+**Research snapshot:** 1 October 2026  
 **Product:** React + TypeScript field-planning workspace with a small Node data proxy  
 **Purpose:** Make the NASA Space Apps story scientifically credible, visually clear, and ready for a careful live demonstration.
 
@@ -16,7 +16,9 @@ The official NASA Space Apps 2026 page lists the hackathon on **14–15 November
 
 Until that is confirmed, treat the current FieldShift app and deck as a **research and presentation sandbox**, not as a finished 2026 submission. Safe preparation includes studying NASA datasets and documentation, practicing tools on independent examples, forming a team, and rehearsing a general problem pitch. Do not claim the current app was built during the event or upload it as the competition solution without organizer guidance. Once the full statement/resources are released, map each requirement and required dataset to the current research. At the official start, follow the selected event's rules and document what the team creates during the event. If the organizer says prior solution code cannot be reused, start the event implementation in a clean folder/repository; retain this sandbox only as prior learning material.
 
-Official references: [2026 NASA Space Apps schedule and submission window](https://www.spaceappschallenge.org/2026/) · [2026 Field Shift challenge](https://www.spaceappschallenge.org/2026/challenges/field-shift-adapting-farms-with-nasa-data/) · [official 2026 local-event preparation guidance and full-resource date](https://www.spaceappschallenge.org/2026/local-events/santiago-dominican-republic/).
+The 2026 Participant Terms (updated 7 August) also set a submission licensing/citation gate: original material created for the challenge must be freely available or OSI-licensed; if no specific OSI-compliant license is specified, NASA says it may distribute that original material under Apache 2.0. Non-NASA source code and datasets must be freely/publicly available or OSI-licensed, their license documents identified, and every source cited. The current app tree contains no root `LICENSE` file. Installed metadata also reports `react-leaflet@4.2.1` and `@react-leaflet/core@2.1.0` under `Hippocratic-2.1`, which the current SPDX list does not mark OSI-approved. This is an unresolved submission compatibility risk, not a legal determination; the full package license inventory also remains incomplete because pnpm reported missing package index files. Do not publish or submit until the team confirms pre-event reuse rights, selects/documents its own license, and clears the dependency/data/assets inventory. This licensing review does not resolve whether a particular Local Event permits carrying pre-event solution code into the competition. See [NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md](./NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md).
+
+Official references: [2026 NASA Space Apps schedule and submission window](https://www.spaceappschallenge.org/2026/) · [2026 Field Shift challenge](https://www.spaceappschallenge.org/2026/challenges/field-shift-adapting-farms-with-nasa-data/) · [official 2026 local-event preparation guidance and full-resource date](https://www.spaceappschallenge.org/2026/local-events/santiago-dominican-republic/) · [2026 NASA Space Apps Participant Terms](https://www.spaceappschallenge.org/legal/).
 
 For a fillable, team-facing calendar, rules-confirmation checklist, deliverables gate, and feedback log, see [SPACEAPPS_2026_PREP_CHECKLIST.md](./SPACEAPPS_2026_PREP_CHECKLIST.md). It deliberately separates general preparation from work that belongs inside the official event window.
 

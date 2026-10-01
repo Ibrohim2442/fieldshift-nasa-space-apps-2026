@@ -16,7 +16,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [x] A 1,000-request real-router batch with unique coordinates from one client returned 29 HTTP 200 and 971 HTTP 429 in 93 ms; rejected requests caused no upstream calls. A separate isolated production child, configured to trust one synthetic proxy hop, admitted 1,000 different coordinates from distinct test addresses with HTTP 200 and peak upstream concurrency 32. The synthetic-header case is not a real proxy or edge-policy validation.
 - [x] Static HTTP policy checks confirm health GET/HEAD, HTML revalidation, fingerprinted asset caching, SPA routing, and path protections. Verify these again on the chosen host.
 - [x] Markdown brief and GeoJSON file downloads use a shared browser helper; mocked browser tests verify their content types, filenames, attached links, and delayed object-URL cleanup.
-- [x] Fresh v83 production preview on port 4179 returned HTTP 200 for `/healthz`, `/`, the app bundles `index-BRZRqHcs.js` / `index-OLplkf0t.css`, and map bundles `NasaMap-DfM4_FFa.js` / `map-vendor-SUIWnIc-.js` / `map-vendor-CIGW-MKW.css`; invalid POWER coordinates returned JSON HTTP 400 without provider access. The older 4177 listener remains stale because Windows denied process access to replace it; use port 4179 for the current build.
+- [x] Fresh v83 production preview on port 4179 returned HTTP 200 for `/healthz`, `/`, the app bundles `index-BRZRqHcs.js` / `index-OLplkf0t.css`, and map bundles `NasaMap-DfM4_FFa.js` / `map-vendor-SUIWnIc-.js` / `map-vendor-CIGW-MKW.css`; invalid POWER coordinates returned JSON HTTP 400 without provider access. The older 4177 listener remains stale; Windows denied the process details needed to safely replace it, so use port 4179 for the current build.
 - [x] `pnpm preview` now starts the production Node router, not the static-only Vite preview. A live local run on PORT 4181 served the app, `/healthz`, and advisor status with 200; invalid POWER/HLS inputs returned 400 without external calls.
 - [ ] Start on the host-provided `PORT`; verify the deployed process binds and `GET /healthz` returns `200`.
 - [ ] Set the host's termination allowance above `FIELDSHIFT_SHUTDOWN_GRACE_MS` (default 25 seconds); check real `SIGTERM` delivery and draining in the deployment environment.
@@ -51,3 +51,15 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [ ] Run tests against the selected staging platform and multiple replicas if used.
 - [ ] Confirm secrets, CORS/origin behavior, reverse-proxy client identity, rate limits, logs, and rollback procedure.
 - [ ] Save and independently verify a portable checkpoint of the final release candidate before publishing.
+
+## NASA Space Apps submission materials
+
+These items apply to publishing/submitting this project for Space Apps; they do not change local runtime behavior. NASA's [2026 Participant Terms](https://www.spaceappschallenge.org/legal/) require original challenge content to be freely available or OSI-licensed, non-NASA solution materials to be freely/publicly available or OSI-licensed, applicable licenses to be documented, and every source to be cited.
+
+- [ ] Confirm the selected Local Event permits reuse of this pre-event codebase; current local-event instructions are not universal.
+- [ ] Obtain the copyright owners' license choice and document it in a root `LICENSE`; none is currently present.
+- [ ] Re-run a complete dependency license inventory from a clean frozen install and review all runtime, build, bundled, data, font, icon, and tile materials.
+- [ ] Resolve the reported `react-leaflet` / `@react-leaflet/core` `Hippocratic-2.1` license compatibility risk before submission. Ask the event organizer/licensor or evaluate a different map integration; any migration must retain and regression-check current map features.
+- [ ] Include third-party license notices and source citations in the submitted documentation.
+
+See [NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md](./NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md) for the evidence and scope limits.
