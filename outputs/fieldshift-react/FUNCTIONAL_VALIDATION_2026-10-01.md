@@ -14,6 +14,7 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 - Proxy handling: forwarded addresses are ignored by default; explicitly trusted hops use validated IP addresses.
 - Static deployment policy: `/healthz` GET/HEAD, static GET/HEAD, SPA fallback, missing-asset 404, encoded traversal rejection, method 405, HTML revalidation, fingerprinted asset caching, and baseline security headers.
 - The running local production server on port 4177 returned HTTP 200 for `/healthz` and `/`; both responses referenced the newly built CSS/JS assets.
+- Responsive source contracts confirm 320 px layout support, mobile GeoJSON export and planner navigation, 48 px navigation targets, 44 px top-action targets, reduced-motion and forced-colors handling, and a labeled station CSV input.
 - All `server/*.mjs` modules passed `node --check`; TypeScript and Vite production build passed. Upstream fetch permits remain held until response bodies finish buffering, with a configurable per-body size cap.
 - Mocked load and outage resilience results are in `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 

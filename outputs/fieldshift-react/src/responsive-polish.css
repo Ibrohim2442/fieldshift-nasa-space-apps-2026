@@ -95,12 +95,18 @@ body {
 
   .top-actions .export-button,
   .icon-button {
-    min-height: 40px;
+    min-height: 44px;
   }
 
   .tour-trigger {
-    min-height: 40px;
+    min-height: 44px;
     padding-inline: 8px;
+  }
+
+  .results[id],
+  .climate[id],
+  .orbit-panel[id] {
+    scroll-margin-top: 128px;
   }
 
   .content {
@@ -147,6 +153,7 @@ body {
   .tour-trigger {
     grid-column: span 2;
     min-width: 0;
+    min-height: 44px;
     justify-content: center;
     overflow: hidden;
     white-space: nowrap;
@@ -155,6 +162,7 @@ body {
   .top-actions .export-button,
   .top-actions .icon-button {
     width: 100%;
+    min-height: 44px;
     justify-content: center;
     padding-right: 4px;
     padding-left: 4px;
@@ -163,6 +171,23 @@ body {
   .demo-tour {
     top: 130px;
     max-height: calc(100dvh - 200px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(button, input, select, textarea, a, [tabindex]):focus-visible {
+    outline-color: Highlight;
   }
 }
 

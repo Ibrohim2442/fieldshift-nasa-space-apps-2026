@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v57 (1 October 2026)
+## Latest verified state - v58 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v58.zip` from hash-verified v57. v58 adds responsive accessibility refinements and source-level regression checks; NASA/scoring/export behavior is unchanged.
+- Mobile top actions now have 44 px minimum height; planner/climate/map anchor targets account for the taller sticky mobile header; reduced-motion preferences shorten transitions/animations; forced-colors mode uses the system focus color. GeoJSON stays visible, the planner nav remains active, and station CSV input remains keyboard reachable.
+- `pnpm build`, `pnpm test:functional`, and `pnpm test:load` passed after these changes. Functional tests now check responsive accessibility contracts. The new build emits `index-BL73QZHp.css` and `index-DxrHu2Mo.js`; foreground preview at `http://localhost:4178/` and `/healthz` returns 200.
+- The port 4178 backend answered blank HLS latitude and missing NEX latitude with 400, demonstrating that the updated server source is loaded. Port 4177's earlier process remains untouched; use 4178 for current review.
+- Screenshot/browser accessibility review remains pending under the prior computer-use permission limit. The source-level checks are useful regression evidence but do not prove visual layout at every viewport.
+
+## Previous verified state - v57 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v57.zip` from hash-verified v56. v57 records the current server-preview state and execution-policy limitation; application sources and tests are unchanged from v56.
 - `http://localhost:4177/` and `/healthz` returned HTTP 200 and the root page referenced the current `index-BBf5RCm1.js` and `index-D2nbZyJc.css` assets.

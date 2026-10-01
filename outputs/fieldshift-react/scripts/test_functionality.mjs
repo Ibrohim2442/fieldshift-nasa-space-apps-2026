@@ -244,6 +244,19 @@ try {
 }
 checks.push('HLS field cache: successful no-scene searches are bounded to 500 entries, cached reads reuse results, and LRU eviction triggers a fresh catalog lookup.')
 
+const responsiveCss = await fs.readFile(path.join(appRoot, 'src/responsive-polish.css'), 'utf8')
+const appSource = await fs.readFile(path.join(appRoot, 'src/App.tsx'), 'utf8')
+const stationSource = await fs.readFile(path.join(appRoot, 'src/PowerStationCheck.tsx'), 'utf8')
+assert.match(responsiveCss, /body\s*\{\s*min-width:\s*320px;/, 'The layout should support narrow 320 px viewports.')
+assert.match(responsiveCss, /\.top-actions \.evidence-export\s*\{\s*display:\s*flex;/, 'GeoJSON export should remain available on mobile.')
+assert.match(responsiveCss, /\.side-item[\s\S]*?min-height:\s*48px;/, 'Mobile navigation targets should remain at least 48 px tall.')
+assert.match(responsiveCss, /\.top-actions \.export-button,[\s\S]*?min-height:\s*44px;/, 'Mobile top actions should meet the 44 px target height.')
+assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion preferences should be honored.')
+assert.match(responsiveCss, /forced-colors:\s*active/, 'High-contrast focus outlines should use system colors.')
+assert.match(appSource, /className="side-item active" onClick=\{\(\) => scrollToSection\('top'\)\}/, 'Planner navigation should scroll to the planner.')
+assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"/, 'The station CSV chooser should remain a labeled file input.')
+checks.push('Responsive accessibility contracts: 320 px layout, mobile exports/navigation/touch targets, reduced motion, forced colors, and labeled station CSV input.')
+
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')
 await fs.mkdir(reportDir, { recursive: true })
