@@ -6,7 +6,7 @@
     "statusCounts": {
       "200": 1000
     },
-    "elapsedMs": 375,
+    "elapsedMs": 534,
     "peakMockUpstreamRequests": 32,
     "configuredMaxConcurrent": 32,
     "warmCacheHits": 1000,
@@ -24,7 +24,7 @@
         "502": 694,
         "503": 306
       },
-      "elapsedMs": 976,
+      "elapsedMs": 1020,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -34,7 +34,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 982,
+      "elapsedMs": 1097,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -44,7 +44,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 1067,
+      "elapsedMs": 1071,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -53,7 +53,7 @@
       "statuses": {
         "502": 1000
       },
-      "elapsedMs": 34,
+      "elapsedMs": 63,
       "mockedUpstreamCalls": 2,
       "peakMockUpstreamConcurrency": 32
     }

@@ -3,7 +3,16 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v58 (1 October 2026)
+## Latest verified state - v59 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v59.zip` from hash-verified v58. v59 includes the current responsive polish, stale-live-HLS caveat, responsive and data-freshness regression assertions, and controlled live-service receipt.
+- Low-volume live checks through the foreground production server at port 4178 returned HTTP 200 for NASA POWER history (25 complete years, 2001–2025), SoilGrids WCS, HLS point, HLS field, and NEX. NEX GeoTIFF sizes are below the 2 MB default response cap. Details and limits are in `NASA_LIVE_SMOKE_2026-10-01.md`.
+- The HLS point route returned one paired pixel dated 2026-05-20 (134 days old on the check date). HLS field returned two paired dates (2026-05-25 and 2026-06-10) for a clearly synthetic three-point triangle near the demo pin. These results are archive context, not current crop status or an actual farm sample. The UI now shows the explicit caveat for any live point pixel older than 30 days.
+- `pnpm build`, `pnpm test:functional`, and `pnpm test:load` passed after the HLS caveat and responsive additions; functional checks include a stale-pixel warning regression check. The same current `App.tsx`, responsive stylesheet, and functional/load scripts also built and passed in the existing clean offline-install copy.
+- Current local production preview is available at `http://localhost:4178/`; root and `/healthz` returned 200 and the latest built assets were confirmed. Blank HLS and missing NEX coordinate guards returned 400 with no NASA calls.
+- Remaining: browser visual/accessibility review, direct-browser GIBS and other metadata/export paths, OpenAI advisor with a provisioned secret if desired, selected-host TLS/proxy/secrets checks, and multi-replica capacity. Port 4177 is the older process; use 4178 for current backend review.
+
+## Previous verified state - v58 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v58.zip` from hash-verified v57. v58 adds responsive accessibility refinements and source-level regression checks; NASA/scoring/export behavior is unchanged.
 - Mobile top actions now have 44 px minimum height; planner/climate/map anchor targets account for the taller sticky mobile header; reduced-motion preferences shorten transitions/animations; forced-colors mode uses the system focus color. GeoJSON stays visible, the planner nav remains active, and station CSV input remains keyboard reachable.

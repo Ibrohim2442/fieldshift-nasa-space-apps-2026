@@ -13,8 +13,9 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 - Route parity: all six same-origin API paths are registered in both the production Node server and Vite development server; an ephemeral local Vite server returned the expected status for every route without contacting NASA.
 - Proxy handling: forwarded addresses are ignored by default; explicitly trusted hops use validated IP addresses.
 - Static deployment policy: `/healthz` GET/HEAD, static GET/HEAD, SPA fallback, missing-asset 404, encoded traversal rejection, method 405, HTML revalidation, fingerprinted asset caching, and baseline security headers.
-- The running local production server on port 4177 returned HTTP 200 for `/healthz` and `/`; both responses referenced the newly built CSS/JS assets.
+- The current foreground local production preview on port 4178 returned HTTP 200 for `/healthz` and `/`; the root referenced the newly built JS/CSS assets. The older port 4177 process was not restarted.
 - Responsive source contracts confirm 320 px layout support, mobile GeoJSON export and planner navigation, 48 px navigation targets, 44 px top-action targets, reduced-motion and forced-colors handling, and a labeled station CSV input.
+- Controlled real-service checks for POWER history, SoilGrids, HLS point/field, and NEX are recorded separately in `NASA_LIVE_SMOKE_2026-10-01.md`; those requests are not part of this zero-external-call test suite.
 - All `server/*.mjs` modules passed `node --check`; TypeScript and Vite production build passed. Upstream fetch permits remain held until response bodies finish buffering, with a configurable per-body size cap.
 - Mocked load and outage resilience results are in `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 

@@ -4,7 +4,7 @@
 
 ## Results
 
-- 1,000 distinct NASA POWER history requests: all 1,000 returned HTTP 200 in 375 ms in this rerun; peak mock upstream concurrency was 32, equal to the configured per-process cap.
+- 1,000 distinct NASA POWER history requests: all 1,000 returned HTTP 200 in 534 ms in this rerun; peak mock upstream concurrency was 32, equal to the configured per-process cap.
 - 1,000 simultaneous cold reads for one POWER coordinate: all succeeded and shared exactly one upstream fetch.
 - 1,000 warm-cache reads: all succeeded without additional upstream fetches.
 - Under mocked HTTP 503 upstream failures, each of SoilGrids, HLS point, HLS field, and NASA NEX received 1,000 concurrent synthetic client requests. Every route returned a bounded 502 or 503 response; the global mocked upstream peak stayed at 32 and the queue drained to zero after each batch. NEX's two failed shared raster reads were reused across all requests.

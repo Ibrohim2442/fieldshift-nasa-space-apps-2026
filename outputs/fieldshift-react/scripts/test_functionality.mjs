@@ -254,8 +254,10 @@ assert.match(responsiveCss, /\.top-actions \.export-button,[\s\S]*?min-height:\s
 assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion preferences should be honored.')
 assert.match(responsiveCss, /forced-colors:\s*active/, 'High-contrast focus outlines should use system colors.')
 assert.match(appSource, /className="side-item active" onClick=\{\(\) => scrollToSection\('top'\)\}/, 'Planner navigation should scroll to the planner.')
+assert.match(appSource, /\(props\.hlsStatus==='archive'\|\|hlsAge!==null&&hlsAge>30\)&&<p className="hls-archive-note"/, 'Live HLS pixels older than 30 days should receive the archive caveat.')
+assert.match(appSource, /historical context only, not current crop status/, 'The HLS archive caveat should distinguish old imagery from current crop status.')
 assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"/, 'The station CSV chooser should remain a labeled file input.')
-checks.push('Responsive accessibility contracts: 320 px layout, mobile exports/navigation/touch targets, reduced motion, forced colors, and labeled station CSV input.')
+checks.push('Responsive accessibility and NASA freshness contracts: mobile layout/export/navigation/touch targets, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
 
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')

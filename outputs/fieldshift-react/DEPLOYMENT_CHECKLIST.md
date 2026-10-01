@@ -21,12 +21,13 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 ## Capacity and NASA data
 
 - [x] Mocked overload confirms 32 active upstream bodies maximum, bounded queue behavior, 503 plus `Retry-After: 2`, queue cancellation cleanup, streaming-body permit retention, and rejection of oversized response bodies.
+- [x] Controlled low-volume live smoke through local production routes returned valid responses from NASA POWER history, SoilGrids WCS, HLS point, HLS field, and NEX; see `NASA_LIVE_SMOKE_2026-10-01.md`. No load was sent to these public services.
 - [ ] Choose `FIELDSHIFT_UPSTREAM_CONCURRENCY` and `FIELDSHIFT_UPSTREAM_QUEUE_LIMIT` after provider quota and staging tests; defaults (32 active, 2,048 queued per process) apply separately to every replica.
 - [ ] Tune `FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES` for provider payloads and host memory; default is 2,000,000 bytes per response, max 16,000,000. Body bytes are bounded while each of the configured concurrent permits is held.
 - [ ] Add a platform-wide upstream request budget for multi-replica deployments; the in-process queue and rate-limit maps are not distributed.
 - [ ] Check current NASA and ISRIC endpoint policy, availability, and required attribution before launch. Several browser-side services are called directly by clients and are outside the Node upstream gate.
 - [ ] Do not stress-test public NASA APIs. Use the mocked harness for load and small, controlled live smoke checks only.
-- [ ] Exercise all main demo paths: planner inputs and priorities, NASA POWER daily/history, soil context, HLS point/field sample, NASA GIBS layers, NEX scenario context, NISAR/ECOSTRESS archive metadata, exports, and advisor (if enabled). Confirm unavailable/partial/stale states remain visibly distinct.
+- [ ] Finish remaining browser-facing demo checks: POWER daily inputs, NASA GIBS map/timeline layers, NISAR and ECOSTRESS metadata, regional event context, GeoJSON/brief exports, and advisor behavior if enabled. Confirm unavailable/partial/stale states remain visibly distinct; point/field HLS smoke data remains archive context, not a current crop report.
 
 ## Release gate
 
