@@ -1,5 +1,12 @@
 # Responsive readability and accessibility validation - 1 October 2026
 
+## v74 selection semantics
+
+- Planning priority controls now form a named accessible group and expose each option's pressed state, including the optional measured-salinity choice. Visual classes and click handlers are unchanged.
+- `pnpm build` passed with `index-9cYQaP1r.js` and the existing `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests.
+- The v73 mocked 1,000-request load and shutdown results remain applicable because this update changes only React accessibility attributes.
+- Browser keyboard and screen-reader behavior remains pending visual interaction review in an allowed browser.
+
 ## v73 UI update
 
 - Crop sequences now wrap across lines instead of hiding later phases in narrow pathway cards. All crop steps remain in the original order; ranking, phase selection, and exports use the same data.

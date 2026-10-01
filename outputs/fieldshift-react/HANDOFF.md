@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v73 (1 October 2026)
+## Latest verified state - v74 (1 October 2026)
+
+- Planning priority controls are now grouped under an accessible name and communicate each button's pressed state, including measured salinity. This changes screen-reader semantics only; score calculations and click handlers are unchanged.
+- `pnpm build` passed, producing `index-9cYQaP1r.js` and `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests. The v73 mocked load and shutdown evidence remains current because server code and dependencies did not change.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v74.zip`, with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v74.mjs`.
+- Remaining: browser keyboard/screen-reader review, Docker image build and real host signal test, and selected-host staging.
+
+## Previous verified state - v73 (1 October 2026)
 
 - Crop sequences in rotation pathway cards now wrap instead of clipping later crop phases on narrow cards. The Crop phases slider has a visible associated label, spoken phase count, and link to its existing caveat. Crop ordering, ranking, phase range, NASA evidence, and exports are unchanged.
 - `pnpm build` passed, producing `index-BUvaJ4GC.js` and `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests. A direct comparison against the v72 archive found only two changed runtime source files: `src/App.tsx` and `src/responsive-polish.css`. The v72 mocked load and shutdown evidence remain applicable because server code and dependencies did not change.
