@@ -37,6 +37,17 @@ For a production build, run `pnpm build`, then `pnpm start` to serve the applica
 - Per-network limits use the direct socket address by default. Set `FIELDSHIFT_TRUSTED_PROXY_HOPS` only when the origin is firewalled so all traffic must pass through the stated proxy chain and its edge proxy overwrites/appends a valid `X-Forwarded-For` chain. Never enable it on a directly reachable server; arbitrary forwarded headers are untrusted.
 - The bundled load checks are mocked, single-process tests. Verify HTTPS, proxy identity/rate-limit configuration, secret injection, and multi-replica load in the selected host before launch.
 
+### Docker image
+
+The repository includes a multi-stage `Dockerfile`. It builds with the pinned pnpm version, installs only production dependencies in the runtime image, copies the built app and Node API, and runs as the unprivileged `node` user. The `.dockerignore` allowlists only the source and build inputs, so research documents, local build output, `node_modules`, and `.env` files stay out of the build context.
+
+```sh
+docker build -t fieldshift:local .
+docker run --rm -p 4175:4175 -e PORT=4175 fieldshift:local
+```
+
+Open `http://localhost:4175/healthz` to confirm the container is ready. The image does not include `.env`; configure `OPENAI_API_KEY` and any deployment-specific settings through the host's secret and environment controls. Verify the image build and container startup in the selected deployment environment before release.
+
 ## NASA observations used
 
 - **NASA POWER precipitation freshness:** daily 0.1° IMERG precipitation can include both Late and Final Run values in the recent near-real-time tail. NASA recommends ending precipitation climate-trend analysis about 3.5 months behind near-real-time. FieldShift's prior-12-month display is a recent-condition screening view, not a finalized daily climate trend. Meteorological parameters have a separate MERRA-2/GEOS-IT transition and NASA recommends a 2-month lag for meteorological climate-trend analysis. [NASA POWER data sources and latency guidance](https://power.larc.nasa.gov/docs/methodology/data/sources/)

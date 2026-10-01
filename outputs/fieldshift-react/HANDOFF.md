@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v65 (1 October 2026)
+## Latest verified state - v66 (1 October 2026)
+
+- Added a multi-stage Node 24 Dockerfile pinned to pnpm 11.19.0. The final stage installs production dependencies only, copies the built static app and API server, and runs as the unprivileged `node` user. `.dockerignore` allowlists source/build inputs and excludes `.env`, local dependencies, and research files.
+- Docker is unavailable on this workstation, so the Docker image itself is not yet verified. An isolated production-only install passed offline; the production server served `/healthz`, HTML, JS, and CSS with 200 on PORT 4183, and malformed NEX input returned 400 without an upstream call. See `CONTAINER_DEPLOYMENT_VALIDATION_2026-10-01.md`.
+- The v65 responsive CSS pass remains current: build, functional tests, mocked load tests, and the 43-file v64 functionality-source comparison passed. Browser layout/accessibility review and selected-host staging checks are still open.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v66.zip`, created from v65 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v66.mjs`.
+
+## Previous verified state - v65 (1 October 2026)
 
 - First responsive readability pass: below 680 px, mobile navigation labels and field-profile text are larger, core inputs and segmented priorities get 44 px minimum heights, and the bottom navigation has matching page clearance; below 420 px, field inputs become a single column. This is confined to `src/responsive-polish.css`.
 - Production build, functional checks, and mocked 1,000-request load checks passed. The current bundle is `index-BgtiJPcH.js` with `index--tZcPwIn.css`.

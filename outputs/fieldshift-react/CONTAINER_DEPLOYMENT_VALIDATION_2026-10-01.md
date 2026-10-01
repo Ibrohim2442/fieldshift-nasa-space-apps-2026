@@ -1,0 +1,17 @@
+# Container deployment preparation — 1 October 2026
+
+The app now has a multi-stage Dockerfile and an allowlist `.dockerignore`. The builder uses Node 24 and pnpm 11.19.0 to create `dist`; the runtime stage contains `dist`, the Node API modules, and only production dependencies, and runs as the `node` user. The app binds to `0.0.0.0` and honors the platform-provided `PORT`.
+
+## Runtime-layout smoke check
+
+Docker is not installed on the development workstation (`docker` command is unavailable), so no image build is claimed. The production runtime layout was assembled in an isolated directory and checked independently:
+
+- `pnpm install --prod --frozen-lockfile --offline` succeeded with 18 production packages and skipped development dependencies.
+- `node server/index.mjs` started with `PORT=4183`.
+- `/healthz`, `/`, the generated JavaScript, and both generated CSS assets returned HTTP 200.
+- An incomplete NEX request returned HTTP 400 before any upstream request.
+- The isolated server was stopped after the smoke check. No NASA or OpenAI request was issued.
+
+## Remaining container release check
+
+Run the documented `docker build` and `docker run` commands on a machine with Docker, then confirm `/healthz`, the host-assigned port, non-root runtime, API routing, and server-side secret injection. Run these checks again in the selected hosting platform before release.

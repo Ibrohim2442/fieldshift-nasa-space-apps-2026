@@ -6,6 +6,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 
 - [x] Validation runtime is Node.js 24.19.0 and pnpm 11.19.0; `packageManager` pins pnpm 11.19.0 and Node.js engine minimum remains 22.9.
 - [x] `pnpm install --frozen-lockfile --offline` passed in an isolated clean source copy; repeat installation in the selected deployment image.
+- [x] Production-only frozen lockfile installation passed in an isolated runtime copy; Node production server served `/healthz`, the app, and current JS/CSS with HTTP 200, and its NEX input guard returned 400 without NASA traffic. This validates the files/dependency shape used by the runtime image, not a Docker build.
 - [x] `pnpm build`, `pnpm test:functional`, `pnpm test:load`, and `node --check` for every `server/*.mjs` passed locally; see `FUNCTIONAL_VALIDATION_2026-10-01.md` and `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 - [x] Actual production router served 1,000 concurrent local HTTP requests with HTTP 200 and one coalesced mocked upstream call; detailed limits are recorded in the load report.
 - [x] A second 1,000-request real-router batch used unique coordinates from one client: 29 were admitted and 971 received HTTP 429 within 130 ms; rejected requests caused no upstream calls. This confirms the local per-client limit under burst load, not multi-client deployment capacity.
@@ -14,6 +15,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [x] The current production preview on port 4178 returned HTTP 200 for `/healthz` and `/` and served the latest built asset names; port 4177 remains an older process.
 - [x] `pnpm preview` now starts the production Node router, not the static-only Vite preview. A live local run on PORT 4181 served the app, `/healthz`, and advisor status with 200; invalid POWER/HLS inputs returned 400 without external calls.
 - [ ] Start on the host-provided `PORT`; verify the deployed process binds and `GET /healthz` returns `200`.
+- [ ] Build the checked-in multi-stage Docker image in an environment with Docker; start the container as its non-root user and verify `/healthz` on the host-assigned port. Docker is unavailable on the current workstation, so local image build validation remains open.
 
 ## Secrets and network edge
 
