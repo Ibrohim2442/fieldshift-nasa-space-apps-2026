@@ -286,6 +286,7 @@ checks.push('API route parity: all six same-origin API routes are registered in 
 const { createServer: createViteServer } = await import('vite')
 const devServer = await createViteServer({
   configFile: path.join(appRoot, 'vite.config.ts'),
+  configLoader: 'runner',
   root: appRoot,
   logLevel: 'silent',
   server: { host: '127.0.0.1', port: 0, strictPort: true },

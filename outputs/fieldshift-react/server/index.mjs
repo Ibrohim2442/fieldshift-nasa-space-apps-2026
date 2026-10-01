@@ -39,5 +39,30 @@ const entrypoint = process.argv[1] && path.resolve(process.argv[1]) === fileURLT
 if (entrypoint) {
   const server = createFieldShiftServer()
   const port = Number(process.env.PORT || 4175)
+  const configuredGrace = Number(process.env.FIELDSHIFT_SHUTDOWN_GRACE_MS)
+  const shutdownGraceMs = Number.isSafeInteger(configuredGrace) && configuredGrace > 0
+    ? Math.min(configuredGrace, 120_000)
+    : 25_000
+  let stopping = false
+  const shutdown = signal => {
+    if (stopping) return
+    stopping = true
+    console.log(`FieldShift received ${signal}; draining HTTP requests for up to ${shutdownGraceMs} ms.`)
+    const deadline = setTimeout(() => {
+      console.error('FieldShift shutdown deadline reached; closing remaining HTTP connections.')
+      server.closeAllConnections()
+      process.exit(1)
+    }, shutdownGraceMs)
+    deadline.unref()
+    server.close(error => {
+      clearTimeout(deadline)
+      if (error) {
+        console.error('FieldShift could not close its HTTP listener:', error)
+        process.exitCode = 1
+      }
+    })
+  }
+  process.once('SIGTERM', () => shutdown('SIGTERM'))
+  process.once('SIGINT', () => shutdown('SIGINT'))
   server.listen(port, '0.0.0.0', () => console.log(`FieldShift listening on http://localhost:${port}`))
 }

@@ -13,7 +13,8 @@
     "preview": "node --env-file-if-exists=.env server/index.mjs",
     "start": "node --env-file-if-exists=.env server/index.mjs",
     "test:functional": "node scripts/test_functionality.mjs",
-    "test:load": "node scripts/test_load.mjs"
+    "test:load": "node scripts/test_load.mjs",
+    "test:shutdown": "node scripts/test_shutdown.mjs"
   },
   "dependencies": {
     "geotiff": "^3.0.5",

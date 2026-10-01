@@ -13,13 +13,15 @@ const payload = JSON.stringify({
 
 const state = { active: 0, peakActive: 0, fetchCalls: 0 }
 globalThis.__fieldShiftMockState = state
+const configuredDelay = Number(process.env.FIELDSHIFT_MOCK_FETCH_DELAY_MS)
+const fetchDelayMs = Number.isSafeInteger(configuredDelay) && configuredDelay > 0 ? Math.min(configuredDelay, 5_000) : 100
 globalThis.fetch = async (_url, options = {}) => {
   if (options.signal?.aborted) throw options.signal.reason
   state.active++
   state.fetchCalls++
   state.peakActive = Math.max(state.peakActive, state.active)
   try {
-    await new Promise(resolve => setTimeout(resolve, 100))
+    await new Promise(resolve => setTimeout(resolve, fetchDelayMs))
     if (options.signal?.aborted) throw options.signal.reason
     return new Response(payload, { status: 200, headers: { 'Content-Type': 'application/json' } })
   } finally {
@@ -34,3 +36,11 @@ const sample = () => {
 sample()
 const timer = setInterval(sample, 25)
 timer.unref()
+
+if (process.send) {
+  process.on('message', message => {
+    if (message !== 'simulate-sigterm') return
+    process.emit('SIGTERM')
+    process.send({ type: 'signal-delivered' })
+  })
+}

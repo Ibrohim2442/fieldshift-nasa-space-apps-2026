@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v71 (1 October 2026)
+## Latest verified state - v72 (1 October 2026)
+
+- The production Node entrypoint now handles `SIGTERM` and `SIGINT` by stopping new HTTP connections and allowing accepted requests to finish within a bounded grace period (25 seconds by default; `FIELDSHIFT_SHUTDOWN_GRACE_MS` can configure up to 120 seconds). Expiration closes remaining connections and exits with failure status. Docker declares `STOPSIGNAL SIGTERM`; the host termination allowance must exceed the configured grace.
+- `pnpm test:shutdown` passed with the real server entrypoint and test-only simulated `SIGTERM`: a 400 ms mocked request completed within a two-second grace and exited 0; a 1,000 ms mocked request exceeded a 150 ms grace and exited 1. Both cases rejected new connections after shutdown began. Real OS/container signal delivery remains a staging check.
+- `pnpm test:functional`, `pnpm build`, `pnpm test:load`, and syntax checks passed. The functional harness now uses Vite's `runner` config loader under the restricted workspace. The production JS/CSS asset names remain `index-C9YVk5iI.js` and `index-DozblfuX.css`; all NASA fetches in these tests were mocked. The current isolated 1,000-request server peak was 84,090,880 bytes RSS (80.2 MiB), and all 1,000 same-key HTTP requests returned 200.
+- Updated deployment notes, shutdown evidence, and load report. Checkpoint: `../FieldShift-checkpoint-2026-10-01-v72.zip`, with a per-file manifest and SHA-256 sidecar. Recreate using `../../work/fieldshift-pitch-v8-build/package_checkpoint_v72.mjs`.
+- Remaining release work: target-browser visual/accessibility review, Docker image build and real signal test on a Docker-capable host, and selected-host staging checks.
+
+## Previous verified state - v71 (1 October 2026)
 
 - Extended the mocked load harness to run the production server in its own Node child process while the parent sends 1,000 same-key HTTP requests. All 1,000 returned 200 in 225 ms, shared one mocked upstream read, and the isolated server process peaked at 83,701,760 bytes RSS (79.8 MiB) and 20,714,888 bytes V8 heap (19.7 MiB) with 25 ms sampling. The combined load-test runner reached 296,632,320 bytes RSS because it holds the test clients/results and is not an isolated server or deployment-memory figure.
 - Reran `pnpm test:load`; all handler/router bursts, outage cases, bounded-key checks, queue/cancellation/streaming/body-size checks passed. All external fetches were mocked. See `SERVER_LOAD_VALIDATION_2026-10-01.md` and `validation-results/load-test-2026-10-01.json`.

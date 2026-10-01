@@ -33,6 +33,7 @@ For a production build, run `pnpm build`, then `pnpm start` to serve the applica
 - Serve behind an HTTPS-terminating reverse proxy or hosting platform. Configure its global/IP rate limits, request compression, and health check at `/healthz`. FieldShift sets application security headers and cache policy for hashed assets; the hosting layer should add HSTS only when HTTPS is enforced.
 - `FIELDSHIFT_UPSTREAM_CONCURRENCY` (default 32; max 128) and `FIELDSHIFT_UPSTREAM_QUEUE_LIMIT` (default 2,048; max 20,000) bound each Node process. Queue saturation returns 503 with `Retry-After: 2`; uncached endpoints retain their existing per-network limits. These are process-local controls: multi-replica deployments need a platform-wide upstream budget/rate limit, and can make independent NASA calls from each replica.
 - `FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES` (default 2,000,000; max 16,000,000) bounds each upstream response body while its concurrency permit is held. Oversized bodies are canceled and rejected; this limits simultaneous buffered response memory along with the concurrency setting.
+- On `SIGTERM` or `SIGINT`, the Node server stops accepting new HTTP connections and lets accepted requests finish for up to 25 seconds. `FIELDSHIFT_SHUTDOWN_GRACE_MS` can set a positive grace period up to 120,000 ms. Configure the host or orchestrator termination allowance to exceed this period; after the deadline the process closes remaining connections and exits with failure status.
 - Browser clients still use several public NASA APIs directly (for example imagery, event context, and daily POWER data); this server-side gate covers the Node proxy routes only. Before public high-traffic launch, validate those services' terms/capacity and consider a cache/CDN or same-origin proxy where NASA policies permit. Do not stress-test NASA endpoints.
 - Per-network limits use the direct socket address by default. Set `FIELDSHIFT_TRUSTED_PROXY_HOPS` only when the origin is firewalled so all traffic must pass through the stated proxy chain and its edge proxy overwrites/appends a valid `X-Forwarded-For` chain. Never enable it on a directly reachable server; arbitrary forwarded headers are untrusted.
 - The bundled load checks are mocked, single-process tests. Verify HTTPS, proxy identity/rate-limit configuration, secret injection, and multi-replica load in the selected host before launch.
@@ -43,10 +44,10 @@ The repository includes a multi-stage `Dockerfile`. It builds with the pinned pn
 
 ```sh
 docker build -t fieldshift:local .
-docker run --rm -p 4175:4175 -e PORT=4175 fieldshift:local
+docker run --rm --name fieldshift-local -p 4175:4175 -e PORT=4175 fieldshift:local
 ```
 
-Open `http://localhost:4175/healthz` to confirm the container is ready. The image does not include `.env`; configure `OPENAI_API_KEY` and any deployment-specific settings through the host's secret and environment controls. Verify the image build and container startup in the selected deployment environment before release.
+Open `http://localhost:4175/healthz` to confirm the container is ready. To stop this local container while allowing the default 25-second drain, run `docker stop --time 30 fieldshift-local` in another terminal. The image does not include `.env`; configure `OPENAI_API_KEY` and any deployment-specific settings through the host's secret and environment controls. Verify the image build and container startup in the selected deployment environment before release.
 
 ## NASA observations used
 
