@@ -38,7 +38,10 @@ Include the commands you ran and their results in the pull request. Explain any 
 
 ## Pull requests
 
-- Use a short-lived branch from `develop` for normal work; see [`docs/BRANCHING.md`](docs/BRANCHING.md).
+- Codex performs implementation work on `codex/internal` and keeps internal-only files in `codex-internal/`.
+- For a human-facing change, create `review/<slug>` from `nasa/review` and cherry-pick only product and public-documentation commits. Do not merge `codex/internal` wholesale.
+- For a stable release, create `release/<version>` from `nasa/review` and open a pull request to `main` after verification.
+- Follow [`docs/BRANCHING.md`](docs/BRANCHING.md) for branch roles and promotion rules.
 - Keep a pull request focused and describe the user-visible change and affected data flows.
 - Update the relevant documentation and dated validation evidence when claims or behavior change.
 - Confirm that all maintained project content is in English and that no stale bilingual text or filename remains.
