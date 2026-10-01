@@ -8,6 +8,8 @@ For the live demo order, 75-second pitch, in-app 90-second bilingual judge tour,
 
 For NASA data-access research, freshness findings, privacy constraints, and the prioritized product roadmap, see [NASA_DATA_ROADMAP.md](./NASA_DATA_ROADMAP.md).
 
+For controlled live endpoint checks and their data-age/coordinate limitations, see [NASA_LIVE_SMOKE_2026-10-01.md](./NASA_LIVE_SMOKE_2026-10-01.md).
+
 For the bilingual judge brief and evidence-safe answers, see [FieldShift_Judge_Brief_UZ_EN.md](../FieldShift_Judge_Brief_UZ_EN.md).
 
 ## Run locally
@@ -26,6 +28,7 @@ For a production build, run `pnpm build`, then `pnpm start` to serve the applica
 ## Production deployment
 
 - Use Node.js 22.9 or newer (`--env-file-if-exists` is used by the start script), install with `pnpm install --frozen-lockfile`, then run `pnpm build` and `pnpm start`. The host-provided `PORT` is used; `GET /healthz` returns a non-sensitive readiness response.
+- `packageManager` pins pnpm 11.19.0. The current validation runtime is Node.js 24.19.0 with pnpm 11.19.0; repeat frozen-lockfile installation and checks in the selected host image.
 - Set `OPENAI_API_KEY` and optional `OPENAI_MODEL` through the hosting provider's secret/environment settings. Do not ship `.env` or secrets in the frontend bundle.
 - Serve behind an HTTPS-terminating reverse proxy or hosting platform. Configure its global/IP rate limits, request compression, and health check at `/healthz`. FieldShift sets application security headers and cache policy for hashed assets; the hosting layer should add HSTS only when HTTPS is enforced.
 - `FIELDSHIFT_UPSTREAM_CONCURRENCY` (default 32; max 128) and `FIELDSHIFT_UPSTREAM_QUEUE_LIMIT` (default 2,048; max 20,000) bound each Node process. Queue saturation returns 503 with `Retry-After: 2`; uncached endpoints retain their existing per-network limits. These are process-local controls: multi-replica deployments need a platform-wide upstream budget/rate limit, and can make independent NASA calls from each replica.

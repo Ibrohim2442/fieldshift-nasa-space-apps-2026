@@ -3,7 +3,16 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep all current FieldShift features, complete core behavior and overload resilience, prepare a deployment-ready candidate, then improve responsive UI/UX without changing planner or NASA-evidence behavior. Continue independently while team feedback is unavailable.
 
-## Latest verified state - v59 (1 October 2026)
+## Latest verified state - v60 (1 October 2026)
+
+- Created `../FieldShift-checkpoint-2026-10-01-v60.zip` from hash-verified v59. v60 records the production-router integration load test, runtime pin, and current 4178 production preview.
+- Package metadata now pins `pnpm@11.19.0`; Node engine minimum remains 22.9. Current validation used Node 24.19.0 / pnpm 11.19.0, and frozen offline install passed again.
+- `server/index.mjs` now exports `createFieldShiftServer()` while preserving the direct `pnpm start` entrypoint. The load suite uses that production router on an ephemeral loopback port: 1,000 simultaneous client requests all returned 200, peaked at 128 active requests, and shared one mocked upstream fetch. A separate handler batch still covers 1,000 unique POWER coordinates.
+- Final local checks passed: frozen offline install, production build, functional suite, load suite, and `node --check` for server and test modules. The load report records current timings and limits.
+- The current direct-run production process is serving port 4178; `/`, `/healthz`, and the current JS/CSS assets returned 200/present, while blank HLS and missing NEX coordinates returned 400 without external requests.
+- Previous controlled live results remain documented in `NASA_LIVE_SMOKE_2026-10-01.md`. Visual browser/accessibility review, remaining browser-direct NASA paths, and selected-host deployment checks remain open.
+
+## Previous verified state - v59 (1 October 2026)
 
 - Created `../FieldShift-checkpoint-2026-10-01-v59.zip` from hash-verified v58. v59 includes the current responsive polish, stale-live-HLS caveat, responsive and data-freshness regression assertions, and controlled live-service receipt.
 - Low-volume live checks through the foreground production server at port 4178 returned HTTP 200 for NASA POWER history (25 complete years, 2001–2025), SoilGrids WCS, HLS point, HLS field, and NEX. NEX GeoTIFF sizes are below the 2 MB default response cap. Details and limits are in `NASA_LIVE_SMOKE_2026-10-01.md`.

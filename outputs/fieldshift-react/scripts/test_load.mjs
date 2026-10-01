@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { Agent, request as httpRequest } from 'node:http'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { Readable } from 'node:stream'
 
@@ -10,6 +11,7 @@ const nodeCount = 1_000
 let activeFetches = 0
 let peakFetches = 0
 let fetchCount = 0
+let mockedSuccessDelayMs = 2
 
 const parameters = { PRECTOTCORR: {}, T2M: {} }
 for (let year = 2001; year <= new Date().getUTCFullYear() - 1; year++) {
@@ -31,7 +33,7 @@ globalThis.fetch = async (_url, options = {}) => {
   activeFetches++
   peakFetches = Math.max(peakFetches, activeFetches)
   fetchCount++
-  await new Promise(resolve => setTimeout(resolve, 2))
+  await new Promise(resolve => setTimeout(resolve, mockedSuccessDelayMs))
   activeFetches--
   return new Response(payload, { status: 200, headers: { 'Content-Type': 'application/json' } })
 }
@@ -96,7 +98,59 @@ try {
     return capture.output
   }))
   assert.ok(cachedResults.every(result => result.status === 200), 'Warm-cache requests should bypass upstream rate limits')
-  assert.equal(fetchCount, callsAfterWarm, 'Warm-cache requests must not call the upstream service')
+  const additionalUpstreamRequestsForWarmCacheHits = fetchCount - callsAfterWarm
+  assert.equal(additionalUpstreamRequestsForWarmCacheHits, 0, 'Warm-cache requests must not call the upstream service')
+
+  let integrationServer
+  let httpClientAgent
+  let httpResults
+  let httpPeakConcurrentRequests = 0
+  let httpActiveRequests = 0
+  const previousSuccessDelay = mockedSuccessDelayMs
+  const httpStartedAt = performance.now()
+  try {
+    const serverModule = await import(pathToFileURL(path.join(appRoot, 'server/index.mjs')).href)
+    integrationServer = serverModule.createFieldShiftServer()
+    await new Promise((resolve, reject) => {
+      integrationServer.once('listening', resolve)
+      integrationServer.once('error', reject)
+      integrationServer.listen(0, '127.0.0.1')
+    })
+    const port = integrationServer.address().port
+    assert.ok(port > 0, 'Production test server should bind to an ephemeral nonzero port.')
+    mockedSuccessDelayMs = 100
+    httpClientAgent = new Agent({ keepAlive: true, maxSockets: 128, maxTotalSockets: 128 })
+    integrationServer.on('request', (_request, response) => {
+      httpActiveRequests++
+      httpPeakConcurrentRequests = Math.max(httpPeakConcurrentRequests, httpActiveRequests)
+      response.once('finish', () => { httpActiveRequests-- })
+    })
+    const requestOverHttp = () => new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path: '/api/power-climate-history?latitude=52.125&longitude=-70.25', method: 'GET', agent: httpClientAgent }, response => {
+        const chunks = []
+        response.on('data', chunk => chunks.push(chunk))
+        response.on('end', () => resolve({ status: response.statusCode, body: Buffer.concat(chunks).toString('utf8') }))
+      })
+      request.once('error', reject)
+      request.end()
+    })
+    httpResults = await Promise.all(Array.from({ length: nodeCount }, requestOverHttp))
+  } finally {
+    mockedSuccessDelayMs = previousSuccessDelay
+    httpClientAgent?.destroy()
+    if (integrationServer?.listening) {
+      integrationServer.closeAllConnections()
+      await new Promise(resolve => integrationServer.close(resolve))
+    }
+  }
+  const httpElapsedMs = Math.round(performance.now() - httpStartedAt)
+  const httpStatusCounts = httpResults.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {})
+  assert.ok(httpResults.every(result => result.status === 200), `Expected all ${nodeCount} real HTTP requests to succeed; got ${JSON.stringify(httpStatusCounts)}`)
+  assert.ok(httpPeakConcurrentRequests >= 100, `Expected hundreds of concurrent HTTP requests; saw ${httpPeakConcurrentRequests}`)
+  assert.equal(JSON.parse(httpResults[0].body).available, true, 'HTTP route should return its parsed POWER history body')
+  assert.equal(fetchCount - callsAfterWarm, 1, 'The actual HTTP router should coalesce its 1,000 same-key cold requests to one mocked upstream read')
+  assert.equal(upstreamGateSnapshot().active, 0)
+  assert.equal(upstreamGateSnapshot().queued, 0)
 
   const rateMap = new Map()
   for (let index = 0; index < 10_000; index++) consumeRateLimit(rateMap, `address-${index}`, { limit: 4, windowMs: 600_000, maxKeys: 256 })
@@ -248,8 +302,9 @@ try {
       warmCacheHits: cachedResults.length,
       coalescedSameKeyCacheMisses: duplicateMisses.length,
       upstreamRequestsForCoalescedMisses: afterDuplicateMiss - beforeDuplicateMiss,
-      additionalUpstreamRequestsForWarmCacheHits: fetchCount - callsAfterWarm,
+      additionalUpstreamRequestsForWarmCacheHits,
     },
+    productionHttpIntegration: { simultaneousClientRequests: httpResults.length, statusCounts: httpStatusCounts, peakConcurrentServerRequests: httpPeakConcurrentRequests, elapsedMs: httpElapsedMs, upstreamRequestsForCoalescedBurst: 1, createdServerPort: 'ephemeral; production router factory' },
     proxiedServiceOutageLoad: { perEndpointRequests: nodeCount, allExternalResponsesMockedAs503: true, maxConfiguredUpstreamConcurrency: upstreamGateSnapshot().maxConcurrent, soilGrids: soilGridLoad, hlsPoint: hlsPointLoad, hlsField: hlsFieldLoad, nex: nexLoad },
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
     backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued, streamingResponsesHoldConcurrencyPermitsUntilDrained: true, streamingResponseChecks: streaming.length, streamingAbortReleasesPermit: true, maxResponseBytes: 4, oversizedResponseRejected: true },

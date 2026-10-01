@@ -11,6 +11,7 @@ These checks validate local logic and HTTP behavior. They do not certify visual 
 - NASA GIBS metadata: NDVI product, tile matrix, requested/default dates, and VIIRS layer configuration.
 - API guards: invalid inputs return 400 and unsupported methods return 405 for POWER, SoilGrids, HLS point/field, and NEX routes. Advisor status does not require an OpenAI request.
 - Route parity: all six same-origin API paths are registered in both the production Node server and Vite development server; an ephemeral local Vite server returned the expected status for every route without contacting NASA.
+- The production router factory was instantiated on an ephemeral TCP port and used by the actual HTTP load test; `pnpm start` was separately restarted on port 4178 and served the current assets with `/healthz` 200.
 - Proxy handling: forwarded addresses are ignored by default; explicitly trusted hops use validated IP addresses.
 - Static deployment policy: `/healthz` GET/HEAD, static GET/HEAD, SPA fallback, missing-asset 404, encoded traversal rejection, method 405, HTML revalidation, fingerprinted asset caching, and baseline security headers.
 - The current foreground local production preview on port 4178 returned HTTP 200 for `/healthz` and `/`; the root referenced the newly built JS/CSS assets. The older port 4177 process was not restarted.

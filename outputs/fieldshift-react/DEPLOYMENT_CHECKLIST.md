@@ -4,11 +4,12 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 
 ## Build and runtime
 
-- [ ] Provision Node.js 22.9+ and a supported pnpm runtime.
-- [ ] Run `pnpm install --frozen-lockfile` in a clean deployment environment.
+- [x] Validation runtime is Node.js 24.19.0 and pnpm 11.19.0; `packageManager` pins pnpm 11.19.0 and Node.js engine minimum remains 22.9.
+- [x] `pnpm install --frozen-lockfile --offline` passed in an isolated clean source copy; repeat installation in the selected deployment image.
 - [x] `pnpm build`, `pnpm test:functional`, `pnpm test:load`, and `node --check` for every `server/*.mjs` passed locally; see `FUNCTIONAL_VALIDATION_2026-10-01.md` and `SERVER_LOAD_VALIDATION_2026-10-01.md`.
+- [x] Actual production router served 1,000 concurrent local HTTP requests with HTTP 200 and one coalesced mocked upstream call; detailed limits are recorded in the load report.
 - [x] Static HTTP policy checks confirm health GET/HEAD, HTML revalidation, fingerprinted asset caching, SPA routing, and path protections. Verify these again on the chosen host.
-- [x] The local production server on port 4177 returned HTTP 200 for `/healthz` and `/` and served the latest built asset names.
+- [x] The current production preview on port 4178 returned HTTP 200 for `/healthz` and `/` and served the latest built asset names; port 4177 remains an older process.
 - [ ] Start on the host-provided `PORT`; verify the deployed process binds and `GET /healthz` returns `200`.
 
 ## Secrets and network edge
