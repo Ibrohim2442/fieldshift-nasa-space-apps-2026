@@ -65,6 +65,8 @@ docs/governance/      Event preparation and licensing notes
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`docs/BRANCHING.md`](docs/BRANCHING.md) before changing the project.
 
+Human developers and NASA reviewers can start with the [review guide](docs/review/README.md), which maps the main components, evidence, validation records, and open review gates.
+
 ## NASA evidence and limitations
 
 The [`NASA data roadmap`](docs/data/NASA_DATA_ROADMAP.md), [`data attribution`](docs/data/NASA_DATA_ATTRIBUTION.md), and [`rotation evidence audit`](docs/data/ROTATION_EVIDENCE_AUDIT.md) describe products, sources, spatial and temporal scales, quality checks, and claim boundaries. [`The judge brief`](docs/presentation/JUDGE_BRIEF.md) and [`demo guide`](docs/presentation/DEMO_GUIDE.md) provide English presentation materials.

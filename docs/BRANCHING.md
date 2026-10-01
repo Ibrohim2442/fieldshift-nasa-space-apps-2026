@@ -1,29 +1,25 @@
 # Branching model
 
-Use a small set of named branches so contributors can find active work and understand which code is stable.
+Keep three long-lived branches with distinct audiences. Their working trees may differ by design.
 
-| Branch | Purpose | Typical lifetime |
+| Branch | Purpose | Keep here |
 | --- | --- | --- |
-| `main` | Stable, reviewed project state suitable for a tagged release or demonstration. | Long-lived |
-| `develop` | Integration branch for completed, reviewed work awaiting the next stable update. | Long-lived |
-| `feature/<slug>` | A user-facing feature or bounded product change. | Short-lived |
-| `fix/<slug>` | A defect correction that is not an emergency production patch. | Short-lived |
-| `docs/<slug>` | Documentation, research notes, or presentation updates. | Short-lived |
-| `research/<slug>` | A time-bounded investigation with recorded sources and a clear outcome. | Short-lived |
-| `release/<version>` | Final verification and release notes for a planned version. | Short-lived |
-| `hotfix/<slug>` | An urgent correction based on `main`; merge the correction back into `develop`. | Short-lived |
+| `main` | Stable release for demonstrations and supported use. | The latest tested release, release notes, and runnable application. Merge only after the release checks pass. |
+| `codex/internal` | Codex's implementation workspace. | Active product work plus Codex-only notes and helpers in `codex-internal/`. This branch is not the human review copy. |
+| `nasa/review` | Clean project copy for human developers and NASA reviewers. | English project documentation, source, reproducible checks, and review materials. Do not add Codex-only notes, scratch files, or generated build output. |
 
-## Flow
+Temporary branches such as `review/<slug>`, `release/<version>`, or `hotfix/<slug>` are allowed for a focused pull request and should be deleted after merge. They are not additional long-lived project branches.
 
-1. Start ordinary work from the latest `develop` and create a descriptive short-lived branch.
-2. Open a pull request to `develop`. Review the behavior, evidence, English-language content, tests, and data limitations.
-3. Merge reviewed work into `develop` only after continuous integration passes.
-4. Prepare a `release/<version>` branch when the team is ready to freeze scope. Update release notes and run the complete verification set.
-5. Merge the release into `main`, tag the exact commit, and merge the release back into `develop`.
-6. For a hotfix, branch from `main`, review and test it, then merge it into both `main` and `develop`.
+## Promotion flow
 
-Use pull requests for integration. Do not force-push shared branches, rewrite checkpoint history, or invent dates to make the commit history appear older. A tag identifies an actual reviewed code state; it does not claim that a GitHub Release or deployment exists.
+1. Codex does routine implementation work on `codex/internal`. Keep product changes and Codex-only files in separate commits.
+2. Create `review/<slug>` from `nasa/review`. Cherry-pick only the product and human-facing documentation commits that belong in the review copy. Do not merge `codex/internal` wholesale; it may contain internal-only files.
+3. Open a pull request from `review/<slug>` to `nasa/review`. Review the behavior, sources, limitations, English-language content, and CI results before merging.
+4. When the team is ready to release, update the release notes and checklist on a short-lived `release/<version>` branch based on `nasa/review`. Open a pull request to `main`; merge only after CI and release checks pass.
+5. For an urgent correction, branch from `main`, open a pull request to `main`, then port the relevant product commit to `codex/internal` and `nasa/review` as needed.
+
+Use pull requests for changes to shared branches. Never force-push or rewrite checkpoint history, and never backdate commits to imply work happened earlier. Create a version tag only on the exact reviewed release commit. A tag alone does not mean a deployment or GitHub Release exists.
 
 ## Naming and commit messages
 
-Use lowercase hyphenated slugs such as `feature/hls-field-summary`, `fix/power-timeout`, `docs/data-provenance`, or `research/hls-catalog-coverage`. Write commit subjects in English, start with an imperative verb, and keep each commit focused, for example: `Document HLS field-sample limits`.
+Use lowercase hyphenated slugs such as `review/hls-field-summary`, `release/0.2.0`, or `hotfix/power-timeout`. Write commit subjects in English, start with an imperative verb, and keep each commit focused, for example: `Document HLS field-sample limits`.
