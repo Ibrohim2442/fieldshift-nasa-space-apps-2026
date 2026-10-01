@@ -470,6 +470,7 @@ assert.match(responsiveCss, /\.side-item[\s\S]*?min-height:\s*54px;/, 'Mobile na
 assert.match(responsiveCss, /\.top-actions \.export-button,[\s\S]*?min-height:\s*44px;/, 'Mobile top actions should meet the 44 px target height.')
 assert.match(responsiveCss, /@media\s*\(max-width:\s*680px\)[\s\S]*?:where\(\.map-chip,\s*\.map-pick-button,\s*\.timeline-step\)\s*\{[^}]*min-height:\s*44px;/, 'Mobile NASA map buttons should use 44 px touch targets.')
 assert.match(responsiveCss, /\.map-timeline-controls\s*\{\s*grid-template-columns:\s*44px\s+minmax\(0,\s*1fr\)\s+44px;/, 'Monthly map step buttons should remain 44 px wide on mobile.')
+assert.match(responsiveCss, /\.coord-go\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/, 'The mobile climate-load button should use a 44 px touch target.')
 assert.match(responsiveCss, /@media\s*\(min-width:\s*1051px\)\s*and\s*\(max-width:\s*1087px\)[\s\S]*?\.workspace-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/, 'The planner and results should collapse before their minimum desktop columns overflow.')
 assert.match(responsiveCss, /@media\s*\(max-width:\s*420px\)[\s\S]*?\.form-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/, 'Small-screen field controls should use one column.')
 assert.match(responsiveCss, /#root\s+\.app-shell\s+:where\([\s\S]*?\.field-hint[\s\S]*?\)\s*\{\s*color:\s*#526557;/, 'Secondary text should use the tested higher-contrast color on light surfaces.')
