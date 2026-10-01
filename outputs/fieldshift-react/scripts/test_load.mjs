@@ -104,6 +104,9 @@ try {
   let integrationServer
   let httpClientAgent
   let httpResults
+  let uniqueHttpResults
+  let uniqueHttpElapsedMs = 0
+  let uniqueHttpUpstreamRequests = 0
   let httpPeakConcurrentRequests = 0
   let httpActiveRequests = 0
   const previousSuccessDelay = mockedSuccessDelayMs
@@ -125,8 +128,8 @@ try {
       httpPeakConcurrentRequests = Math.max(httpPeakConcurrentRequests, httpActiveRequests)
       response.once('finish', () => { httpActiveRequests-- })
     })
-    const requestOverHttp = () => new Promise((resolve, reject) => {
-      const request = httpRequest({ hostname: '127.0.0.1', port, path: '/api/power-climate-history?latitude=52.125&longitude=-70.25', method: 'GET', agent: httpClientAgent }, response => {
+    const requestOverHttp = (requestPath) => new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path: requestPath, method: 'GET', agent: httpClientAgent }, response => {
         const chunks = []
         response.on('data', chunk => chunks.push(chunk))
         response.on('end', () => resolve({ status: response.statusCode, body: Buffer.concat(chunks).toString('utf8') }))
@@ -134,7 +137,18 @@ try {
       request.once('error', reject)
       request.end()
     })
-    httpResults = await Promise.all(Array.from({ length: nodeCount }, requestOverHttp))
+    const coalescedPath = '/api/power-climate-history?latitude=52.125&longitude=-70.25'
+    httpResults = await Promise.all(Array.from({ length: nodeCount }, () => requestOverHttp(coalescedPath)))
+    const uniqueHttpFetchesBefore = fetchCount
+    mockedSuccessDelayMs = 2
+    const uniqueHttpStartedAt = performance.now()
+    uniqueHttpResults = await Promise.all(Array.from({ length: nodeCount }, (_, index) => {
+      const latitude = (30 + index * 0.0001).toFixed(4)
+      const longitude = (100 + index * 0.0001).toFixed(4)
+      return requestOverHttp(`/api/power-climate-history?latitude=${latitude}&longitude=${longitude}`)
+    }))
+    uniqueHttpElapsedMs = Math.round(performance.now() - uniqueHttpStartedAt)
+    uniqueHttpUpstreamRequests = fetchCount - uniqueHttpFetchesBefore
   } finally {
     mockedSuccessDelayMs = previousSuccessDelay
     httpClientAgent?.destroy()
@@ -148,7 +162,13 @@ try {
   assert.ok(httpResults.every(result => result.status === 200), `Expected all ${nodeCount} real HTTP requests to succeed; got ${JSON.stringify(httpStatusCounts)}`)
   assert.ok(httpPeakConcurrentRequests >= 100, `Expected hundreds of concurrent HTTP requests; saw ${httpPeakConcurrentRequests}`)
   assert.equal(JSON.parse(httpResults[0].body).available, true, 'HTTP route should return its parsed POWER history body')
-  assert.equal(fetchCount - callsAfterWarm, 1, 'The actual HTTP router should coalesce its 1,000 same-key cold requests to one mocked upstream read')
+  const uniqueHttpStatusCounts = uniqueHttpResults.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {})
+  assert.equal(uniqueHttpResults.length, nodeCount)
+  assert.equal(httpStatusCounts[200], nodeCount)
+  assert.ok(uniqueHttpStatusCounts[200] > 0 && uniqueHttpStatusCounts[200] <= 30, 'One client should receive its bounded allowance of distinct cold reads')
+  assert.equal(uniqueHttpStatusCounts[200] + uniqueHttpStatusCounts[429], nodeCount, `Unique HTTP burst should succeed or be rate limited, got ${JSON.stringify(uniqueHttpStatusCounts)}`)
+  assert.equal(uniqueHttpUpstreamRequests, uniqueHttpStatusCounts[200], 'Rate-limited requests must not reach NASA POWER')
+  assert.equal(fetchCount - callsAfterWarm, 1 + uniqueHttpUpstreamRequests, 'The actual HTTP router should coalesce its 1,000 same-key cold requests to one mocked upstream read')
   assert.equal(upstreamGateSnapshot().active, 0)
   assert.equal(upstreamGateSnapshot().queued, 0)
 
@@ -304,7 +324,15 @@ try {
       upstreamRequestsForCoalescedMisses: afterDuplicateMiss - beforeDuplicateMiss,
       additionalUpstreamRequestsForWarmCacheHits,
     },
-    productionHttpIntegration: { simultaneousClientRequests: httpResults.length, statusCounts: httpStatusCounts, peakConcurrentServerRequests: httpPeakConcurrentRequests, elapsedMs: httpElapsedMs, upstreamRequestsForCoalescedBurst: 1, createdServerPort: 'ephemeral; production router factory' },
+    productionHttpIntegration: {
+      simultaneousClientRequests: httpResults.length,
+      statusCounts: httpStatusCounts,
+      peakConcurrentServerRequests: httpPeakConcurrentRequests,
+      elapsedMs: httpElapsedMs,
+      upstreamRequestsForCoalescedBurst: 1,
+      uniqueCoordinateBurst: { requestsFromOneClient: uniqueHttpResults.length, statusCounts: uniqueHttpStatusCounts, elapsedMs: uniqueHttpElapsedMs, mockedUpstreamRequests: uniqueHttpUpstreamRequests },
+      createdServerPort: 'ephemeral; production router factory',
+    },
     proxiedServiceOutageLoad: { perEndpointRequests: nodeCount, allExternalResponsesMockedAs503: true, maxConfiguredUpstreamConcurrency: upstreamGateSnapshot().maxConcurrent, soilGrids: soilGridLoad, hlsPoint: hlsPointLoad, hlsField: hlsFieldLoad, nex: nexLoad },
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
     backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued, streamingResponsesHoldConcurrencyPermitsUntilDrained: true, streamingResponseChecks: streaming.length, streamingAbortReleasesPermit: true, maxResponseBytes: 4, oversizedResponseRejected: true },

@@ -6,7 +6,7 @@
     "statusCounts": {
       "200": 1000
     },
-    "elapsedMs": 514,
+    "elapsedMs": 484,
     "peakMockUpstreamRequests": 32,
     "configuredMaxConcurrent": 32,
     "warmCacheHits": 1000,
@@ -20,8 +20,17 @@
       "200": 1000
     },
     "peakConcurrentServerRequests": 128,
-    "elapsedMs": 464,
+    "elapsedMs": 697,
     "upstreamRequestsForCoalescedBurst": 1,
+    "uniqueCoordinateBurst": {
+      "requestsFromOneClient": 1000,
+      "statusCounts": {
+        "200": 29,
+        "429": 971
+      },
+      "elapsedMs": 114,
+      "mockedUpstreamRequests": 29
+    },
     "createdServerPort": "ephemeral; production router factory"
   },
   "proxiedServiceOutageLoad": {
@@ -34,7 +43,7 @@
         "502": 694,
         "503": 306
       },
-      "elapsedMs": 881,
+      "elapsedMs": 818,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -44,7 +53,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 897,
+      "elapsedMs": 1019,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -54,7 +63,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 1152,
+      "elapsedMs": 1109,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -63,7 +72,7 @@
       "statuses": {
         "502": 1000
       },
-      "elapsedMs": 49,
+      "elapsedMs": 81,
       "mockedUpstreamCalls": 2,
       "peakMockUpstreamConcurrency": 32
     }

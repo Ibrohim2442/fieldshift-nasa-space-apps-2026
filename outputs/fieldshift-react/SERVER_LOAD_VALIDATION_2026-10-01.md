@@ -4,8 +4,9 @@
 
 ## Results
 
-- 1,000 distinct NASA POWER history requests: all 1,000 returned HTTP 200 in 514 ms in this rerun; peak mock upstream concurrency was 32, equal to the configured per-process cap.
-- 1,000 concurrent requests through the actual production HTTP router: all 1,000 returned HTTP 200 in 464 ms; the loopback server observed 128 active requests at peak, and identical cold-key requests shared one mocked upstream read. This exercises the Node HTTP listener and production route table without NASA traffic.
+- 1,000 distinct NASA POWER history requests through the handler: all 1,000 returned HTTP 200 in 484 ms in this rerun; peak mock upstream concurrency was 32, equal to the configured per-process cap.
+- 1,000 concurrent requests through the actual production HTTP router for one cold coordinate: all 1,000 returned HTTP 200 in 697 ms; the loopback server observed 128 active requests at peak, and the requests shared one mocked upstream read.
+- 1,000 different coordinates through the actual production HTTP router from one loopback client: 29 returned HTTP 200 and 971 returned the expected per-client HTTP 429 in 114 ms. Only the 29 accepted reads reached the mocked upstream. The same client had already used one of its 30 cold-read allowances in the preceding router batch. This checks bounded admission through the real route without bypassing the application's rate limit.
 - 1,000 simultaneous cold reads for one POWER coordinate: all succeeded and shared exactly one upstream fetch.
 - 1,000 warm-cache reads: all succeeded without additional upstream fetches.
 - Under mocked HTTP 503 upstream failures, each of SoilGrids, HLS point, HLS field, and NASA NEX received 1,000 concurrent synthetic client requests. Every route returned a bounded 502 or 503 response; the global mocked upstream peak stayed at 32 and the queue drained to zero after each batch. NEX's two failed shared raster reads were reused across all requests.
@@ -20,4 +21,4 @@ The exact per-endpoint status counts and timings are saved in `validation-result
 
 ## Operational limits
 
-These results validate mocked endpoint behavior and the local production HTTP listener; the 1,000-request router burst reuses one coordinate, while the separate 1,000-unique-coordinate POWER batch exercises independent handler requests. They are not a NASA availability test, browser RAM measurement, or a deployment/multi-replica load test. Concurrency and request limits are per Node process. A multi-replica deployment still needs platform-wide rate limits and staging tests. Public NASA services must not be stress-tested.
+These results validate mocked endpoint behavior and the local production HTTP listener. The successful 1,000-unique-coordinate POWER batch uses separate synthetic client identities at the handler; the real-router unique-coordinate batch uses one client identity and therefore includes expected 429 responses. They are not a NASA availability test, browser RAM measurement, or a deployment/multi-replica load test. Concurrency and request limits are per Node process. A multi-replica deployment still needs platform-wide rate limits and staging tests. Public NASA services must not be stress-tested.

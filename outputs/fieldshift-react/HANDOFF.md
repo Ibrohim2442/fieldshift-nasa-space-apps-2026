@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v63 (1 October 2026)
+## Latest verified state - v64 (1 October 2026)
+
+- Added a 1,000-distinct-coordinate burst through the actual production HTTP router. From one loopback client, 29 requests returned 200 and 971 returned the expected 429 in 114 ms; only 29 mocked upstream calls ran. The same client had spent one of its 30 cold-read allowances in the preceding 1,000-request same-key burst. The application's limit and all NASA paths are unchanged.
+- `pnpm test:load` passed again with no external requests. The separate 1,000-unique-client handler batch returned all 200 at peak upstream concurrency 32; the real-router 1,000 same-key batch returned all 200 at 128 peak active server requests. The JSON report and capacity/deployment notes now distinguish these cases.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v64.zip`, created from the verified v63 archive with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v64.mjs`.
+- Remaining release gates: target-browser visual/accessibility and real-download review, optional live advisor with a configured server key, selected-host HTTPS/proxy/secrets/origin checks, multi-replica capacity, and staging deployment. The saved computer-use permission still prevents browser screenshot review in this task.
+
+## Previous verified state - v63 (1 October 2026)
 
 - The pnpm preview command now launches the production Node server so the preview includes every /api route. A live run on PORT 4181 served /, /healthz, and advisor status with HTTP 200; invalid POWER/HLS coordinates returned 400 without NASA calls.
 - The optional OPENAI_MODEL default gpt-6-luna is documented for the Responses API and structured outputs. Its API key is unconfigured here, so live AI behavior remains untested; confirm key access and billing in staging.
