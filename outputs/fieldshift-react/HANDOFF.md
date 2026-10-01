@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v69 (1 October 2026)
+## Latest verified state - v70 (1 October 2026)
+
+- CSS readability pass darkens secondary labels/captions on the light surfaces and raises selected fine print to 10 px. The tested `#526557` text color measures 6.25:1 on white and at least 5.45:1 on the light surfaces sampled. Error/success status colors are preserved; this is a selector-level color pass, not a rendered-page WCAG certification.
+- Responsive regression checks, `pnpm test:functional`, and `pnpm build` passed. The production bundle is `index-C9YVk5iI.js` and `index-DozblfuX.css`; current protected app/server/dependency sources still match v66.
+- `pnpm audit --prod` returned “No known vulnerabilities found.” Earlier 1,000-request mocked load results remain current because this update changes only CSS/tests/docs.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v70.zip`, created from v69 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v70.mjs`.
+- Remaining release work: target-browser visual/accessibility review, Docker image build, and selected-host staging checks.
+
+## Previous verified state - v69 (1 October 2026)
 
 - Added a bounded Docker `HEALTHCHECK` for the existing `/healthz` endpoint. The functional suite asserts the healthcheck config, runtime user, production-only install, API entrypoint, and `.dockerignore` exclusions; `pnpm test:functional` passed with zero external calls. The same Node probe returned success against the current production server.
 - v68's build and 1,000-request mocked load rerun remain current; the healthcheck change touches only container configuration and regression assertions. The production-only dependency smoke still confirms the runtime layout, while Docker itself remains unavailable locally.

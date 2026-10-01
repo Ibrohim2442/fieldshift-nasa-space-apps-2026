@@ -243,6 +243,8 @@ body {
   }
 
   .field-hint,
+  .step-label span,
+  .data-tag,
   .soil-help,
   .priority-help,
   .horizon-help,
@@ -302,4 +304,125 @@ body {
   .form-field.full {
     grid-column: auto;
   }
+}
+
+/* Bring small secondary copy up to readable contrast on the light surfaces. */
+#root .app-shell :where(
+  .crumb,
+  .crumb span,
+  .season,
+  .side-label,
+  .side-item:not(.active),
+  .section-title p,
+  .results-title p,
+  .welcome p,
+  .field-hint,
+  .range-labels,
+  .soil-help,
+  .priority-help,
+  .horizon-help,
+  .optional-pill,
+  .result-count,
+  .result-count span,
+  .climate-loc span:not(.location-icon),
+  .climate-context-row > span:not(.anomaly),
+  .chart-label,
+  .chart-label > span,
+  .climate-reference-note,
+  .climate-mini-metrics small,
+  .climate-history-message,
+  .history-chart-label span,
+  .history-caveat,
+  .history-source,
+  .weather-stats > div > span,
+  .map-attribution,
+  .map-timeline-ends,
+  .orbit-disclaimer,
+  .signal-takeaway > span:last-child,
+  .soilgrid-status,
+  .soilgrid-head > div > span,
+  .soilgrid-metrics i,
+  .soilgrid-foot > span,
+  .station-check-copy,
+  .station-check-head > div:nth-child(2) > span,
+  .station-caveat,
+  .station-state:not(.error):not(.success),
+  .station-filename,
+  .station-metric > div span,
+  .icasa-export-heading > div > span,
+  .icasa-export-controls label,
+  .icasa-caveat,
+  .hls-field-heading > div > span,
+  .hls-field-metrics small,
+  .hls-field-metrics i,
+  .hls-field-card > small,
+  .hls-site-details summary,
+  .hls-site-details summary span:last-child,
+  .hls-site-details th,
+  .hls-site-details td,
+  .hls-site-details thead th,
+  .hls-site-details > details > small,
+  .nisar-caveat,
+  .nisar-granule,
+  .score-label,
+  .advisor small,
+  .advisor-heading span,
+  .advisor-tag,
+  .source-foot,
+  .footer
+) {
+  color: #526557;
+}
+
+#root .app-shell :where(
+  .field-hint,
+  .range-labels,
+  .soil-help,
+  .priority-help,
+  .horizon-help,
+  .optional-pill,
+  .result-count,
+  .climate-context-row > span:not(.anomaly),
+  .chart-label,
+  .chart-label > span,
+  .climate-mini-metrics small,
+  .history-chart-label span,
+  .weather-stats > div > span,
+  .map-attribution,
+  .map-timeline-ends,
+  .soilgrid-status,
+  .soilgrid-metrics i,
+  .soilgrid-foot > span,
+  .station-check-copy,
+  .station-check-head > div:nth-child(2) > span,
+  .station-caveat,
+  .station-state,
+  .station-filename,
+  .station-metric > div span,
+  .icasa-export-heading > div > span,
+  .icasa-export-controls label,
+  .icasa-caveat,
+  .hls-field-heading > div > span,
+  .hls-field-metrics small,
+  .hls-field-metrics i,
+  .hls-field-card > small,
+  .hls-site-details summary,
+  .hls-site-details th,
+  .hls-site-details td,
+  .hls-site-details thead th,
+  .hls-site-details > details > small,
+  .nisar-caveat,
+  .nisar-granule,
+  .score-label,
+  .advisor small,
+  .source-foot,
+  .footer
+) {
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+#root .app-shell .unit-input input::placeholder {
+  color: #526557;
+  font-size: 11px;
 }

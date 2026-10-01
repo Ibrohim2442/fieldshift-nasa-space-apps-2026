@@ -366,6 +366,9 @@ assert.match(responsiveCss, /\.side-item[\s\S]*?min-height:\s*54px;/, 'Mobile na
 assert.match(responsiveCss, /\.top-actions \.export-button,[\s\S]*?min-height:\s*44px;/, 'Mobile top actions should meet the 44 px target height.')
 assert.match(responsiveCss, /@media\s*\(min-width:\s*1051px\)\s*and\s*\(max-width:\s*1087px\)[\s\S]*?\.workspace-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/, 'The planner and results should collapse before their minimum desktop columns overflow.')
 assert.match(responsiveCss, /@media\s*\(max-width:\s*420px\)[\s\S]*?\.form-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/, 'Small-screen field controls should use one column.')
+assert.match(responsiveCss, /#root\s+\.app-shell\s+:where\([\s\S]*?\.field-hint[\s\S]*?\)\s*\{\s*color:\s*#526557;/, 'Secondary text should use the tested higher-contrast color on light surfaces.')
+assert.match(responsiveCss, /#root\s+\.app-shell\s+:where\([\s\S]*?\.field-hint[\s\S]*?\)\s*\{\s*font-size:\s*10px;/, 'Compact secondary copy should remain at least 10 px.')
+assert.match(responsiveCss, /\.station-state:not\(\.error\):not\(\.success\)/, 'Readability overrides should preserve semantic error and success colors.')
 assert.match(dockerfile, /FROM node:24-alpine AS pnpm-base[\s\S]*FROM pnpm-base AS build/, 'The container should have a production build stage on supported Node.')
 assert.match(dockerfile, /pnpm install --prod --frozen-lockfile/, 'The runtime dependency stage should use the frozen production dependency graph.')
 assert.match(dockerfile, /COPY --from=build --chown=node:node \/app\/server \.\/server/, 'The runtime image should include the same-origin API server.')
@@ -381,7 +384,7 @@ assert.match(appSource, /className="side-item active" onClick=\{\(\) => scrollTo
 assert.match(appSource, /\(props\.hlsStatus==='archive'\|\|hlsAge!==null&&hlsAge>30\)&&<p className="hls-archive-note"/, 'Live HLS pixels older than 30 days should receive the archive caveat.')
 assert.match(appSource, /historical context only, not current crop status/, 'The HLS archive caveat should distinguish old imagery from current crop status.')
 assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"/, 'The station CSV chooser should remain a labeled file input.')
-checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, touch targets, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
+checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, higher-contrast secondary text with error/success colors preserved, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
 
 const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'validation-results')
