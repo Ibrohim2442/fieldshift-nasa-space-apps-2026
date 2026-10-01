@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { spawn } from 'node:child_process'
 import { Agent, request as httpRequest } from 'node:http'
+import { createServer as createPortServer } from 'node:net'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { Readable } from 'node:stream'
 
@@ -12,6 +14,31 @@ let activeFetches = 0
 let peakFetches = 0
 let fetchCount = 0
 let mockedSuccessDelayMs = 2
+let memorySampler
+let memoryStart
+let memoryPhase = 'setup'
+const memoryPeak = { rss: 0, heapUsed: 0, external: 0, arrayBuffers: 0 }
+const memoryPhasePeaks = {}
+
+function sampleProcessMemory() {
+  const current = process.memoryUsage()
+  if (!memoryStart) memoryStart = current
+  memoryPeak.rss = Math.max(memoryPeak.rss, current.rss)
+  memoryPeak.heapUsed = Math.max(memoryPeak.heapUsed, current.heapUsed)
+  memoryPeak.external = Math.max(memoryPeak.external, current.external)
+  memoryPeak.arrayBuffers = Math.max(memoryPeak.arrayBuffers, current.arrayBuffers)
+  const phase = memoryPhasePeaks[memoryPhase] ??= { rss: 0, heapUsed: 0, external: 0, arrayBuffers: 0 }
+  phase.rss = Math.max(phase.rss, current.rss)
+  phase.heapUsed = Math.max(phase.heapUsed, current.heapUsed)
+  phase.external = Math.max(phase.external, current.external)
+  phase.arrayBuffers = Math.max(phase.arrayBuffers, current.arrayBuffers)
+  return current
+}
+
+function setMemoryPhase(name) {
+  memoryPhase = name
+  sampleProcessMemory()
+}
 
 const parameters = { PRECTOTCORR: {}, T2M: {} }
 for (let year = 2001; year <= new Date().getUTCFullYear() - 1; year++) {
@@ -55,10 +82,123 @@ function responseCapture() {
   }
 }
 
+async function isolatedProductionServerBurst() {
+  const portProbe = createPortServer()
+  await new Promise((resolve, reject) => {
+    portProbe.once('error', reject)
+    portProbe.listen(0, '127.0.0.1', resolve)
+  })
+  const port = portProbe.address().port
+  await new Promise(resolve => portProbe.close(resolve))
+
+  const child = spawn(process.execPath, [
+    '--import', pathToFileURL(path.join(scriptDir, 'mock_power_preload.mjs')).href,
+    path.join(appRoot, 'server/index.mjs'),
+  ], {
+    cwd: appRoot,
+    env: { ...process.env, PORT: String(port) },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  const childExit = new Promise(resolve => {
+    child.once('exit', (code, signal) => resolve({ code, signal }))
+    child.once('error', error => resolve({ error }))
+  })
+  const samples = []
+  let stdoutBuffer = ''
+  let stderr = ''
+  let serverReadyResolve
+  let serverReadyReject
+  const serverReady = new Promise((resolve, reject) => {
+    serverReadyResolve = resolve
+    serverReadyReject = reject
+  })
+  child.stdout.setEncoding('utf8')
+  child.stderr.setEncoding('utf8')
+  child.stdout.on('data', chunk => {
+    stdoutBuffer += chunk
+    const lines = stdoutBuffer.split(/\r?\n/)
+    stdoutBuffer = lines.pop() || ''
+    for (const line of lines) {
+      if (line.startsWith('__FIELDSHIFT_MEMORY__')) {
+        try { samples.push(JSON.parse(line.slice('__FIELDSHIFT_MEMORY__'.length))) } catch {}
+      } else if (line.includes(`:${port}`)) serverReadyResolve()
+    }
+  })
+  child.stderr.on('data', chunk => { stderr += chunk })
+  child.once('error', serverReadyReject)
+  child.once('exit', code => serverReadyReject(new Error(`Isolated production server exited before readiness (${code}): ${stderr}`)))
+  const readyTimeout = setTimeout(() => serverReadyReject(new Error(`Isolated production server did not start: ${stderr}`)), 5_000)
+  readyTimeout.unref()
+
+  const clientAgent = new Agent({ keepAlive: true, maxSockets: 128, maxTotalSockets: 128 })
+  try {
+    await serverReady
+    clearTimeout(readyTimeout)
+    const requestPath = '/api/power-climate-history?latitude=52.125&longitude=-70.25'
+    const requestOverHttp = () => new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path: requestPath, method: 'GET', agent: clientAgent }, response => {
+        response.resume()
+        response.once('end', () => resolve(response.statusCode))
+      })
+      request.once('error', reject)
+      request.end()
+    })
+    const started = performance.now()
+    const statuses = await Promise.all(Array.from({ length: nodeCount }, requestOverHttp))
+    const elapsedMs = Math.round(performance.now() - started)
+    await new Promise(resolve => setTimeout(resolve, 30))
+    const peak = samples.reduce((result, sample) => ({
+      rss: Math.max(result.rss, sample.rss),
+      heapUsed: Math.max(result.heapUsed, sample.heapUsed),
+      external: Math.max(result.external, sample.external),
+      arrayBuffers: Math.max(result.arrayBuffers, sample.arrayBuffers),
+    }), { rss: 0, heapUsed: 0, external: 0, arrayBuffers: 0 })
+    const initial = samples[0] || { rss: 0, heapUsed: 0, external: 0, arrayBuffers: 0 }
+    const final = samples.at(-1) || initial
+    const statusCounts = statuses.reduce((counts, status) => (counts[status] = (counts[status] || 0) + 1, counts), {})
+    const fetchCalls = final.fetchCalls || 0
+    const peakActiveUpstreamFetches = Math.max(0, ...samples.map(sample => sample.peakActive || 0))
+    const childStatus = await Promise.race([
+      childExit,
+      new Promise(resolve => setTimeout(() => resolve(null), 0)),
+    ])
+    assert.equal(childStatus, null, `Isolated production server should still be running after its request burst: ${JSON.stringify(childStatus)}`)
+    assert.ok(statuses.every(status => status === 200), `Isolated production server should return 200 for all requests; got ${JSON.stringify(statusCounts)}`)
+    assert.equal(fetchCalls, 1, 'Isolated production server should coalesce one thousand same-key requests into one upstream read')
+    assert.ok(samples.length >= 2, 'Isolated production server should emit repeated memory samples')
+    return {
+      requests: statuses.length,
+      statusCounts,
+      elapsedMs,
+      mockedUpstreamRequests: fetchCalls,
+      peakActiveUpstreamFetches,
+      memoryScope: 'isolated production server child process; 1,000 HTTP clients run in the parent; upstream fetch is mocked',
+      memoryBytes: {
+        start: { rss: initial.rss, heapUsed: initial.heapUsed, external: initial.external, arrayBuffers: initial.arrayBuffers },
+        peak,
+        end: { rss: final.rss, heapUsed: final.heapUsed, external: final.external, arrayBuffers: final.arrayBuffers },
+        peakRssGrowth: Math.max(0, peak.rss - initial.rss),
+        peakHeapGrowth: Math.max(0, peak.heapUsed - initial.heapUsed),
+        sampleIntervalMs: 25,
+        sampleCount: samples.length,
+      },
+    }
+  } finally {
+    clearTimeout(readyTimeout)
+    clientAgent.destroy()
+    if (child.exitCode === null && child.signalCode === null) child.kill()
+    await childExit
+  }
+}
+
 try {
   const { handlePowerHistory } = await import(pathToFileURL(path.join(appRoot, 'server/power-history.mjs')).href)
   const { consumeRateLimit, upstreamGateSnapshot } = await import(pathToFileURL(path.join(appRoot, 'server/upstream-gate.mjs')).href)
+  sampleProcessMemory()
+  memorySampler = setInterval(sampleProcessMemory, 25)
+  memorySampler.unref()
 
+  setMemoryPhase('1,000 distinct POWER handler requests')
   const startedAt = performance.now()
   const results = await Promise.all(Array.from({ length: nodeCount }, async (_, index) => {
     const latitude = -70 + index * 0.0001
@@ -77,7 +217,9 @@ try {
   assert.ok(peakFetches <= upstreamGateSnapshot().maxConcurrent, `Peak ${peakFetches} exceeded configured upstream limit`)
   assert.equal(upstreamGateSnapshot().active, 0)
   assert.equal(upstreamGateSnapshot().queued, 0)
+  const isolatedServerMemory = await isolatedProductionServerBurst()
 
+  setMemoryPhase('1,000 same-key POWER handler misses')
   const beforeDuplicateMiss = fetchCount
   const duplicateMisses = await Promise.all(Array.from({ length: nodeCount }, async (_, index) => {
     const capture = responseCapture()
@@ -88,6 +230,7 @@ try {
   assert.equal(fetchCount - beforeDuplicateMiss, 1, 'Concurrent same-key cache misses must produce one upstream call')
   const afterDuplicateMiss = fetchCount
 
+  setMemoryPhase('1,000 warm-cache handler hits')
   const warm = responseCapture()
   await handlePowerHistory({ method: 'GET', url: '/?latitude=41.4&longitude=69.34', socket: { remoteAddress: 'cache-warm' } }, warm.res)
   assert.equal(warm.output.status, 200)
@@ -111,6 +254,7 @@ try {
   let httpActiveRequests = 0
   const previousSuccessDelay = mockedSuccessDelayMs
   const httpStartedAt = performance.now()
+  setMemoryPhase('production HTTP router: same-key and unique-coordinate bursts')
   try {
     const serverModule = await import(pathToFileURL(path.join(appRoot, 'server/index.mjs')).href)
     integrationServer = serverModule.createFieldShiftServer()
@@ -172,10 +316,12 @@ try {
   assert.equal(upstreamGateSnapshot().active, 0)
   assert.equal(upstreamGateSnapshot().queued, 0)
 
+  setMemoryPhase('10,000 bounded rate-limit key inserts')
   const rateMap = new Map()
   for (let index = 0; index < 10_000; index++) consumeRateLimit(rateMap, `address-${index}`, { limit: 4, windowMs: 600_000, maxKeys: 256 })
   assert.ok(rateMap.size <= 256, 'Rate-limit address storage must remain bounded')
 
+  setMemoryPhase('1,000-request mocked service-outage batches')
   const { handleSoilGridsContext } = await import(pathToFileURL(path.join(appRoot, 'server/soilgrids.mjs')).href)
   const { handleHlsSample } = await import(pathToFileURL(path.join(appRoot, 'server/hls.mjs')).href)
   const { handleHlsFieldSample } = await import(pathToFileURL(path.join(appRoot, 'server/hls-field.mjs')).href)
@@ -238,6 +384,7 @@ try {
     return { method: 'GET', url: `/?latitude=${latitude}&longitude=${longitude}`, socket: { remoteAddress: `nex-client-${index}` } }
   }, [502, 503])
 
+  setMemoryPhase('bounded queue, streaming, cancellation, and body-size checks')
   process.env.FIELDSHIFT_UPSTREAM_CONCURRENCY = '2'
   process.env.FIELDSHIFT_UPSTREAM_QUEUE_LIMIT = '3'
   process.env.FIELDSHIFT_UPSTREAM_MAX_RESPONSE_BYTES = '4'
@@ -310,9 +457,21 @@ try {
   await assert.rejects(isolatedGate.guardedFetch('https://mock.invalid/too-large'), error => error.code === 'FIELDSHIFT_UPSTREAM_RESPONSE_TOO_LARGE')
   assert.deepEqual(isolatedGate.upstreamGateSnapshot(), { active: 0, queued: 0, maxConcurrent: 2, maxQueued: 3 }, 'Oversized bodies must release their gate slot')
 
+  const memoryEnd = sampleProcessMemory()
+  clearInterval(memorySampler)
   const report = {
     date: '2026-10-01',
     upstream: 'fully mocked; no NASA/OpenAI requests were made',
+    processMemory: {
+      scope: 'Node load-test process containing the production router, synthetic clients, and mocked upstreams; not a browser or isolated deployment container measurement',
+      samplingIntervalMs: 25,
+      startBytes: { rss: memoryStart.rss, heapUsed: memoryStart.heapUsed, external: memoryStart.external, arrayBuffers: memoryStart.arrayBuffers },
+      peakBytes: { ...memoryPeak },
+      phasePeakBytes: memoryPhasePeaks,
+      endBytes: { rss: memoryEnd.rss, heapUsed: memoryEnd.heapUsed, external: memoryEnd.external, arrayBuffers: memoryEnd.arrayBuffers },
+      peakRssGrowthBytes: Math.max(0, memoryPeak.rss - memoryStart.rss),
+      peakHeapGrowthBytes: Math.max(0, memoryPeak.heapUsed - memoryStart.heapUsed),
+    },
     powerHistory: {
       concurrentUniqueRequests: nodeCount,
       statusCounts: results.reduce((counts, result) => (counts[result.status] = (counts[result.status] || 0) + 1, counts), {}),
@@ -332,6 +491,7 @@ try {
       upstreamRequestsForCoalescedBurst: 1,
       uniqueCoordinateBurst: { requestsFromOneClient: uniqueHttpResults.length, statusCounts: uniqueHttpStatusCounts, elapsedMs: uniqueHttpElapsedMs, mockedUpstreamRequests: uniqueHttpUpstreamRequests },
       createdServerPort: 'ephemeral; production router factory',
+      isolatedServerProcessMemory: isolatedServerMemory,
     },
     proxiedServiceOutageLoad: { perEndpointRequests: nodeCount, allExternalResponsesMockedAs503: true, maxConfiguredUpstreamConcurrency: upstreamGateSnapshot().maxConcurrent, soilGrids: soilGridLoad, hlsPoint: hlsPointLoad, hlsField: hlsFieldLoad, nex: nexLoad },
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
@@ -342,6 +502,7 @@ try {
   await fs.writeFile(path.join(reportDir, 'load-test-2026-10-01.json'), `${JSON.stringify(report, null, 2)}\n`)
   console.log(JSON.stringify(report, null, 2))
 } finally {
+  if (memorySampler) clearInterval(memorySampler)
   globalThis.fetch = originalFetch
   console.error = originalConsoleError
 }

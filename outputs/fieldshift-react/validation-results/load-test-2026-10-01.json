@@ -1,12 +1,86 @@
 {
   "date": "2026-10-01",
   "upstream": "fully mocked; no NASA/OpenAI requests were made",
+  "processMemory": {
+    "scope": "Node load-test process containing the production router, synthetic clients, and mocked upstreams; not a browser or isolated deployment container measurement",
+    "samplingIntervalMs": 25,
+    "startBytes": {
+      "rss": 57753600,
+      "heapUsed": 8531096,
+      "external": 4007887,
+      "arrayBuffers": 146595
+    },
+    "peakBytes": {
+      "rss": 296632320,
+      "heapUsed": 134184056,
+      "external": 21537830,
+      "arrayBuffers": 16979760
+    },
+    "phasePeakBytes": {
+      "setup": {
+        "rss": 57753600,
+        "heapUsed": 8531096,
+        "external": 4007887,
+        "arrayBuffers": 146595
+      },
+      "1,000 distinct POWER handler requests": {
+        "rss": 161484800,
+        "heapUsed": 45261984,
+        "external": 18336278,
+        "arrayBuffers": 14442601
+      },
+      "1,000 same-key POWER handler misses": {
+        "rss": 161341440,
+        "heapUsed": 41676280,
+        "external": 18336278,
+        "arrayBuffers": 14442601
+      },
+      "1,000 warm-cache handler hits": {
+        "rss": 225411072,
+        "heapUsed": 82680248,
+        "external": 20760791,
+        "arrayBuffers": 16867114
+      },
+      "production HTTP router: same-key and unique-coordinate bursts": {
+        "rss": 238977024,
+        "heapUsed": 92470528,
+        "external": 21537830,
+        "arrayBuffers": 16979760
+      },
+      "10,000 bounded rate-limit key inserts": {
+        "rss": 236720128,
+        "heapUsed": 81792936,
+        "external": 10293592,
+        "arrayBuffers": 6330748
+      },
+      "1,000-request mocked service-outage batches": {
+        "rss": 296484864,
+        "heapUsed": 134184056,
+        "external": 10293592,
+        "arrayBuffers": 6330748
+      },
+      "bounded queue, streaming, cancellation, and body-size checks": {
+        "rss": 296632320,
+        "heapUsed": 133335120,
+        "external": 9099989,
+        "arrayBuffers": 5105874
+      }
+    },
+    "endBytes": {
+      "rss": 296632320,
+      "heapUsed": 133335120,
+      "external": 9099989,
+      "arrayBuffers": 5105874
+    },
+    "peakRssGrowthBytes": 238878720,
+    "peakHeapGrowthBytes": 125652960
+  },
   "powerHistory": {
     "concurrentUniqueRequests": 1000,
     "statusCounts": {
       "200": 1000
     },
-    "elapsedMs": 358,
+    "elapsedMs": 401,
     "peakMockUpstreamRequests": 32,
     "configuredMaxConcurrent": 32,
     "warmCacheHits": 1000,
@@ -20,7 +94,7 @@
       "200": 1000
     },
     "peakConcurrentServerRequests": 128,
-    "elapsedMs": 375,
+    "elapsedMs": 385,
     "upstreamRequestsForCoalescedBurst": 1,
     "uniqueCoordinateBurst": {
       "requestsFromOneClient": 1000,
@@ -28,10 +102,44 @@
         "200": 29,
         "429": 971
       },
-      "elapsedMs": 79,
+      "elapsedMs": 104,
       "mockedUpstreamRequests": 29
     },
-    "createdServerPort": "ephemeral; production router factory"
+    "createdServerPort": "ephemeral; production router factory",
+    "isolatedServerProcessMemory": {
+      "requests": 1000,
+      "statusCounts": {
+        "200": 1000
+      },
+      "elapsedMs": 225,
+      "mockedUpstreamRequests": 1,
+      "peakActiveUpstreamFetches": 1,
+      "memoryScope": "isolated production server child process; 1,000 HTTP clients run in the parent; upstream fetch is mocked",
+      "memoryBytes": {
+        "start": {
+          "rss": 50634752,
+          "heapUsed": 4345848,
+          "external": 1623037,
+          "arrayBuffers": 137503
+        },
+        "peak": {
+          "rss": 83701760,
+          "heapUsed": 20714888,
+          "external": 5341854,
+          "arrayBuffers": 1379071
+        },
+        "end": {
+          "rss": 83636224,
+          "heapUsed": 18468632,
+          "external": 4185002,
+          "arrayBuffers": 222219
+        },
+        "peakRssGrowth": 33067008,
+        "peakHeapGrowth": 16369040,
+        "sampleIntervalMs": 25,
+        "sampleCount": 9
+      }
+    }
   },
   "proxiedServiceOutageLoad": {
     "perEndpointRequests": 1000,
@@ -43,7 +151,7 @@
         "502": 694,
         "503": 306
       },
-      "elapsedMs": 993,
+      "elapsedMs": 784,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -53,7 +161,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 1057,
+      "elapsedMs": 902,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -63,7 +171,7 @@
         "502": 520,
         "503": 480
       },
-      "elapsedMs": 1103,
+      "elapsedMs": 1049,
       "mockedUpstreamCalls": 2080,
       "peakMockUpstreamConcurrency": 32
     },
@@ -72,7 +180,7 @@
       "statuses": {
         "502": 1000
       },
-      "elapsedMs": 32,
+      "elapsedMs": 39,
       "mockedUpstreamCalls": 2,
       "peakMockUpstreamConcurrency": 32
     }

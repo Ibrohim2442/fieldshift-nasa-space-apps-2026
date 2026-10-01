@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v70 (1 October 2026)
+## Latest verified state - v71 (1 October 2026)
+
+- Extended the mocked load harness to run the production server in its own Node child process while the parent sends 1,000 same-key HTTP requests. All 1,000 returned 200 in 225 ms, shared one mocked upstream read, and the isolated server process peaked at 83,701,760 bytes RSS (79.8 MiB) and 20,714,888 bytes V8 heap (19.7 MiB) with 25 ms sampling. The combined load-test runner reached 296,632,320 bytes RSS because it holds the test clients/results and is not an isolated server or deployment-memory figure.
+- Reran `pnpm test:load`; all handler/router bursts, outage cases, bounded-key checks, queue/cancellation/streaming/body-size checks passed. All external fetches were mocked. See `SERVER_LOAD_VALIDATION_2026-10-01.md` and `validation-results/load-test-2026-10-01.json`.
+- Updated deployment and continuation notes with explicit memory-measurement scope. App runtime, NASA integrations, and UI were not changed by this load-harness update; v70 build output remains current. `pnpm test:functional` passed with 0 external calls, and `node --check` passed for the changed harness, mock preload, and production server.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v71.zip`, created from v70 with a per-file manifest and SHA-256 sidecar; package script `../../work/fieldshift-pitch-v8-build/package_checkpoint_v71.mjs`.
+- Remaining release work: target-browser visual/accessibility review, Docker image build on a machine with Docker, and selected-host staging checks.
+
+## Previous verified state - v70 (1 October 2026)
 
 - CSS readability pass darkens secondary labels/captions on the light surfaces and raises selected fine print to 10 px. The tested `#526557` text color measures 6.25:1 on white and at least 5.45:1 on the light surfaces sampled. Error/success status colors are preserved; this is a selector-level color pass, not a rendered-page WCAG certification.
 - Responsive regression checks, `pnpm test:functional`, and `pnpm build` passed. The production bundle is `index-C9YVk5iI.js` and `index-DozblfuX.css`; current protected app/server/dependency sources still match v66.
