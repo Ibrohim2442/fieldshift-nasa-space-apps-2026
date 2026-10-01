@@ -2,6 +2,17 @@ body {
   min-width: 320px;
 }
 
+.crop-sequence {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 6px;
+}
+
+.crop-step {
+  max-width: 100%;
+  white-space: normal;
+}
+
 :where(button, input, select, textarea, a, [tabindex]):focus-visible {
   outline: 3px solid #87a763;
   outline-offset: 2px;

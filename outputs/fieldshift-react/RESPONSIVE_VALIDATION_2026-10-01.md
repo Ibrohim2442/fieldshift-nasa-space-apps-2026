@@ -1,4 +1,14 @@
-# Responsive readability pass — 1 October 2026
+# Responsive readability and accessibility validation - 1 October 2026
+
+## v73 UI update
+
+- Crop sequences now wrap across lines instead of hiding later phases in narrow pathway cards. All crop steps remain in the original order; ranking, phase selection, and exports use the same data.
+- The Crop phases range now has an associated visible label, an announced phase count, and a link to its existing explanatory note. The range remains 2-5 and its state handler is unchanged.
+- `pnpm build` passed with `index-BUvaJ4GC.js` and `index-FfG8KGxZ.css`. `pnpm test:functional` passed with zero external requests.
+- Compared current app source with the v72 checkpoint archive: only `src/App.tsx` and `src/responsive-polish.css` differ among application source, server modules, package/lockfile, Vite config, and HTML entrypoint.
+- This is source and build evidence. Rendered wrapping, keyboard flow, and screen-reader announcement still need review in an allowed target browser.
+
+## Earlier v65-v70 passes
 
 The v65–v70 presentation updates are limited to responsive styling and regression assertions. At widths up to 680 px, the mobile navigation label size increases to 10 px and the page reserves more bottom space for it. Field profile labels, help text, selectors, coordinate inputs, and priority controls become larger, with 44 px minimum heights for the primary form controls. At widths up to 420 px, the form switches to one column. At 1051–1087 px, the planner/results columns collapse before their combined minimum width overflows the space left by the sidebar and gutters. A later readability pass darkens compact secondary text on light surfaces and raises selected fine print to 10 px; error and success status colors remain intact.
 

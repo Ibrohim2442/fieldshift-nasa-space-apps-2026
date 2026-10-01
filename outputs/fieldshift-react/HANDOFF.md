@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v72 (1 October 2026)
+## Latest verified state - v73 (1 October 2026)
+
+- Crop sequences in rotation pathway cards now wrap instead of clipping later crop phases on narrow cards. The Crop phases slider has a visible associated label, spoken phase count, and link to its existing caveat. Crop ordering, ranking, phase range, NASA evidence, and exports are unchanged.
+- `pnpm build` passed, producing `index-BUvaJ4GC.js` and `index-FfG8KGxZ.css`; `pnpm test:functional` passed with zero external requests. A direct comparison against the v72 archive found only two changed runtime source files: `src/App.tsx` and `src/responsive-polish.css`. The v72 mocked load and shutdown evidence remain applicable because server code and dependencies did not change.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v73.zip`, created from v72 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v73.mjs`.
+- Remaining release work: target-browser visual/keyboard/screen-reader review, Docker image build and real signal test on a Docker-capable host, and selected-host staging checks.
+
+## Previous verified state - v72 (1 October 2026)
 
 - The production Node entrypoint now handles `SIGTERM` and `SIGINT` by stopping new HTTP connections and allowing accepted requests to finish within a bounded grace period (25 seconds by default; `FIELDSHIFT_SHUTDOWN_GRACE_MS` can configure up to 120 seconds). Expiration closes remaining connections and exits with failure status. Docker declares `STOPSIGNAL SIGTERM`; the host termination allowance must exceed the configured grace.
 - `pnpm test:shutdown` passed with the real server entrypoint and test-only simulated `SIGTERM`: a 400 ms mocked request completed within a two-second grace and exited 0; a 1,000 ms mocked request exceeded a 150 ms grace and exited 1. Both cases rejected new connections after shutdown began. Real OS/container signal delivery remains a staging check.
