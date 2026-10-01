@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local configuration and generated work
+.env
+.env.*.local
+.pptx-build/
+work/
+.fieldshift-build-*/
+
+# Operating system files
+.DS_Store
+Thumbs.db
