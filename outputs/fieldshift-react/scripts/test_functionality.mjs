@@ -48,6 +48,60 @@ for (const point of [['', '0'], ['0', ''], ['91', '0'], ['0', '181'], ['NaN', '1
 }
 checks.push('Coordinate parser: zero and geographic boundaries accepted; blank/out-of-range/non-finite rejected.')
 
+const { downloadTextFile } = await importTypeScript('src/lib/download.ts')
+const originalDownloadGlobals = {
+  document: globalThis.document,
+  window: globalThis.window,
+  createObjectURL: URL.createObjectURL,
+  revokeObjectURL: URL.revokeObjectURL,
+}
+const downloadEvidence = { blobs: [], createdUrls: [], appended: [], clicked: [], removed: [], timers: [], revoked: [] }
+URL.createObjectURL = blob => {
+  downloadEvidence.blobs.push(blob)
+  const url = 'blob:fieldshift-' + downloadEvidence.blobs.length
+  downloadEvidence.createdUrls.push(url)
+  return url
+}
+URL.revokeObjectURL = url => downloadEvidence.revoked.push(url)
+globalThis.document = {
+  createElement(tag) {
+    assert.equal(tag, 'a')
+    return {
+      style: {},
+      href: '',
+      download: '',
+      click() { downloadEvidence.clicked.push({ href: this.href, download: this.download, appended: downloadEvidence.appended.includes(this) }) },
+      remove() { downloadEvidence.removed.push(this) },
+    }
+  },
+  body: { appendChild(link) { downloadEvidence.appended.push(link); return link } },
+}
+globalThis.window = { setTimeout(callback, delay) { downloadEvidence.timers.push({ callback, delay }); return downloadEvidence.timers.length } }
+try {
+  downloadTextFile('fieldshift-planning-brief.md', '# FieldShift', 'text/markdown;charset=utf-8')
+  downloadTextFile('fieldshift-evidence.geojson', '{"type":"FeatureCollection","features":[]}', 'application/geo+json;charset=utf-8')
+  assert.equal(downloadEvidence.clicked.length, 2)
+  assert.ok(downloadEvidence.clicked.every(item => item.appended), 'Download anchors should be attached when clicked.')
+  assert.deepEqual(downloadEvidence.clicked.map(item => item.download), ['fieldshift-planning-brief.md', 'fieldshift-evidence.geojson'])
+  assert.equal(downloadEvidence.blobs[0].type, 'text/markdown;charset=utf-8')
+  assert.equal(downloadEvidence.blobs[1].type, 'application/geo+json;charset=utf-8')
+  assert.equal(await downloadEvidence.blobs[0].text(), '# FieldShift')
+  assert.equal(await downloadEvidence.blobs[1].text(), '{"type":"FeatureCollection","features":[]}')
+  assert.equal(downloadEvidence.removed.length, 2, 'Temporary anchors should be removed after the click.')
+  assert.equal(downloadEvidence.revoked.length, 0, 'Object URLs must not be revoked in the click turn.')
+  assert.deepEqual(downloadEvidence.timers.map(timer => timer.delay), [1_000, 1_000])
+  for (const timer of downloadEvidence.timers) timer.callback()
+  assert.deepEqual(downloadEvidence.revoked, downloadEvidence.createdUrls, 'Both object URLs should be revoked after the handoff delay.')
+} finally {
+  if (originalDownloadGlobals.document === undefined) delete globalThis.document
+  else globalThis.document = originalDownloadGlobals.document
+  if (originalDownloadGlobals.window === undefined) delete globalThis.window
+  else globalThis.window = originalDownloadGlobals.window
+  URL.createObjectURL = originalDownloadGlobals.createObjectURL
+  URL.revokeObjectURL = originalDownloadGlobals.revokeObjectURL
+}
+checks.push('Browser file exports: Markdown and GeoJSON preserve filename/content/MIME, use attached anchors, and retain object URLs through the download handoff.')
+
 const { rankPathways } = await importTypeScript('src/lib/rotations.ts')
 const baseInput = {
   system: 'dryland', priority: 'Save water', soil: 'Loam', water: 'Limited',

@@ -3,7 +3,16 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v61 (1 October 2026)
+## Latest verified state - v62 (1 October 2026)
+
+- Markdown brief and GeoJSON exports now share a tested download helper. It mounts the anchor for the click and delays Blob URL cleanup by one second so a browser can complete the download handoff. No export content or feature was removed.
+- Added mocked browser regression coverage for both export formats: filename, content type, payload, attached anchor, cleanup delay, and final URL revocation. pnpm test:functional passed with zero external calls.
+- Fresh production build passed with index-C9ZHLBKC.js, index-BL73QZHp.css, and deferred map chunks. Port 4178 serves the new root and /healthz with HTTP 200 and references those assets.
+- Fresh pnpm test:load passed: 1,000 unique POWER history requests returned 200 in 526 ms with peak upstream concurrency 32; 1,000 clients through the actual production router returned 200 in 459 ms with 128 active sockets and one coalesced mocked upstream read. All 1,000-request outage batches remained bounded. All server and script modules passed node --check.
+- Portable checkpoint: ../FieldShift-checkpoint-2026-10-01-v62.zip, created from v61 and independently verified by its manifest and adjacent SHA-256 sidecar. Recreate with ../../work/fieldshift-pitch-v8-build/package_checkpoint_v62.mjs.
+- Remaining: visual browser/accessibility review and actual download behavior in a target browser, optional live advisor check if a server key is configured, selected-host TLS/proxy/secrets/origin review, multi-replica capacity, and staging release checks. Screenshot review remains pending under the previously saved computer-use permission limit.
+
+## Previous verified state - v61 (1 October 2026)
 
 - Fixed NASA POWER normal parsing: the API's standard 2001–2020 informational message no longer hides valid rainfall and temperature normals. The client still requires the declared baseline period, expected units, and all 12 valid monthly values.
 - Added a regression check for both cases: a complete baseline with the known message is used, and an incomplete month set remains unavailable. pnpm test:functional passed with no external requests.
@@ -245,7 +254,7 @@
 - 30 September local check: port 4177 served the saved app bundle (HTTP 200), but POWER history and HLS sample API routes returned 502. A repeat build passed TypeScript and then failed during Vite bundling with a V8 zone-allocation out-of-memory error; the saved `dist/` and served bundle remained intact. No app source changed in this update. Retry a production build when more memory is available.
 ## First steps on resume
 
-1. Open the latest production preview at http://localhost:4178/#top; its root and /healthz returned 200 and it references the v61 app assets. Port 4177 remains an older process. Refresh to request current NASA data.
+1. Open the latest production preview at http://localhost:4178/#top; its root and /healthz returned 200 and it references the v62 app assets. Port 4177 remains an older process. Refresh to request current NASA data.
 2. At the exact Tashkent demo pin, the POWER 2001–2025 card falls back to a dated VERIFIED SNAPSHOT if its live monthly request fails. It has no rainfall-review flags and remains independent of the rotation ranking. Other coordinates do not receive this fallback.
 3. Confirm the rainfall review state after restart. At the candidate Khorezm point (41.55, 60.63), the screen flags 2021 (475.6 mm, modified z +12.07) and 2025 (617.1 mm, +16.53). POWER Daily and Monthly totals match within 0.3 mm, but there is no station validation and the HLS point request timed out; see NASA_DATA_ROADMAP.md.
 4. Keep the Tashkent point sample labeled ARCHIVE because its latest paired pixel was 134 days old on 1 October; the CMR/ImageServer catalog freshness difference still needs careful explanation.

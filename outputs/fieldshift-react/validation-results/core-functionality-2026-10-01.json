@@ -3,6 +3,7 @@
   "externalNetworkCalls": 0,
   "checks": [
     "Coordinate parser: zero and geographic boundaries accepted; blank/out-of-range/non-finite rejected.",
+    "Browser file exports: Markdown and GeoJSON preserve filename/content/MIME, use attached anchors, and retain object URLs through the download handoff.",
     "Rotation planner: alternatives, score bounds, score explanations, priority ordering, and missing-salinity behavior.",
     "FAO-56 ET0: plausible-day calculation and invalid humidity, latitude, and missing-data guards.",
     "NASA POWER climatology parsing: accepts its informational 2001–2020 message when the declared range, units, and all monthly values are valid; rejects incomplete normals.",

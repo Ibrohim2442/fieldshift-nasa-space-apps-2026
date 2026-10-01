@@ -9,6 +9,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [x] `pnpm build`, `pnpm test:functional`, `pnpm test:load`, and `node --check` for every `server/*.mjs` passed locally; see `FUNCTIONAL_VALIDATION_2026-10-01.md` and `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 - [x] Actual production router served 1,000 concurrent local HTTP requests with HTTP 200 and one coalesced mocked upstream call; detailed limits are recorded in the load report.
 - [x] Static HTTP policy checks confirm health GET/HEAD, HTML revalidation, fingerprinted asset caching, SPA routing, and path protections. Verify these again on the chosen host.
+- [x] Markdown brief and GeoJSON file downloads use a shared browser helper; mocked browser tests verify their content types, filenames, attached links, and delayed object-URL cleanup.
 - [x] The current production preview on port 4178 returned HTTP 200 for `/healthz` and `/` and served the latest built asset names; port 4177 remains an older process.
 - [ ] Start on the host-provided `PORT`; verify the deployed process binds and `GET /healthz` returns `200`.
 
@@ -30,7 +31,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [ ] Do not stress-test public NASA APIs. Use the mocked harness for load and small, controlled live smoke checks only.
 - [x] Low-volume direct-service checks confirm POWER Daily plus climatology parsing, the ICASA export, GIBS date-catalog parsing, CMR NISAR/ECOSTRESS/HLS metadata, HLS ImageServer time extents, EONET's valid empty-result path, and test-origin CORS headers. Details and the date-specific Iowa test point are recorded in NASA_LIVE_SMOKE_2026-10-01.md.
 - [x] Single-tile live smoke checks returned HTTP 200 and expected image MIME for all nine GIBS WMTS layers, the VIIRS fire WMS, and the LST legend. This confirms service responses only; small/transparent no-data tiles and in-browser map rendering still need review.
-- [ ] Review map rendering, GeoJSON/brief exports, and optional advisor behavior in the selected browser/origin. Confirm unavailable/partial/stale states remain visibly distinct; HLS samples and the Iowa point are API smoke evidence, not current crop status or an actual farm sample.
+- [ ] Review map rendering and actual GeoJSON/brief downloads in the selected browser/origin, plus optional advisor behavior if enabled. Confirm unavailable/partial/stale states remain visibly distinct; HLS samples and the Iowa point are API smoke evidence, not current crop status or an actual farm sample.
 
 ## Release gate
 

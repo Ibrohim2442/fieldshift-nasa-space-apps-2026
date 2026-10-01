@@ -22,6 +22,7 @@ import { fetchLatestGibsDate, fetchNdviMonthDates } from './lib/gibs'
 import { fetchSoilGridsContext, type SoilGridsContext } from './lib/soilgrids'
 import { fetchNisarSoilMoistureCoverage, type NisarSoilMoistureCoverage } from './lib/nisar'
 import { fetchEcostressEsiCoverage, type EcostressCoverage } from './lib/ecostress'
+import { downloadTextFile } from './lib/download'
 
 const NasaMap = lazy(() => import('./NasaMap'))
 type NasaMapProps = ComponentProps<typeof NasaMap>
@@ -1010,8 +1011,7 @@ function App() {
       '- NASA ECOSTRESS ESI v003 product and algorithm summary: https://ecostress.jpl.nasa.gov/data',
       '- NASA ECOSTRESS PT-JPL ESI v003 dataset: https://data.nasa.gov/dataset/ecostress-tiled-evaporative-stress-index-pt-jpl-instantaneous-l4-global-70-m-v003',
     )
-    const blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}), url=URL.createObjectURL(blob), link=document.createElement('a')
-    link.href=url; link.download='fieldshift-planning-brief.md'; link.click(); URL.revokeObjectURL(url)
+    downloadTextFile('fieldshift-planning-brief.md', lines.join('\n'), 'text/markdown;charset=utf-8')
   }
 
   function downloadEvidenceGeoJSON() {
@@ -1170,8 +1170,7 @@ function App() {
       },
       features,
     }
-    const blob=new Blob([JSON.stringify(packet,null,2)+'\n'],{type:'application/geo+json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a')
-    link.href=url;link.download='fieldshift-evidence.geojson';link.click();window.setTimeout(()=>URL.revokeObjectURL(url),1_000)
+    downloadTextFile('fieldshift-evidence.geojson', JSON.stringify(packet,null,2)+'\n', 'application/geo+json;charset=utf-8')
   }
 
   function scrollToSection(sectionId:string) {
