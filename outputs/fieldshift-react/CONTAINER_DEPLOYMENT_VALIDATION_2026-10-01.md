@@ -11,6 +11,7 @@ Docker is not installed on the development workstation (`docker` command is unav
 - `/healthz`, `/`, the generated JavaScript, and both generated CSS assets returned HTTP 200.
 - An incomplete NEX request returned HTTP 400 before any upstream request.
 - The isolated server was stopped after the smoke check. No NASA or OpenAI request was issued.
+- `pnpm test:functional` also checks the container's build/runtime stages, production-only dependency install, non-root user, API server entrypoint, source allowlist, and absence of environment-secret exceptions in `.dockerignore`.
 
 ## Remaining container release check
 

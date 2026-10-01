@@ -3,7 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v67 (1 October 2026)
+## Latest verified state - v68 (1 October 2026)
+
+- Added regression assertions for the Dockerfile build/runtime stages, pinned production-only dependency install, API server entrypoint, non-root runtime, and `.dockerignore` secret boundary. `pnpm test:functional` passes with no external requests. The Docker image itself still cannot be built on this workstation because the Docker CLI is unavailable.
+- Reran `pnpm test:load`: 1,000 unique POWER handler reads returned 200 in 358 ms at concurrency 32; 1,000 same-key production-router reads returned 200 in 375 ms at 128 concurrent HTTP requests and one upstream read; 1,000 unique-coordinate requests through the production router returned 29×200 and 971×429 in 79 ms. All 1,000-request mocked outage batches stayed bounded.
+- `pnpm build` and `verify_functionality_sources_v67.mjs` passed; the verifier confirms 41 app/server/API/dependency sources remain byte-for-byte equal to v66. Current production assets are `index-CEUAQKQi.js` and `index-By8co8qM.css`; port 4178 serves `/` and `/healthz` with 200.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v68.zip`, created from v67 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v68.mjs`.
+- Remaining: target-browser layout/keyboard/screen-reader review, Docker image build, and selected-host TLS/proxy/secrets/origin/multi-replica staging checks.
+
+## Previous verified state - v67 (1 October 2026)
 
 - Added a 1051–1087 px one-column breakpoint before the desktop planner/results columns can exceed the width remaining after sidebar and page gutters. The responsive suite now checks this boundary plus the <=420 px single-column field form.
 - `pnpm test:functional` and `pnpm build` passed after the change. `verify_functionality_sources_v67.mjs` confirms all 41 app TypeScript, server/API, route, package, and dependency-lock files match v66 byte for byte; only presentation CSS and its regression assertion changed.
