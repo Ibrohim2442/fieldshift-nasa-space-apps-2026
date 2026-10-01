@@ -3,7 +3,14 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v64 (1 October 2026)
+## Latest verified state - v65 (1 October 2026)
+
+- First responsive readability pass: below 680 px, mobile navigation labels and field-profile text are larger, core inputs and segmented priorities get 44 px minimum heights, and the bottom navigation has matching page clearance; below 420 px, field inputs become a single column. This is confined to `src/responsive-polish.css`.
+- Production build, functional checks, and mocked 1,000-request load checks passed. The current bundle is `index-BgtiJPcH.js` with `index--tZcPwIn.css`.
+- `verify_ui_only_v65.mjs` compared all 43 protected TypeScript, server, script, package, and lock files against v64; all match byte for byte. No NASA/scoring/route implementation changed. See `RESPONSIVE_VALIDATION_2026-10-01.md` for the exact validation scope and remaining visual-review gate.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v65.zip`, created from v64 with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v65.mjs`.
+
+## Previous verified state - v64 (1 October 2026)
 
 - Added a 1,000-distinct-coordinate burst through the actual production HTTP router. From one loopback client, 29 requests returned 200 and 971 returned the expected 429 in 114 ms; only 29 mocked upstream calls ran. The same client had spent one of its 30 cold-read allowances in the preceding 1,000-request same-key burst. The application's limit and all NASA paths are unchanged.
 - `pnpm test:load` passed again with no external requests. The separate 1,000-unique-client handler batch returned all 200 at peak upstream concurrency 32; the real-router 1,000 same-key batch returned all 200 at 128 peak active server requests. The JSON report and capacity/deployment notes now distinguish these cases.

@@ -208,3 +208,91 @@ body {
   white-space: nowrap;
   border: 0;
 }
+
+/* Keep the planning controls legible when the desktop layout collapses. */
+@media (max-width: 680px) {
+  .side-item,
+  .side-item.active,
+  .side-item:not(.active) {
+    min-height: 54px;
+    font-size: 10px;
+  }
+
+  .main {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .section-title p,
+  .results-title p,
+  .welcome p,
+  .method-note p,
+  .method-details {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .field-label {
+    font-size: 11px;
+  }
+
+  .field-hint,
+  .soil-help,
+  .priority-help,
+  .horizon-help,
+  .range-labels {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .coords,
+  .form-field select,
+  .unit-input {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .coords input,
+  .form-field select,
+  .unit-input input {
+    font-size: 12px;
+  }
+
+  .coord-go {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+
+  .segmented {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .segmented button {
+    min-height: 44px;
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .salinity-priority {
+    min-height: 44px;
+    padding-block: 7px;
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .salinity-priority span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-field.full {
+    grid-column: auto;
+  }
+}

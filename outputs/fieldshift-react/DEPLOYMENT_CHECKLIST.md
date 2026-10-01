@@ -8,7 +8,7 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [x] `pnpm install --frozen-lockfile --offline` passed in an isolated clean source copy; repeat installation in the selected deployment image.
 - [x] `pnpm build`, `pnpm test:functional`, `pnpm test:load`, and `node --check` for every `server/*.mjs` passed locally; see `FUNCTIONAL_VALIDATION_2026-10-01.md` and `SERVER_LOAD_VALIDATION_2026-10-01.md`.
 - [x] Actual production router served 1,000 concurrent local HTTP requests with HTTP 200 and one coalesced mocked upstream call; detailed limits are recorded in the load report.
-- [x] A second 1,000-request real-router batch used unique coordinates from one client: 29 were admitted and 971 received HTTP 429 within 114 ms; rejected requests caused no upstream calls. This confirms the local per-client limit under burst load, not multi-client deployment capacity.
+- [x] A second 1,000-request real-router batch used unique coordinates from one client: 29 were admitted and 971 received HTTP 429 within 130 ms; rejected requests caused no upstream calls. This confirms the local per-client limit under burst load, not multi-client deployment capacity.
 - [x] Static HTTP policy checks confirm health GET/HEAD, HTML revalidation, fingerprinted asset caching, SPA routing, and path protections. Verify these again on the chosen host.
 - [x] Markdown brief and GeoJSON file downloads use a shared browser helper; mocked browser tests verify their content types, filenames, attached links, and delayed object-URL cleanup.
 - [x] The current production preview on port 4178 returned HTTP 200 for `/healthz` and `/` and served the latest built asset names; port 4177 remains an older process.
