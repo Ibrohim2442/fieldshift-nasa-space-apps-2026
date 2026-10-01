@@ -96,7 +96,13 @@ async function isolatedProductionServerBurst() {
     path.join(appRoot, 'server/index.mjs'),
   ], {
     cwd: appRoot,
-    env: { ...process.env, PORT: String(port) },
+    env: {
+      ...process.env,
+      PORT: String(port),
+      FIELDSHIFT_TRUSTED_PROXY_HOPS: '1',
+      FIELDSHIFT_UPSTREAM_CONCURRENCY: '32',
+      FIELDSHIFT_UPSTREAM_QUEUE_LIMIT: '2048',
+    },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   const childExit = new Promise(resolve => {
@@ -135,8 +141,8 @@ async function isolatedProductionServerBurst() {
     await serverReady
     clearTimeout(readyTimeout)
     const requestPath = '/api/power-climate-history?latitude=52.125&longitude=-70.25'
-    const requestOverHttp = () => new Promise((resolve, reject) => {
-      const request = httpRequest({ hostname: '127.0.0.1', port, path: requestPath, method: 'GET', agent: clientAgent }, response => {
+    const requestOverHttp = (path = requestPath, headers = {}) => new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path, method: 'GET', headers, agent: clientAgent }, response => {
         response.resume()
         response.once('end', () => resolve(response.statusCode))
       })
@@ -146,6 +152,17 @@ async function isolatedProductionServerBurst() {
     const started = performance.now()
     const statuses = await Promise.all(Array.from({ length: nodeCount }, requestOverHttp))
     const elapsedMs = Math.round(performance.now() - started)
+    const fetchCallsBeforeUniqueBurst = samples.at(-1)?.fetchCalls ?? 1
+    const uniqueStarted = performance.now()
+    const uniqueStatuses = await Promise.all(Array.from({ length: nodeCount }, (_, index) => {
+      const latitude = (20 + index * 0.0001).toFixed(4)
+      const longitude = (-130 + index * 0.0001).toFixed(4)
+      const forwardedClient = `10.0.${Math.floor(index / 256)}.${index % 256}`
+      const uniquePath = `/api/power-climate-history?latitude=${latitude}&longitude=${longitude}`
+      return requestOverHttp(uniquePath, { 'x-forwarded-for': forwardedClient })
+    }))
+    const uniqueElapsedMs = Math.round(performance.now() - uniqueStarted)
+    const uniqueStatusCounts = uniqueStatuses.reduce((counts, status) => (counts[status] = (counts[status] || 0) + 1, counts), {})
     await new Promise(resolve => setTimeout(resolve, 30))
     const peak = samples.reduce((result, sample) => ({
       rss: Math.max(result.rss, sample.rss),
@@ -157,6 +174,7 @@ async function isolatedProductionServerBurst() {
     const final = samples.at(-1) || initial
     const statusCounts = statuses.reduce((counts, status) => (counts[status] = (counts[status] || 0) + 1, counts), {})
     const fetchCalls = final.fetchCalls || 0
+    const uniqueMockedUpstreamRequests = fetchCalls - fetchCallsBeforeUniqueBurst
     const peakActiveUpstreamFetches = Math.max(0, ...samples.map(sample => sample.peakActive || 0))
     const childStatus = await Promise.race([
       childExit,
@@ -164,15 +182,26 @@ async function isolatedProductionServerBurst() {
     ])
     assert.equal(childStatus, null, `Isolated production server should still be running after its request burst: ${JSON.stringify(childStatus)}`)
     assert.ok(statuses.every(status => status === 200), `Isolated production server should return 200 for all requests; got ${JSON.stringify(statusCounts)}`)
-    assert.equal(fetchCalls, 1, 'Isolated production server should coalesce one thousand same-key requests into one upstream read')
+    assert.equal(fetchCallsBeforeUniqueBurst, 1, 'Isolated production server should coalesce one thousand same-key requests into one upstream read')
+    assert.ok(uniqueStatuses.every(status => status === 200), `Isolated production server should admit one thousand unique client coordinates; got ${JSON.stringify(uniqueStatusCounts)}`)
+    assert.equal(uniqueMockedUpstreamRequests, nodeCount, 'Every accepted unique coordinate should reach exactly one mocked upstream read')
+    assert.ok(peakActiveUpstreamFetches > 1 && peakActiveUpstreamFetches <= 32, `Unique-coordinate router load should use bounded parallel upstream work; peak was ${peakActiveUpstreamFetches}`)
     assert.ok(samples.length >= 2, 'Isolated production server should emit repeated memory samples')
     return {
       requests: statuses.length,
       statusCounts,
       elapsedMs,
       mockedUpstreamRequests: fetchCalls,
+      coalescedSameKeyBurstMockedUpstreamRequests: fetchCallsBeforeUniqueBurst,
       peakActiveUpstreamFetches,
-      memoryScope: 'isolated production server child process; 1,000 HTTP clients run in the parent; upstream fetch is mocked',
+      uniqueCoordinateBurst: {
+        requestsFromDistinctTrustedClientAddresses: uniqueStatuses.length,
+        statusCounts: uniqueStatusCounts,
+        elapsedMs: uniqueElapsedMs,
+        mockedUpstreamRequests: uniqueMockedUpstreamRequests,
+        peakActiveUpstreamFetches,
+      },
+      memoryScope: 'isolated production server child process; parent sends 1,000 same-key requests then 1,000 unique-coordinate requests using distinct synthetic trusted-proxy client addresses; upstream fetches are mocked',
       memoryBytes: {
         start: { rss: initial.rss, heapUsed: initial.heapUsed, external: initial.external, arrayBuffers: initial.arrayBuffers },
         peak,

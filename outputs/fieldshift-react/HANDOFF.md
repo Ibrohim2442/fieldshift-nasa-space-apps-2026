@@ -3,14 +3,15 @@
 **Saved:** 1 October 2026 (Asia/Tashkent)  
 **Resume objective:** keep every FieldShift feature; complete and optimize the full functionality without cutting it to save memory; verify hundreds to thousands of concurrent requests and prepare a deployment-ready candidate; then refine responsive UI/UX without changing app behavior. Continue while team feedback is unavailable.
 
-## Latest verified state - v78 (1 October 2026)
+## Latest verified state - v79 (1 October 2026)
 
 - NASA map-layer and rotation-pathway controls now expose their active choice to screen readers with `aria-pressed`; pathway accessible names no longer encode a stale selected/unselected verb. Map switching, pathway selection, and ranking functions are unchanged.
 - The NASA map controls now form named groups; the monthly NDVI slider announces its visible date, and the hidden GeoJSON chooser no longer adds an invisible tab stop. The visible import button and all planner, map, and ranking behavior remain unchanged.
 - `pnpm build` passed with `index-C5IdtcjU.js` and `NasaMap-BnrAFxqS.js`; `pnpm test:functional` passed with zero external requests and asserts these accessibility contracts. `pnpm audit --prod` reported no known production dependency vulnerabilities.
-- The v77 mocked load and graceful-shutdown results remain applicable because the new changes touch React accessibility metadata and regression assertions only. The 1,000-request production child peaked at 79.8 MiB RSS; full figures are in `SERVER_LOAD_VALIDATION_2026-10-01.md` and `validation-results/`.
-- The current preview on port 4177 returned HTTP 200 for `/`, `/healthz`, and the latest app and map JavaScript/CSS assets.
-- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v78.zip`, with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v78.mjs`.
+- Fresh v79 `pnpm test:load` passed. The isolated production child returned HTTP 200 for a same-key 1,000-request burst and for 1,000 unique-coordinate requests carrying 1,000 synthetic trusted-proxy addresses. Unique upstream work peaked at 32; the child process peaked at 115.7 MiB RSS across both sequential batches. All upstream responses were mocked. `pnpm test:shutdown` also passed the drain and deadline cases.
+- The latest v78 production build and functional regression results remain applicable; v79 changes only the mocked load harness and validation notes. The live port 4177 preview served the latest v78 app and map assets with HTTP 200.
+- Full results, limitations of the synthetic proxy test, and memory scope are documented in `SERVER_LOAD_VALIDATION_2026-10-01.md` and `validation-results/load-test-2026-10-01.json`.
+- Portable checkpoint: `../FieldShift-checkpoint-2026-10-01-v79.zip`, with a per-file manifest and SHA-256 sidecar. Recreate with `../../work/fieldshift-pitch-v8-build/package_checkpoint_v79.mjs`.
 - Remaining: browser keyboard/screen-reader review, Docker image build and real host signal test, and selected-host staging.
 
 ## Previous verified state - v74 (1 October 2026)
