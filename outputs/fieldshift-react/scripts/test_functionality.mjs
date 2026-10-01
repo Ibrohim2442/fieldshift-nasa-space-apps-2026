@@ -271,6 +271,10 @@ assert.equal((await healthResponse('POST')).status, 405)
 checks.push('Deployment HTTP behavior: /healthz GET/HEAD; HTML revalidation; fingerprinted asset immutable caching; SPA fallback; missing-asset 404; path traversal rejection; static method 405; security headers.')
 
 const routeNames = ['advisor', 'hls-sample', 'hls-field-sample', 'nex-climate-horizon', 'soilgrids-context', 'power-climate-history']
+const packageManifest = JSON.parse(await fs.readFile(path.join(appRoot, 'package.json'), 'utf8'))
+assert.equal(packageManifest.scripts.preview, 'node --env-file-if-exists=.env server/index.mjs', 'The production preview command should use the Node server that includes API routes.')
+checks.push('Production preview command: pnpm preview launches the Node router and serves the same /api endpoints as pnpm start.')
+
 const productionRouter = await fs.readFile(path.join(appRoot, 'server/index.mjs'), 'utf8')
 const devRouter = await fs.readFile(path.join(appRoot, 'vite.config.ts'), 'utf8')
 for (const name of routeNames) {

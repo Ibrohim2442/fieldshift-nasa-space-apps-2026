@@ -11,11 +11,13 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [x] Static HTTP policy checks confirm health GET/HEAD, HTML revalidation, fingerprinted asset caching, SPA routing, and path protections. Verify these again on the chosen host.
 - [x] Markdown brief and GeoJSON file downloads use a shared browser helper; mocked browser tests verify their content types, filenames, attached links, and delayed object-URL cleanup.
 - [x] The current production preview on port 4178 returned HTTP 200 for `/healthz` and `/` and served the latest built asset names; port 4177 remains an older process.
+- [x] `pnpm preview` now starts the production Node router, not the static-only Vite preview. A live local run on PORT 4181 served the app, `/healthz`, and advisor status with 200; invalid POWER/HLS inputs returned 400 without external calls.
 - [ ] Start on the host-provided `PORT`; verify the deployed process binds and `GET /healthz` returns `200`.
 
 ## Secrets and network edge
 
 - [ ] Store `OPENAI_API_KEY` only as a host-side secret; set `OPENAI_MODEL` only if a supported model is selected.
+- [x] The optional default model, `gpt-6-luna`, is documented for the Responses API and structured outputs. API-key access and real advisor behavior remain a staging check: [official model documentation](https://developers.openai.com/api/docs/models/gpt-6-luna).
 - [ ] Enforce HTTPS at the hosting layer. Add HSTS only after HTTPS is active and redirects are correct.
 - [ ] Configure edge request/body limits, compression, global and per-client rates, health checks, and alerts for 429, 503, 504, latency, and process memory.
 - [ ] Keep the origin inaccessible directly if `FIELDSHIFT_TRUSTED_PROXY_HOPS` is enabled. Make the proxy overwrite or safely append `X-Forwarded-For`, and set the exact trusted hop count. Leave it at `0` otherwise.

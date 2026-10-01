@@ -11,6 +11,7 @@
     "Server API input/method checks: expected 400/405 for invalid or unsupported POWER, SoilGrids, HLS, and NEX requests; advisor status responds without calling OpenAI.",
     "Proxy identity: X-Forwarded-For is ignored by default; configured trusted hop selects a valid address and invalid forwarding falls back to the socket.",
     "Deployment HTTP behavior: /healthz GET/HEAD; HTML revalidation; fingerprinted asset immutable caching; SPA fallback; missing-asset 404; path traversal rejection; static method 405; security headers.",
+    "Production preview command: pnpm preview launches the Node router and serves the same /api endpoints as pnpm start.",
     "API route parity: all six same-origin API routes are registered in both production and Vite development servers.",
     "Vite dev HTTP routing: every API endpoint returns its expected status for a local no-NASA smoke request.",
     "HLS field cache: successful no-scene searches are bounded to 500 entries, cached reads reuse results, and LRU eviction triggers a fresh catalog lookup.",
