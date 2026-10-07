@@ -10,6 +10,7 @@ import { gunzipSync } from 'node:zlib'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(scriptDir, '..')
+const reportDate = new Date().toISOString().slice(0, 10)
 process.env.FIELDSHIFT_POWER_CONCURRENCY = '5'
 const nodeCount = 1_000
 let activeFetches = 0
@@ -528,7 +529,7 @@ try {
   const memoryEnd = sampleProcessMemory()
   clearInterval(memorySampler)
   const report = {
-    date: '2026-10-01',
+    date: reportDate,
     upstream: 'fully mocked; no NASA/OpenAI requests were made',
     processMemory: {
       scope: 'Node load-test process containing the production router, synthetic clients, and mocked upstreams; not a browser or isolated deployment container measurement',
@@ -569,7 +570,7 @@ try {
   }
   const reportDir = path.join(appRoot, 'docs/validation/results')
   await fs.mkdir(reportDir, { recursive: true })
-  await fs.writeFile(path.join(reportDir, 'load-test-2026-10-01.json'), `${JSON.stringify(report, null, 2)}\n`)
+  await fs.writeFile(path.join(reportDir, `load-test-${reportDate}.json`), `${JSON.stringify(report, null, 2)}\n`)
   console.log(JSON.stringify(report, null, 2))
 } finally {
   if (memorySampler) clearInterval(memorySampler)

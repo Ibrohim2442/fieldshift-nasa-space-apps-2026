@@ -38,8 +38,11 @@ Use the Node.js and pnpm versions and commands in the [project README](../../REA
 
 Useful records include:
 
-- [Functional validation](../validation/FUNCTIONAL_VALIDATION_2026-10-01.md)
-- [Server load validation](../validation/SERVER_LOAD_VALIDATION_2026-10-01.md)
+- [Latest functional and production-preview validation](../validation/FUNCTIONAL_VALIDATION_2026-10-07.md)
+- [Latest mocked server-load validation](../validation/SERVER_LOAD_VALIDATION_2026-10-07.md)
+- [Latest single-location NASA POWER live smoke check](../validation/NASA_POWER_LIVE_SMOKE_2026-10-07.md)
+- [Latest limited mobile responsive visual check](../validation/RESPONSIVE_VALIDATION_2026-10-07.md)
+- [Latest container build attempt and open verification gates](../validation/CONTAINER_BUILD_ATTEMPT_2026-10-07.md)
 - [Responsive validation](../validation/RESPONSIVE_VALIDATION_2026-10-01.md)
 - [NASA live smoke check](../validation/NASA_LIVE_SMOKE_2026-10-01.md)
 - [Container deployment preparation](../validation/CONTAINER_DEPLOYMENT_2026-10-01.md)

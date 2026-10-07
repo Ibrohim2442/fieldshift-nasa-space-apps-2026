@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(scriptDir, '..')
+const reportDate = new Date().toISOString().slice(0, 10)
 
 async function availablePort() {
   const probe = createPortServer()
@@ -121,9 +122,9 @@ async function runCase({ name, mockDelayMs, shutdownGraceMs, expectCompleted }) 
 const completed = await runCase({ name: 'in-flight request drains', mockDelayMs: 400, shutdownGraceMs: 2_000, expectCompleted: true })
 const timedOut = await runCase({ name: 'bounded shutdown deadline', mockDelayMs: 1_000, shutdownGraceMs: 150, expectCompleted: false })
 const report = {
-  date: '2026-10-01',
+  date: reportDate,
   scope: 'Production Node server entrypoint, local HTTP, simulated SIGTERM via test-only IPC; all upstream fetches mocked',
   cases: [completed, timedOut],
 }
-await fs.writeFile(path.join(appRoot, 'docs/validation/results/shutdown-test-2026-10-01.json'), `${JSON.stringify(report, null, 2)}\n`)
+await fs.writeFile(path.join(appRoot, 'docs/validation/results', `shutdown-test-${reportDate}.json`), `${JSON.stringify(report, null, 2)}\n`)
 console.log(JSON.stringify(report, null, 2))
