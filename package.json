@@ -12,7 +12,7 @@
     "build": "tsc -b && vite build --configLoader runner",
     "preview": "node --env-file-if-exists=.env server/index.mjs",
     "start": "node --env-file-if-exists=.env server/index.mjs",
-    "test:functional": "node scripts/test_functionality.mjs",
+    "test:functional": "node scripts/test_functionality.mjs && node scripts/test_netlify_function.mjs",
     "test:load": "node scripts/test_load.mjs",
     "test:shutdown": "node scripts/test_shutdown.mjs"
   },

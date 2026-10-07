@@ -4,8 +4,9 @@ These checks ran locally on the `codex/internal` branch with Node.js 24.19.0 and
 
 ## Results
 
-- `pnpm run build` passed. TypeScript completed and Vite built the production bundle (1,650 modules).
-- `pnpm run test:functional` passed. The checks made zero external network calls; the dated machine-readable result is [`results/core-functionality-2026-10-07.json`](results/core-functionality-2026-10-07.json).
+- `pnpm run build` passed. TypeScript completed and Vite built the production bundle (1,609 modules).
+- `pnpm run test:functional` passed. The core regression checks and 10 Netlify function adapter checks made zero external network calls; the dated machine-readable result is [`results/core-functionality-2026-10-07.json`](results/core-functionality-2026-10-07.json).
+- The Netlify adapter maps all seven API endpoints plus `/healthz`, returns the expected health and validation statuses, applies security headers, and rejects an oversized request body with HTTP 413. The checks run locally and do not verify Netlify's hosted runtime.
 - `pnpm run test:load` passed using mocked upstream services; see [`SERVER_LOAD_VALIDATION_2026-10-07.md`](SERVER_LOAD_VALIDATION_2026-10-07.md) and the dated load result.
 - `pnpm run test:shutdown` passed its graceful-drain and bounded-deadline cases using mocked upstream traffic. The result is [`results/shutdown-test-2026-10-07.json`](results/shutdown-test-2026-10-07.json).
 - `pnpm run preview` on `PORT=4185` served `/healthz`, `/`, all five current JS/CSS assets (including the lazy map module), with HTTP 200. An invalid POWER coordinate returned HTTP 400 without an upstream request.
@@ -14,4 +15,4 @@ These checks ran locally on the `codex/internal` branch with Node.js 24.19.0 and
 
 ## Scope limits
 
-This was a local Windows run. The preview check exercised the production Node router and current build output, but no Docker image was produced; see the [container build attempt](CONTAINER_BUILD_ATTEMPT_2026-10-07.md). Hosted TLS, proxy, secret, signal-delivery, and multi-replica checks remain open in the [deployment checklist](../operations/DEPLOYMENT_CHECKLIST.md). The viewport checks cover one browser engine; cross-browser keyboard testing, screen-reader review, and physical-device safe-area validation remain open.
+This was a local Windows run. The preview check exercised the production Node router and current build output, but no Docker image was produced; see the [container build attempt](CONTAINER_BUILD_ATTEMPT_2026-10-07.md). Hosted TLS, proxy, secret, signal-delivery, function scaling, and multi-replica checks remain open in the [deployment checklist](../operations/DEPLOYMENT_CHECKLIST.md). The viewport checks cover one browser engine; cross-browser keyboard testing, screen-reader review, and physical-device safe-area validation remain open.
