@@ -3,6 +3,7 @@ node_modules/
 dist/
 coverage/
 *.log
+.netlify/
 
 # Local configuration and generated work
 .env

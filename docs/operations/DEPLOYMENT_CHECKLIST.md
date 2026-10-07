@@ -24,6 +24,15 @@ This is a pre-deployment checklist, not a claim that the current local build is 
 - [ ] Set the host's termination allowance above `FIELDSHIFT_SHUTDOWN_GRACE_MS` (default 25 seconds); check real `SIGTERM` delivery and draining in the deployment environment.
 - [ ] Verify healthcheck timing, valid provider-backed API routes, TLS, proxy, secrets, and shutdown behavior on the selected deployment host. The local Windows Docker build attempt and hosted CI evidence are recorded in [`CONTAINER_BUILD_ATTEMPT_2026-10-07.md`](../validation/CONTAINER_BUILD_ATTEMPT_2026-10-07.md); CI is not a substitute for staging validation.
 
+## Netlify production deployment
+
+- [x] `netlify.toml` pins the build command to `pnpm build`, publishes `dist`, and configures `netlify/functions` outside the public output directory. `.node-version` pins Node.js 24.19.0; `packageManager` pins pnpm 11.19.0 for Netlify Corepack. Netlify documents both version files and `packageManager` as build selectors: [Node.js and pnpm build dependencies](https://docs.netlify.com/build/configure-builds/manage-dependencies/).
+- [x] The Netlify Fetch API function maps the seven app API routes and `/healthz` to existing Node handlers. Its local regression suite checks route mapping, health GET/HEAD, security headers, input guards, method errors, 404s, a 12 KB request-body ceiling, and zero external calls. Local checks do not validate the hosted runtime.
+- [ ] Link the GitHub repository to a Netlify project; set the production branch to `codex/internal` so pushes to the active implementation branch update the production site.
+- [ ] Verify a successful Netlify production build, deployed `/` and `/healthz`, static asset caching, and low-volume API guards from the deployed origin. Record the deployed commit and public URL in a dated validation report.
+- [ ] Verify provider-backed requests, advisor behavior, browser-side NASA map/data calls, TLS/origin behavior, logs, and usage from the deployed site. No API keys are committed; add `OPENAI_API_KEY` only as a Netlify runtime secret if the optional advisor is intentionally enabled.
+- [ ] Treat the local server's concurrency/rate-limit tests as single-process evidence only. Netlify Functions have a documented 60-second synchronous execution limit and default 1,024 MB memory; each serverless instance has its own in-process cache, queue, and rate-limit state. Observe real concurrency and provider quotas before a public event: [function limits](https://docs.netlify.com/build/functions/configuration/).
+
 ## Secrets and network edge
 
 - [ ] Store `OPENAI_API_KEY` only as a host-side secret; set `OPENAI_MODEL` only if a supported model is selected.
