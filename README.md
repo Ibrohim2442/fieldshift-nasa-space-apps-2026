@@ -77,7 +77,7 @@ NASA POWER and satellite products have different grids, dates, and quality contr
 
 This repository is a pre-event research and presentation prototype. Confirm the selected Local Event’s rules and code-reuse eligibility with its Local Lead before reusing pre-event solution code during the challenge. See [`the 2026 preparation checklist`](docs/governance/SPACEAPPS_2026_PREP_CHECKLIST.md).
 
-The repository is private while project ownership, third-party license clearance, and the project license are reviewed. No project license is declared yet. See [`third-party notices`](docs/governance/THIRD_PARTY_NOTICES.md) and the [`NASA submission license audit`](docs/governance/NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md). Do not redistribute the code as an open-source project until a license is selected and reviewed.
+The repository is private while project ownership, third-party license clearance, and the project license are reviewed. No project license is declared yet. See [`third-party notices`](docs/governance/THIRD_PARTY_NOTICES.md), the [`latest NASA submission license recheck`](docs/governance/NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md), and [native Leaflet map validation](docs/validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md). Do not redistribute the code as an open-source project until a license is selected and reviewed.
 
 ## Checkpoint history
 

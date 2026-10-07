@@ -57,7 +57,8 @@ Useful records include:
 
 ## Open gates before submission or redistribution
 
-- The [submission license audit](../governance/NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md) records unresolved project-license, dependency-license, and pre-event reuse questions. The repository has no project license yet; do not assume the source is cleared for redistribution.
+- The [latest NASA license recheck](../governance/NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md) records the resolved React-Leaflet dependency concern and the remaining project-license, full-materials inventory, and pre-event reuse gates. The repository has no project license yet; do not assume the source is cleared for redistribution.
+- The [7 October native Leaflet map report](../validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md) records the adapter migration and behavior checks. The current [package metadata inventory](../governance/third-party-license-inventory-2026-10-07.json) does not replace license-text or asset provenance review.
 - The container record says a Docker image build has not been run on the development workstation because Docker is unavailable. Complete the documented image and target-platform checks before claiming container deployment verification.
 - Confirm the selected Local Event's rules and reuse eligibility with its Local Lead. See the [2026 preparation checklist](../governance/SPACEAPPS_2026_PREP_CHECKLIST.md).
 - Consult [third-party notices](../governance/THIRD_PARTY_NOTICES.md) and [deployment checklist](../operations/DEPLOYMENT_CHECKLIST.md) for additional release gates.

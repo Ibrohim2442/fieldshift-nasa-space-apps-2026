@@ -34,3 +34,35 @@ export function getGibsTileMatrixSet(layer: SatelliteLayer) {
 export function getGibsLayerConfig(layer: SatelliteLayer) {
   return layerInfo[layer]
 }
+
+export function getGibsMapLayerConfig(layer: SatelliteLayer, selectedDate?: string | null) {
+  const active = getGibsLayerConfig(layer)
+  const observationDate = getGibsObservationDate(layer, selectedDate)
+  const attribution = 'NASA GIBS / EOSDIS'
+  if (layer === 'fires-viirs') {
+    return {
+      kind: 'wms' as const,
+      url: 'https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',
+      layers: active.id,
+      styles: '',
+      format: 'image/png',
+      transparent: true,
+      version: '1.1.1',
+      time: observationDate,
+      attribution,
+      opacity: 0.95,
+      minZoom: 0,
+      maxZoom: 12,
+    }
+  }
+  return {
+    kind: 'wmts' as const,
+    url: `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${active.id}/default/${observationDate}/${active.matrix}/{z}/{y}/{x}.${active.format}`,
+    attribution,
+    opacity: layer === 'truecolor' ? 1 : layer === 'gpm' ? 0.72 : layer.startsWith('lst-') ? 0.88 : 0.8,
+    minZoom: 0,
+    maxZoom: 12,
+    maxNativeZoom: active.maxZoom,
+    crossOrigin: true,
+  }
+}
