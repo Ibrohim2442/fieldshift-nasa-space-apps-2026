@@ -38,3 +38,33 @@ jobs:
 
       - name: Verify graceful shutdown
         run: pnpm run test:shutdown
+
+      - name: Build and smoke-test production container
+        shell: bash
+        run: |
+          set -euo pipefail
+          cleanup() {
+            docker rm --force fieldshift-ci >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          docker build --tag fieldshift:ci .
+          docker run --detach --name fieldshift-ci --publish 127.0.0.1:4175:4175 fieldshift:ci
+
+          ready=false
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4175/healthz >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            docker logs fieldshift-ci
+            exit 1
+          fi
+
+          docker exec fieldshift-ci sh -c 'test "$(id -un)" = node'
+          curl --fail --silent --show-error http://127.0.0.1:4175/ | grep -q 'FieldShift'
+          docker stop --time 35 fieldshift-ci
+          test "$(docker inspect --format '{{.State.ExitCode}}' fieldshift-ci)" = 0
