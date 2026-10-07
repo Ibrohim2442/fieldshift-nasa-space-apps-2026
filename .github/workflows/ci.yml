@@ -49,7 +49,7 @@ jobs:
           trap cleanup EXIT
 
           docker build --tag fieldshift:ci .
-          docker run --detach --name fieldshift-ci --publish 127.0.0.1:4175:4175 fieldshift:ci
+          docker run --detach --name fieldshift-ci --health-interval=2s --health-timeout=3s --health-start-period=1s --health-retries=3 --publish 127.0.0.1:4175:4175 fieldshift:ci
 
           ready=false
           for attempt in {1..30}; do
@@ -64,7 +64,29 @@ jobs:
             exit 1
           fi
 
+          healthy=false
+          for attempt in {1..10}; do
+            health_status="$(docker inspect --format '{{.State.Health.Status}}' fieldshift-ci)"
+            if [[ "$health_status" == healthy ]]; then
+              healthy=true
+              break
+            fi
+            if [[ "$health_status" == unhealthy ]]; then
+              docker inspect fieldshift-ci
+              docker logs fieldshift-ci
+              exit 1
+            fi
+            sleep 1
+          done
+          if [[ "$healthy" != true ]]; then
+            docker inspect fieldshift-ci
+            docker logs fieldshift-ci
+            exit 1
+          fi
+
           docker exec fieldshift-ci sh -c 'test "$(id -un)" = node'
           curl --fail --silent --show-error http://127.0.0.1:4175/ | grep -q 'FieldShift'
+          api_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:4175/api/power-climate?latitude=91&longitude=0')"
+          test "$api_status" = 400
           docker stop --time 35 fieldshift-ci
           test "$(docker inspect --format '{{.State.ExitCode}}' fieldshift-ci)" = 0
