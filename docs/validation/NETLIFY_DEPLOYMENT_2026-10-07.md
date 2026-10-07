@@ -6,7 +6,7 @@
 - Netlify project: `fieldshift-nasa-space-apps-2026`
 - Source repository: `Ibrohim2442/fieldshift-nasa-space-apps-2026` (private GitHub repository)
 - Production branch: `codex/internal`
-- Deployed commit: [`9491c23`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/9491c23a308973d5d518b512e3fd94eb3ba571cb)
+- Initial application deployment commit: [`9491c23`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/9491c23a308973d5d518b512e3fd94eb3ba571cb)
 - Deploy completed successfully. Netlify reported a 24-second build and 26-second total deploy, publishing the Vite site and one function bundle. Git-connected production deploys are enabled for new commits to `codex/internal`.
 - Build configuration comes from the committed [`netlify.toml`](../../netlify.toml), `.node-version`, and `package.json`: `pnpm build`, `dist`, `netlify/functions`, Node.js 24.19.0, and pnpm 11.19.0.
 
@@ -29,6 +29,8 @@ All checks below ran against the renamed production URL over HTTPS on 7 October.
 | Missing coordinates on `/api/nex-climate-horizon` | 400 | Input guard responded. |
 
 The deployed dashboard loaded NASA POWER daily and monthly history for its demo Tashkent point, displayed NASA HLS point-index history and NASA CMR metadata, and displayed the configured NEX-GDDP-CMIP6 subset. The satellite section and Leaflet map rendered. The latest HLS pixel shown at the time was dated 10 June 2026 and correctly labeled as 119-day-old archive context, not a current crop measurement.
+
+The later local-to-production parity check, including deployed bundle hashes and positive live workflows from the same demo point, is recorded in [`LOCAL_PRODUCTION_PARITY_2026-10-07.md`](LOCAL_PRODUCTION_PARITY_2026-10-07.md).
 
 ## Operational scope
 
