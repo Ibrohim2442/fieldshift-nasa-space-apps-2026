@@ -18,6 +18,6 @@
     "API route parity: all seven same-origin API routes are registered in both production and Vite development servers.",
     "Vite dev HTTP routing: every API endpoint returns its expected status for a local no-NASA smoke request.",
     "HLS field cache: successful no-scene searches are bounded to 500 entries, cached reads reuse results, and LRU eviction triggers a fresh catalog lookup.",
-    "Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, higher-contrast secondary text with error/success colors preserved, named NASA map control groups, date-valued NDVI slider, single GeoJSON import tab stop, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat."
+    "Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, scroll-synchronized section navigation with aria-current, higher-contrast secondary text with error/success colors preserved, named NASA map control groups, date-valued NDVI slider, single GeoJSON import tab stop, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat."
   ]
 }

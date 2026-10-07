@@ -431,6 +431,34 @@ function App() {
   const [selected, setSelected] = useState(0)
   const [demoTourOpen, setDemoTourOpen] = useState(false)
   const demoTourTrigger = useRef<HTMLButtonElement|null>(null)
+  const [activeSection, setActiveSection] = useState<'top'|'climate'|'satellite'>('top')
+  useEffect(() => {
+    let frame = 0
+    const updateActiveSection = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const marker = window.innerHeight * 0.3
+        const climateTop = document.getElementById('climate')?.getBoundingClientRect().top
+        const rotationsTop = document.getElementById('rotations')?.getBoundingClientRect().top
+        const satelliteTop = document.getElementById('satellite')?.getBoundingClientRect().top
+        const next: typeof activeSection = satelliteTop !== undefined && satelliteTop <= marker
+          ? 'satellite'
+          : climateTop !== undefined && climateTop <= marker && (rotationsTop === undefined || rotationsTop > marker)
+            ? 'climate'
+            : 'top'
+        setActiveSection(current => current === next ? current : next)
+      })
+    }
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection, { passive: true })
+    updateActiveSection()
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
   useEffect(() => {
     if (!demoTourOpen) return
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -1188,7 +1216,7 @@ function App() {
 
   return <div className="app-shell">
     <aside className="sidebar"><a className="brand" href="#top"><span className="brand-mark"><Sprout size={19}/></span><span>fieldshift<small>FARM ADAPTATION STUDIO</small></span></a>
-      <div className="side-label">WORKSPACE</div><button className="side-item active" onClick={() => scrollToSection('top')}><span className="side-icon"><Leaf size={16}/></span>Rotation planner</button><button className="side-item" onClick={() => scrollToSection('climate')}><span className="side-icon"><CloudSun size={16}/></span>Climate signals</button><button className="side-item" onClick={() => scrollToSection('satellite')}><span className="side-icon"><Satellite size={16}/></span>Satellite view</button>
+      <div className="side-label">WORKSPACE</div><button className={`side-item${activeSection === 'top' ? ' active' : ''}`} aria-current={activeSection === 'top' ? 'location' : undefined} onClick={() => scrollToSection('top')}><span className="side-icon"><Leaf size={16}/></span>Rotation planner</button><button className={`side-item${activeSection === 'climate' ? ' active' : ''}`} aria-current={activeSection === 'climate' ? 'location' : undefined} onClick={() => scrollToSection('climate')}><span className="side-icon"><CloudSun size={16}/></span>Climate signals</button><button className={`side-item${activeSection === 'satellite' ? ' active' : ''}`} aria-current={activeSection === 'satellite' ? 'location' : undefined} onClick={() => scrollToSection('satellite')}><span className="side-icon"><Satellite size={16}/></span>Satellite view</button>
       <div className="sidebar-bottom"><div className="satellite-tile"><Satellite size={17}/><div><b>Earth data, grounded</b><span>NASA POWER · Agroclimatology</span></div><span className={`live-dot ${live ? 'on' : ''}`}/></div><div className="profile"><div className="avatar">FS</div><div><b>Field workspace</b><span>Demo farm · Central Asia</span></div><span className="profile-more">···</span></div></div>
     </aside>
     <main className="main" id="top"><header className="topbar"><div className="crumb">Workspace <span>/</span> <b>Rotation planner</b></div><div className="top-actions"><button className="tour-trigger" ref={demoTourTrigger} aria-expanded={demoTourOpen} aria-controls={demoTourOpen ? "demo-tour" : undefined} onClick={()=>setDemoTourOpen(value=>!value)}><Play size={12} fill="currentColor"/> 90-sec judge tour</button><span className="season"><span className="live-dot on"/>{seasonStartYear}–{String(seasonStartYear+1).slice(-2)} planning</span><button className="export-button" onClick={downloadBrief}><Download size={13}/> Download brief</button><button className="export-button evidence-export" disabled={!fieldCoordinates} title="Export current evidence as a local GeoJSON file" aria-label="Export NASA evidence GeoJSON" onClick={downloadEvidenceGeoJSON}><Layers size={13}/> GeoJSON</button><button className="icon-button" title="Refresh climate" onClick={() => void loadClimate()}><RotateCcw size={16}/></button><div className="avatar top-avatar">FS</div></div></header>
