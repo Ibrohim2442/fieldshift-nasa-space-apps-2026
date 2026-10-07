@@ -7,9 +7,17 @@
 - Source repository: `Ibrohim2442/fieldshift-nasa-space-apps-2026` (private GitHub repository)
 - Production branch: `codex/internal`
 - Initial production deploy recorded here: [`9491c23`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/9491c23a308973d5d518b512e3fd94eb3ba571cb).
-- Latest production deploy rechecked on 7 October: [`e900538`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/e9005380cbe8eceea62ece6092ecd40468bfd2ef), from `codex/internal`. Git-connected production deploys are enabled for new commits to that branch.
+- Previous production recheck before the latest refresh: [`e900538`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/e9005380cbe8eceea62ece6092ecd40468bfd2ef). The current production version is [`b2368e9`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/b2368e91cb7e2b884322b9988ce2b49e578f8193), from `codex/internal`. Git-connected production deploys are enabled for new commits to that branch.
 - The initial deploy completed successfully. Netlify reported a 24-second build and 26-second total deploy, publishing the Vite site and one function bundle.
 - Build configuration comes from the committed [`netlify.toml`](../../netlify.toml), `.node-version`, and `package.json`: `pnpm build`, `dist`, `netlify/functions`, Node.js 24.19.0, and pnpm 11.19.0.
+
+## Latest production refresh
+
+- Pull request [#6](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/pull/6) merged the refreshed dashboard presentation into `codex/internal` on 7 October 2026. Production commit: [`b2368e9`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/b2368e91cb7e2b884322b9988ce2b49e578f8193). Netlify deploy: [`6ac67ca2ee64350008fd8533`](https://app.netlify.com/projects/fieldshift-nasa-space-apps-2026/deploys/6ac67ca2ee64350008fd8533).
+- Netlify marked the production deploy **Published**. The PR deploy preview completed, and all five GitHub checks passed before merge.
+- The production change contains only `src/main.tsx` and `src/visual-refresh.css`. The source comparison from the previous production commit (`e900538`) confirms no API handlers, NASA data logic, planner behavior, or Netlify routing changed.
+- After publication, the root page and function health endpoint returned HTTP 200, `/api/advisor` returned the expected `{"available":false}`, and invalid NASA POWER coordinates returned HTTP 400 before an upstream request. The browser loaded current POWER climate/history, HLS point context, NEX context, and EONET status with no console errors.
+- The production entry JavaScript, map vendor JavaScript, lazy-loaded NASA map JavaScript, map vendor CSS, and refreshed entry CSS were fetched and SHA-256-compared byte-for-byte with the current local `dist` assets. All five comparisons matched. The refreshed entry CSS digest was `1CE9CF75D19B4D78E017257676708709BD5535E83E480316397ACE5A954EEB86`.
 
 ## Hosted checks
 

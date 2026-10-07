@@ -21,9 +21,17 @@ The app build passed. `pnpm test:functional` passed with 18 application checks a
 
 The rendered planner, soil/climate section, field-sample section, and generated brief matched exactly between the two pages. The browser reported no JavaScript console errors during the exercised workflows. Map tiles from NASA GIBS were loaded as 256 × 256 images on both origins.
 
-## Current production recheck — 7 October 2026
+## Production refresh follow-up — PR #6
 
-Netlify’s deploy dashboard showed production published from `codex/internal` at `e900538`. The current local validation branch is `review/validation-2026-10-07` at `abfa35c`; the application, server, Netlify function, and deployment configuration files have no changes relative to `e900538`.
+The latest local visual refresh was merged to `codex/internal` as [`b2368e9`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/b2368e91cb7e2b884322b9988ce2b49e578f8193) and published by Netlify deploy [`6ac67ca2ee64350008fd8533`](https://app.netlify.com/projects/fieldshift-nasa-space-apps-2026/deploys/6ac67ca2ee64350008fd8533). Compared with the prior production commit `e900538`, the change is limited to the React entry's stylesheet import and the new presentation stylesheet; application logic, serverless handlers, route configuration, and data providers are unchanged.
+
+The production root loaded over HTTPS, the deployed function returned `{"status":"ok"}` from `/healthz`, and the dashboard rendered its current NASA POWER, HLS, NEX, and EONET context. The browser reported no console errors. `/api/advisor` returned `{"available":false}` and invalid `/api/power-climate` coordinates returned HTTP 400, matching the configured optional-advisor and input-validation behavior.
+
+For the current `dist` build, the deployed entry JS (`index-Yx6GJj5Y.js`), map vendor JS (`map-vendor-BX3nkbSu.js`), lazy-loaded NASA map JS (`NasaMap-B1NpyOjv.js`), map vendor CSS (`map-vendor-CIGW-MKW.css`), and entry CSS (`index-0RyzZkky.css`) all had SHA-256 digests identical to their local files. This confirms the current local frontend build is the one served by Netlify. The optional generative advisor remains disabled on both origins because `OPENAI_API_KEY` is not configured.
+
+## Prior production recheck before PR #6 — 7 October 2026
+
+At the earlier recheck, Netlify’s deploy dashboard showed production published from `codex/internal` at `e900538`. The then-current local validation branch was `review/validation-2026-10-07` at `abfa35c`; the application, server, Netlify function, and deployment configuration files had no changes relative to `e900538`. PR #6 later published the refreshed frontend described above.
 
 The local production build passed with Node.js 24.19.0 and pnpm 11.19.0. All five generated JavaScript and CSS assets returned HTTP 200 from Netlify and had identical SHA-256 hashes:
 
@@ -37,7 +45,7 @@ The local production build passed with Node.js 24.19.0 and pnpm 11.19.0. All fiv
 
 The raw HTML response is not byte-identical: Netlify inserts its hosting disclosure comment and HUD script. The page title, application metadata, root mount, and asset references otherwise match the local build. Live checks returned HTTP 200 from `/` and `/healthz`, `{"status":"ok"}` from the health route, `{"available":false}` from `/api/advisor`, and HTTP 400 for invalid POWER coordinates. The missing AI key disables generative Q&A in both environments; the offline evidence brief remains available.
 
-## Follow-up production fingerprint check — 7 October 2026
+## Prior production fingerprint check at e900538 — 7 October 2026
 
 At workspace checkpoint e900538, the local build’s HTML entry point and all four JavaScript/CSS files referenced by that page were compared with the public Netlify site. Each file had the same SHA-256 hash locally and at the hosted URL. The deployed app source had not changed between the deployment commit 9ac05a5 and e900538; the later commit updated the parity record and functional-test harness. The public health route returned HTTP 200. This fingerprint check confirms the served front-end files; the workflow table above records the interactive behavior tested in the earlier comparison.
 
