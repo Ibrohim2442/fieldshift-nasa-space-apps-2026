@@ -64,4 +64,4 @@ These items apply to publishing/submitting this project for Space Apps; they do 
 - [ ] Resolve the reported `react-leaflet` / `@react-leaflet/core` `Hippocratic-2.1` license compatibility risk before submission. Ask the event organizer/licensor or evaluate a different map integration; any migration must retain and regression-check current map features.
 - [ ] Include third-party license notices and source citations in the submitted documentation.
 
-See [NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md](../governance/NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md) for the evidence and scope limits.
+See the [7 October license source recheck](../governance/NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md) and the [1 October inventory](../governance/NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md) for the evidence and scope limits.
