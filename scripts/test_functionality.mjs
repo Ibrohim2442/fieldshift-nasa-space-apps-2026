@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(scriptDir, '..')
+const reportDate = new Date().toISOString().slice(0, 10)
 const ts = await import(pathToFileURL(path.join(appRoot, 'node_modules/typescript/lib/typescript.js')).href)
 const checks = []
 
@@ -501,8 +502,8 @@ assert.match(appSource, /historical context only, not current crop status/, 'The
 assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"/, 'The station CSV chooser should remain a labeled file input.')
 checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, higher-contrast secondary text with error/success colors preserved, named NASA map control groups, date-valued NDVI slider, single GeoJSON import tab stop, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
 
-const report = { date: '2026-10-01', externalNetworkCalls: 0, checks }
+const report = { date: reportDate, externalNetworkCalls: 0, checks }
 const reportDir = path.join(appRoot, 'docs/validation/results')
 await fs.mkdir(reportDir, { recursive: true })
-await fs.writeFile(path.join(reportDir, 'core-functionality-2026-10-01.json'), `${JSON.stringify(report, null, 2)}\n`)
+await fs.writeFile(path.join(reportDir, `core-functionality-${reportDate}.json`), `${JSON.stringify(report, null, 2)}\n`)
 console.log(JSON.stringify(report, null, 2))
