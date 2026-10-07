@@ -149,9 +149,9 @@ This list records each installed package’s declared `license` field and reposi
 | yallist | 3.1.1 | ISC | [repository](https://github.com/isaacs/yallist.git) |
 | zstddec | 0.2.0 | MIT AND BSD-3-Clause | [repository](https://github.com/donmccurdy/zstddec) |
 
-## Items needing explicit review
+## Items needing explicit review in this 1 October snapshot
 
-- `react-leaflet@4.2.1` and `@react-leaflet/core@2.1.0` both declare `Hippocratic-2.1`. The current SPDX list does not mark this license OSI-approved; assess it against the NASA 2026 Participant Terms before submission.
+- In this 1 October snapshot, `react-leaflet@4.2.1` and `@react-leaflet/core@2.1.0` both declared `Hippocratic-2.1`. They were removed from the app dependency tree on 7 October; see the [current license recheck](./NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md) and [map validation](../validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md).
 - `caniuse-lite@1.0.30001812` declares `CC-BY-4.0`; its upstream project asks for attribution to caniuse.com. Confirm and include the required credit in the final third-party documentation.
 - Combined declarations such as `MIT AND ISC`, `MIT AND BSD-3-Clause`, and `MIT AND Zlib` may require preserving more than one notice. Verify the exact installed license files.
 

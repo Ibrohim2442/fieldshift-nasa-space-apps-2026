@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return
-            if (/\/(leaflet|react-leaflet)\//.test(id)) return 'map-vendor'
+            if (/\/leaflet\//.test(id)) return 'map-vendor'
             if (/\/(recharts|d3-[^/]+)\//.test(id)) return 'charts-vendor'
           },
         },

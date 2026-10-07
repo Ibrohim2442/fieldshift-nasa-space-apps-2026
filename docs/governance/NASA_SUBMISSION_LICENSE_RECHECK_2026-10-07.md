@@ -16,9 +16,8 @@
 
 1. The copyright owners must choose and document the project's license and confirm that they have authority to submit and publish all team-created material. No root project license has been selected or added.
 2. After choosing the event, ask its Local Lead whether pre-event research and code may be reused and whether the selected event has additional submission rules.
-3. Ask the organizer and/or package maintainers how the declared `Hippocratic-2.1` package terms should be handled under the NASA third-party-material requirements. Keep the compatibility gate open until the team has a documented answer or selects a reviewed alternative.
-4. If the team selects a map replacement, preserve and verify the full existing map workflow before treating the dependency question as resolved.
-5. Complete a license-text and provenance review for all installed packages, bundled assets, fonts, icons, map tiles, NASA and partner datasets, and other sources. The 1 October installed-manifest inventory is metadata evidence, not that complete review.
+3. The implementation follow-up removed `react-leaflet@4.2.1` and `@react-leaflet/core@2.1.0` from the current dependency tree and verified the existing map workflow; see [native Leaflet map validation](../validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md). The specific adapter-package compatibility concern no longer applies to this tree. This change is not a complete license clearance.
+4. Complete a license-text and provenance review for all installed packages, bundled assets, fonts, icons, map tiles, NASA and partner datasets, and other sources. The current [7 October package-manager inventory](./third-party-license-inventory-2026-10-07.json) and 1 October installed-manifest inventory are metadata evidence, not that complete review.
 
 ## Sources
 
@@ -29,3 +28,7 @@
 - [React-Leaflet core v2.1.0 package manifest](https://github.com/PaulLeCam/react-leaflet/blob/v4.2.1/packages/core/package.json).
 
 Recheck the official terms and the selected Local Event guidance before submission because event instructions and source pages can change.
+
+## Implementation follow-up — 7 October 2026
+
+After the source recheck above, the app moved from the React-Leaflet adapter to its direct `leaflet@1.9.4` dependency. The current package-manager report includes 84 package/version pairs and 16 production pairs, with no `Hippocratic-2.1` declaration. The original 1 October audit remains a point-in-time snapshot. Map behavior and the current inventory are recorded in [native Leaflet map validation](../validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md) and [the 7 October package inventory](./third-party-license-inventory-2026-10-07.json).

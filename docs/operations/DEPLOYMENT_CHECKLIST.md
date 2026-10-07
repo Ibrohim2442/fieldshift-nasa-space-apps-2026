@@ -60,8 +60,8 @@ These items apply to publishing/submitting this project for Space Apps; they do 
 
 - [ ] Confirm the selected Local Event permits reuse of this pre-event codebase; current local-event instructions are not universal.
 - [ ] Obtain the copyright owners' license choice and document it in a root `LICENSE`; none is currently present.
-- [ ] Re-run the dependency license inventory from a clean frozen install and review all runtime, build, bundled, data, font, icon, and tile materials. The installed-package declaration snapshot is in `third-party-license-inventory-2026-10-01.json`; it does not replace license-text or provenance review.
-- [ ] Resolve the reported `react-leaflet` / `@react-leaflet/core` `Hippocratic-2.1` license compatibility risk before submission. Ask the event organizer/licensor or evaluate a different map integration; any migration must retain and regression-check current map features.
+- [ ] Re-run the dependency license inventory from a clean frozen install and review all runtime, build, bundled, data, font, icon, and tile materials. The current package-manager metadata snapshot is [third-party-license-inventory-2026-10-07.json](../governance/third-party-license-inventory-2026-10-07.json); this workspace passed a frozen-lockfile install, but it does not replace a clean-copy or license-text/provenance review.
+- [x] Remove `react-leaflet` / `@react-leaflet/core` from the dependency tree and preserve the current map workflow on direct Leaflet. Build, functional, and browser checks passed; see the [map validation report](../validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md). Full third-party license and asset clearance remains a separate open gate.
 - [ ] Include third-party license notices and source citations in the submitted documentation.
 
-See the [7 October license source recheck](../governance/NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md) and the [1 October inventory](../governance/NASA_SUBMISSION_LICENSE_AUDIT_2026-10-01.md) for the evidence and scope limits.
+See the [7 October license source recheck](../governance/NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md), [current package inventory](../governance/third-party-license-inventory-2026-10-07.json), and [map validation report](../validation/NATIVE_LEAFLET_MAP_VALIDATION_2026-10-07.md) for evidence and scope limits.
