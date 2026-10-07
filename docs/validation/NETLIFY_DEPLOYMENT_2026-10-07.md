@@ -6,8 +6,9 @@
 - Netlify project: `fieldshift-nasa-space-apps-2026`
 - Source repository: `Ibrohim2442/fieldshift-nasa-space-apps-2026` (private GitHub repository)
 - Production branch: `codex/internal`
-- Deployed commit: [`9491c23`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/9491c23a308973d5d518b512e3fd94eb3ba571cb)
-- Deploy completed successfully. Netlify reported a 24-second build and 26-second total deploy, publishing the Vite site and one function bundle. Git-connected production deploys are enabled for new commits to `codex/internal`.
+- Initial production deploy recorded here: [`9491c23`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/9491c23a308973d5d518b512e3fd94eb3ba571cb).
+- Latest production deploy rechecked on 7 October: [`e900538`](https://github.com/Ibrohim2442/fieldshift-nasa-space-apps-2026/commit/e9005380cbe8eceea62ece6092ecd40468bfd2ef), from `codex/internal`. Git-connected production deploys are enabled for new commits to that branch.
+- The initial deploy completed successfully. Netlify reported a 24-second build and 26-second total deploy, publishing the Vite site and one function bundle.
 - Build configuration comes from the committed [`netlify.toml`](../../netlify.toml), `.node-version`, and `package.json`: `pnpm build`, `dist`, `netlify/functions`, Node.js 24.19.0, and pnpm 11.19.0.
 
 ## Hosted checks
@@ -17,7 +18,7 @@ All checks below ran against the renamed production URL over HTTPS on 7 October.
 | Request | Result | Observation |
 | --- | --- | --- |
 | `GET /` | 200 | FieldShift app rendered in the browser. |
-| Main JavaScript and CSS assets | 200 | Production assets loaded. |
+| Main JavaScript and CSS assets | 200 | The current local build’s five JavaScript/CSS assets returned 200 and matched production by SHA-256; see [current parity check](END_TO_END_DEPLOY_PARITY_2026-10-07.md). Netlify adds its hosting disclosure and HUD script to the HTML response. |
 | `GET /healthz` and `HEAD /healthz` | 200 | GET returned `{"status":"ok"}`; HEAD returned an empty body. |
 | `GET /api/advisor` | 200 | `{"available":false}` because no OpenAI key is configured. |
 | `POST /api/advisor` without a key | 503 | The optional advisor reports that it is not configured; it makes no OpenAI call. |
@@ -29,6 +30,8 @@ All checks below ran against the renamed production URL over HTTPS on 7 October.
 | Missing coordinates on `/api/nex-climate-horizon` | 400 | Input guard responded. |
 
 The deployed dashboard loaded NASA POWER daily and monthly history for its demo Tashkent point, displayed NASA HLS point-index history and NASA CMR metadata, and displayed the configured NEX-GDDP-CMIP6 subset. The satellite section and Leaflet map rendered. The latest HLS pixel shown at the time was dated 10 June 2026 and correctly labeled as 119-day-old archive context, not a current crop measurement.
+
+The latest recheck also confirmed `/healthz` returned HTTP 200, `/api/advisor` returned `{"available":false}`, and invalid NASA POWER coordinates were rejected with HTTP 400. The optional generative advisor is unavailable because no `OPENAI_API_KEY` is configured; the offline brief works. Current interactive workflow parity and asset hashes are recorded in [the end-to-end parity report](END_TO_END_DEPLOY_PARITY_2026-10-07.md).
 
 The local-to-production workflow comparison and the later asset fingerprint check are recorded in [end-to-end deployment parity](END_TO_END_DEPLOY_PARITY_2026-10-07.md).
 

@@ -21,6 +21,22 @@ The app build passed. `pnpm test:functional` passed with 18 application checks a
 
 The rendered planner, soil/climate section, field-sample section, and generated brief matched exactly between the two pages. The browser reported no JavaScript console errors during the exercised workflows. Map tiles from NASA GIBS were loaded as 256 × 256 images on both origins.
 
+## Current production recheck — 7 October 2026
+
+Netlify’s deploy dashboard showed production published from `codex/internal` at `e900538`. The current local validation branch is `review/validation-2026-10-07` at `abfa35c`; the application, server, Netlify function, and deployment configuration files have no changes relative to `e900538`.
+
+The local production build passed with Node.js 24.19.0 and pnpm 11.19.0. All five generated JavaScript and CSS assets returned HTTP 200 from Netlify and had identical SHA-256 hashes:
+
+| Asset | SHA-256 |
+| --- | --- |
+| `index-C0FSo0-v.js` | `b2e18670d74f76970c578e9160cf029b8ef9d17f8a49051722ba7b5ad9b51f5f` |
+| `NasaMap-BOoKoN7i.js` | `831b57badb21e51fafd7a8096090b10aa6dca3dfaccf14637eff3935cdc57872` |
+| `map-vendor-BX3nkbSu.js` | `6db80f66f20f5de4820eaf0bb5faf2b3e1f7bad8f0bbe27dc4bf25615da0d25b` |
+| `index-l0nNY3NV.css` | `7443d533a0592075ef614a2f434f334085a0f14e252d1d147d9db433d7d80238` |
+| `map-vendor-CIGW-MKW.css` | `fcd9fbeec3e87013f776847f0e76395d4d7eba07d982964933a41bd07503e6fe` |
+
+The raw HTML response is not byte-identical: Netlify inserts its hosting disclosure comment and HUD script. The page title, application metadata, root mount, and asset references otherwise match the local build. Live checks returned HTTP 200 from `/` and `/healthz`, `{"status":"ok"}` from the health route, `{"available":false}` from `/api/advisor`, and HTTP 400 for invalid POWER coordinates. The missing AI key disables generative Q&A in both environments; the offline evidence brief remains available.
+
 ## Follow-up production fingerprint check — 7 October 2026
 
 At workspace checkpoint e900538, the local build’s HTML entry point and all four JavaScript/CSS files referenced by that page were compared with the public Netlify site. Each file had the same SHA-256 hash locally and at the hosted URL. The deployed app source had not changed between the deployment commit 9ac05a5 and e900538; the later commit updated the parity record and functional-test harness. The public health route returned HTTP 200. This fingerprint check confirms the served front-end files; the workflow table above records the interactive behavior tested in the earlier comparison.
