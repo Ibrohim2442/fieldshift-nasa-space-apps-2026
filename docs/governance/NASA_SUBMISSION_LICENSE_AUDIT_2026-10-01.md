@@ -3,6 +3,8 @@
 **Snapshot:** 1 October 2026  
 **Purpose:** Identify release work required before FieldShift can be submitted under the NASA Space Apps 2026 Participant Terms. This is an engineering inventory, not legal advice or a legal determination.
 
+**Source recheck:** See the [7 October 2026 follow-up](./NASA_SUBMISSION_LICENSE_RECHECK_2026-10-07.md) for a fresh review of NASA terms, the OSI catalog, and the pinned React-Leaflet manifests. The findings below remain the dated 1 October snapshot.
+
 ## Official requirement
 
 The [2026 NASA Space Apps Participant Terms](https://www.spaceappschallenge.org/legal/) (updated 7 August 2026) say original content created for the challenge must be freely available without restriction or licensed under an OSI-compliant license. They also require non-NASA solution materials, including code and data, to be freely and publicly available without restriction or at least OSI-licensed; applicable licenses must be documented, and every project source must be cited.
