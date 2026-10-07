@@ -8,6 +8,7 @@ The React interface was inspected in the Codex in-app browser. A temporary local
 - The 768-pixel layout kept the desktop sidebar and collapsed the planner/results workspace to one column before the content became cramped.
 - At 1,024 pixels, the compact desktop layout kept the field form readable and all top actions in one row. The 1,265-pixel desktop screenshot showed the two-column planner and pathway comparison.
 - At 320 pixels, selecting Climate signals and Satellite view scrolled to their sections and changed the highlighted navigation item. The current item is exposed with `aria-current="location"`. A functional source-contract check covers the planner/results boundary so the planner tab stays selected until the Satellite section comes into view.
+- Keyboard-only review at desktop: Tab reaches the brand link and workspace controls with a visible focus outline. Enter on Climate signals and Satellite view scrolls to the requested content while retaining visible focus. Rotation planner remains current while pathway results are still in view; Satellite view becomes current at its section.
 - The earlier 490 × 655 screenshot also showed a one-column form and no visible horizontal clipping.
 - `pnpm run build` and `pnpm run test:functional` passed after the navigation change. The functional suite includes source-contract checks for passive, frame-coalesced scroll tracking, the planner/results boundary, and the accessible current-location state.
 
