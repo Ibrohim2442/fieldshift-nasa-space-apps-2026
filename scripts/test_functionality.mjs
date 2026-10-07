@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
+import { createServer as createNetServer } from 'node:net'
 import path from 'node:path'
 import { PassThrough, Readable } from 'node:stream'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -8,6 +9,22 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(scriptDir, '..')
 const reportDate = new Date().toISOString().slice(0, 10)
 const ts = await import(pathToFileURL(path.join(appRoot, 'node_modules/typescript/lib/typescript.js')).href)
+
+async function allocateLocalPort() {
+  const probe = createNetServer()
+  await new Promise((resolve, reject) => {
+    probe.once('error', reject)
+    probe.listen(0, '127.0.0.1', resolve)
+  })
+  const address = probe.address()
+  if (!address || typeof address === 'string') {
+    await new Promise(resolve => probe.close(resolve))
+    throw new Error('Could not allocate an ephemeral local port for the Vite route check.')
+  }
+  const port = address.port
+  await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()))
+  return port
+}
 const checks = []
 
 async function importTypeScript(relativePath) {
@@ -416,12 +433,13 @@ for (const name of routeNames) {
 checks.push('API route parity: all seven same-origin API routes are registered in both production and Vite development servers.')
 
 const { createServer: createViteServer } = await import('vite')
+const viteTestPort = await allocateLocalPort()
 const devServer = await createViteServer({
   configFile: path.join(appRoot, 'vite.config.ts'),
   configLoader: 'runner',
   root: appRoot,
   logLevel: 'silent',
-  server: { host: '127.0.0.1', port: 0, strictPort: true },
+  server: { host: '127.0.0.1', port: viteTestPort, strictPort: true },
 })
 try {
   await devServer.listen()
