@@ -2,6 +2,7 @@
 
 - **Reviewed:** 7 October 2026
 - **Live application:** [fieldshift-nasa-space-apps-2026.netlify.app](https://fieldshift-nasa-space-apps-2026.netlify.app/)
+- **Pitch deck:** [English presentation, version 14](FieldShift_Pitch_v14_English.pptx); refresh dated values before presenting.
 - **Use with:** [demo guide](DEMO_GUIDE.md), [NASA data roadmap](../data/NASA_DATA_ROADMAP.md), [rotation evidence audit](../data/ROTATION_EVIDENCE_AUDIT.md), and [validation index](../validation/README.md).
 
 Live NASA values and archive ages can change. Read them from the application during the presentation. The dated validation reports are evidence of checks on those dates, not guarantees of future provider availability. Follow the selected Local Event’s current judging and reuse rules.
