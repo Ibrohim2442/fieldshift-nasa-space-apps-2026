@@ -1,8 +1,9 @@
 # FieldShift · NASA data research and build roadmap
 
-**Research snapshot:** 1 October 2026  
-**Product:** React + TypeScript field-planning workspace with a small Node data proxy  
-**Purpose:** Make the NASA Space Apps story scientifically credible, visually clear, and ready for a careful live demonstration.
+- **Research snapshot:** 7 October 2026
+- **Product:** React + TypeScript field-planning workspace with a small Node data proxy
+- **Purpose:** Make the NASA Space Apps story scientifically credible, visually clear, and ready for a careful live demonstration.
+- **Dating note:** Service, event, and policy observations below retain their own dates; check the linked source before relying on a time-sensitive status.
 
 ## Product thesis
 

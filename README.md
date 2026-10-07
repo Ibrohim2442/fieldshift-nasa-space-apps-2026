@@ -4,6 +4,8 @@
 
 FieldShift is a React and TypeScript decision-support prototype that brings NASA Earth observations, local field context, crop characteristics, and farmer priorities into one workflow for exploring crop-rotation strategies.
 
+**Live demo:** [Open FieldShift](https://fieldshift-nasa-space-apps-2026.netlify.app/). See the [validation index](docs/validation/README.md) for deployment status, dated checks, and their limits.
+
 It is a planning and evidence tool, not a yield forecast, crop prescription, or substitute for local agronomic advice. Its candidate rotations draw on studies from Karshi, Tashkent Region, and Khorezm, Uzbekistan. Outside those study settings, treat rankings as comparative examples until local research and expert review are available.
 
 ## What the prototype includes

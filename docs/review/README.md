@@ -8,7 +8,7 @@ This guide is an orientation to the FieldShift source tree and the evidence behi
 2. Read the [architecture guide](../ARCHITECTURE.md) for the client/server boundary, request flow, and reliability invariants.
 3. Use the component map below to follow a feature from the interface to its data provider and tests.
 4. Review the [NASA data roadmap](../data/NASA_DATA_ROADMAP.md), [attribution notes](../data/NASA_DATA_ATTRIBUTION.md), and [rotation evidence audit](../data/ROTATION_EVIDENCE_AUDIT.md) before interpreting map layers or crop-rotation scores.
-5. Check the dated records in [validation](../validation/) for the exact test scope and limitations.
+5. Use the [validation index](../validation/README.md) to find the latest deployment, functional, NASA-data, responsive, and container evidence. Each report is date-specific and states what it did not verify.
 
 ## Repository map
 
@@ -36,16 +36,16 @@ The [architecture guide](../ARCHITECTURE.md) lists key modules and details the r
 
 Use the Node.js and pnpm versions and commands in the [project README](../../README.md). CI runs the production build, functional checks, mocked load checks, and graceful-shutdown checks. The load tests use controlled local fixtures; they do not send stress traffic to NASA services.
 
-Useful records include:
+Start with the [validation index](../validation/README.md), then read the records relevant to the question:
 
 - [Latest functional and production-preview validation](../validation/FUNCTIONAL_VALIDATION_2026-10-07.md)
 - [Latest mocked server-load validation](../validation/SERVER_LOAD_VALIDATION_2026-10-07.md)
 - [Latest single-location NASA POWER live smoke check](../validation/NASA_POWER_LIVE_SMOKE_2026-10-07.md)
 - [Latest limited mobile responsive visual check](../validation/RESPONSIVE_VALIDATION_2026-10-07.md)
 - [Latest container build attempt and open verification gates](../validation/CONTAINER_BUILD_ATTEMPT_2026-10-07.md)
-- [Responsive validation](../validation/RESPONSIVE_VALIDATION_2026-10-01.md)
-- [NASA live smoke check](../validation/NASA_LIVE_SMOKE_2026-10-01.md)
-- [Container deployment preparation](../validation/CONTAINER_DEPLOYMENT_2026-10-01.md)
+- [End-to-end local and Netlify parity](../validation/END_TO_END_DEPLOY_PARITY_2026-10-07.md)
+- [Historical NASA service smoke check](../validation/NASA_LIVE_SMOKE_2026-10-01.md)
+- [Historical container deployment preparation](../validation/CONTAINER_DEPLOYMENT_2026-10-01.md)
 
 ## Interpret results carefully
 

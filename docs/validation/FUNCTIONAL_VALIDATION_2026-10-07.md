@@ -14,6 +14,10 @@ These checks ran locally on the `codex/internal` branch with Node.js 24.19.0 and
 - One low-volume request through the production route retrieved 365 paired NASA POWER daily values and all 12 historical climatology months for the Tashkent demo pin; see [the dated live smoke check](NASA_POWER_LIVE_SMOKE_2026-10-07.md).
 - Responsive checks at 320 × 655, 490 × 655, 768 × 655, 1,024 × 655, and 1,265 × 714 pixels covered the narrow mobile, tablet, compact desktop, and desktop layouts. The mobile Climate and Satellite controls scrolled to their sections and synchronized the selected item; see [responsive validation](RESPONSIVE_VALIDATION_2026-10-07.md).
 
+## Follow-up host build observation — 7 October
+
+After the successful build recorded above, a later local production-build attempt stopped with a V8 Zone Allocation failure at roughly 250 MiB. This records a failed build attempt on the validation host; it does not replace the earlier successful run. The functional suite passed at a later workspace checkpoint. Rerun the production build successfully on the release host before the next application deployment.
+
 ## Scope limits
 
 The build, unit-level adapter checks, mock load tests, and shutdown tests ran locally on Windows. The separate Netlify production smoke passed, but it was not a load test and does not verify multi-instance capacity or provider quotas. No Docker image was produced; see the [container build attempt](CONTAINER_BUILD_ATTEMPT_2026-10-07.md). The viewport checks cover one browser engine; cross-browser keyboard testing, screen-reader review, and physical-device safe-area validation remain open.

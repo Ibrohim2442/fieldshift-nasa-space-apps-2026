@@ -30,6 +30,8 @@ All checks below ran against the renamed production URL over HTTPS on 7 October.
 
 The deployed dashboard loaded NASA POWER daily and monthly history for its demo Tashkent point, displayed NASA HLS point-index history and NASA CMR metadata, and displayed the configured NEX-GDDP-CMIP6 subset. The satellite section and Leaflet map rendered. The latest HLS pixel shown at the time was dated 10 June 2026 and correctly labeled as 119-day-old archive context, not a current crop measurement.
 
+The local-to-production workflow comparison and the later asset fingerprint check are recorded in [end-to-end deployment parity](END_TO_END_DEPLOY_PARITY_2026-10-07.md).
+
 ## Operational scope
 
 - The local `pnpm test:functional` suite passed, including 10 Netlify adapter checks with zero external calls. The local build and mocked load/shutdown tests are documented in [`FUNCTIONAL_VALIDATION_2026-10-07.md`](FUNCTIONAL_VALIDATION_2026-10-07.md) and [`SERVER_LOAD_VALIDATION_2026-10-07.md`](SERVER_LOAD_VALIDATION_2026-10-07.md).
