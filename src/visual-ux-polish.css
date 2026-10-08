@@ -1,0 +1,184 @@
+/* A quieter navigation frame lets the field evidence stay in focus. */
+#root .app-shell .sidebar {
+  border-right-color: #e5e9df;
+  background: rgba(255, 255, 252, .96);
+  box-shadow: 8px 0 30px rgba(37, 52, 38, .035);
+}
+
+#root .app-shell .brand {
+  color: #263c2f;
+}
+
+#root .app-shell .brand small {
+  color: #7d8b7f;
+}
+
+#root .app-shell .side-label {
+  color: #8a968a;
+}
+
+#root .app-shell .side-item {
+  color: #68786b;
+}
+
+#root .app-shell .side-item:hover {
+  background: #f4f6ef;
+  color: #315b3d;
+}
+
+#root .app-shell .side-item.active {
+  border-color: #e1e9d9;
+  background: #edf3e7;
+  color: #2f5b3a;
+  box-shadow: inset 3px 0 #75945b;
+}
+
+#root .app-shell .satellite-tile {
+  border-color: #e5eadf;
+  background: #f6f8f1;
+  color: #547548;
+}
+
+#root .app-shell .satellite-tile b,
+#root .app-shell .profile b {
+  color: #344c3b;
+}
+
+#root .app-shell .satellite-tile span:not(.live-dot),
+#root .app-shell .profile div:nth-child(2) span {
+  color: #7b897c;
+}
+
+#root .app-shell .profile {
+  border-top-color: #e5e9df;
+}
+
+#root .app-shell .profile-more {
+  color: #788779;
+}
+
+#root .app-shell .topbar {
+  border-bottom-color: #e7e9df;
+  background: rgba(255, 255, 252, .9);
+}
+
+@media (max-width: 900px) and (min-width: 681px) {
+  #root .app-shell .welcome {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-height: 0;
+  }
+
+  #root .app-shell .welcome h1 {
+    font-size: clamp(42px, 6vw, 58px);
+  }
+
+  #root .app-shell .welcome-visual {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  #root .app-shell .sidebar {
+    border-top-color: #e1e8dc;
+    background: rgba(255, 255, 252, .96);
+    box-shadow: 0 -8px 24px rgba(36, 54, 38, .08);
+  }
+
+  #root .app-shell .sidebar > .side-item {
+    color: #69796c;
+  }
+
+  #root .app-shell .sidebar > .side-item.active {
+    border-color: #e1ead8;
+    background: #eff4e8;
+    color: #355f40;
+    box-shadow: inset 0 0 0 1px rgba(114, 148, 87, .08);
+  }
+
+  #root .app-shell .sidebar > .side-item.active .side-icon {
+    color: #547c4a;
+  }
+}
+
+@media (max-width: 420px) {
+  #root .app-shell .topbar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 54px;
+    padding: 6px 9px;
+  }
+
+  #root .app-shell .crumb {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 140px;
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #root .app-shell .top-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    width: auto;
+    gap: 5px;
+  }
+
+  #root .app-shell .top-actions > :is(.tour-trigger, .export-button, .icon-button) {
+    display: grid;
+    flex: 0 0 35px;
+    place-items: center;
+    width: 35px;
+    min-width: 35px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 11px;
+    font-size: 0;
+  }
+
+  #root .app-shell .top-actions .tour-trigger {
+    grid-column: auto;
+    overflow: visible;
+  }
+
+  #root .app-shell .weather-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #root .app-shell .weather-stats > div {
+    min-width: 0;
+    min-height: 82px;
+    padding: 10px 6px;
+  }
+
+  #root .app-shell .weather-stats b {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  #root .app-shell .weather-stats b small {
+    margin-left: 2px;
+    font-size: 10px;
+  }
+
+  #root .app-shell .weather-stats > div > span {
+    font-size: 8px;
+    letter-spacing: .04em;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #root .app-shell .side-item {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+}
