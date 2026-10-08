@@ -416,6 +416,107 @@ function SoilGridCard({ context, status, hasCoordinates, onLoad }: { context: So
   return <section className="soilgrid-card" aria-live="polite"><div className="soilgrid-head"><span className="soilgrid-mark"><Layers size={15}/></span><div><b>Landscape soil context</b><span>ISRIC SoilGrids · regional model · 250 m source cells</span></div><button className="soilgrid-load" onClick={onLoad} disabled={!hasCoordinates||status==='loading'}>{status==='loading'?'Loading…':context?'Refresh context':'Load context'}</button></div><p className="soilgrid-status">{statusText}</p>{context?.available&&<div className="soilgrid-metrics"><span><b>{value(context.values.clayPct,1)}<small>%</small></b><span>CLAY · 0–5 CM</span><i>{context.validCells.clayPct} valid cells</i></span><span><b>{value(context.values.organicCarbon,1)}<small>g/kg</small></b><span>ORGANIC C · 0–5 CM</span><i>{context.validCells.organicCarbon} valid cells</i></span><span><b>{value(context.values.phWater,1)}</b><span>pH IN WATER · 0–5 CM</span><i>{context.validCells.phWater} valid cells</i></span></div>}<div className="soilgrid-foot"><span>Clicking sends the selected coordinates to ISRIC WCS. Values summarize the ~1 km neighborhood’s SoilGrids Q0.5 predictions; they are model context, not a field test or rotation prescription. SoilGrids data: CC BY 4.0.</span><a href="https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_02.html" target="_blank" rel="noreferrer">Data + limits <ExternalLink size={10}/></a></div></section>
 }
 
+type FieldAtlasHeroProps = {
+  fieldCoordinates: FieldCoordinates | null
+  live: boolean
+  climate: ClimateSnapshot
+  onStartPlanning: () => void
+  onExploreSatellite: () => void
+}
+
+function FieldAtlasHero({ fieldCoordinates, live, climate, onStartPlanning, onExploreSatellite }: FieldAtlasHeroProps) {
+  const locationLabel = fieldCoordinates
+    ? `${Math.abs(fieldCoordinates.latitude).toFixed(2)}°${fieldCoordinates.latitude >= 0 ? 'N' : 'S'} · ${Math.abs(fieldCoordinates.longitude).toFixed(2)}°${fieldCoordinates.longitude >= 0 ? 'E' : 'W'}`
+    : 'Waiting for valid field coordinates'
+
+  return (
+    <section className="welcome" aria-labelledby="welcome-title">
+      <div className="welcome-copy">
+        <div className="kicker"><span className="kicker-line" />FIELD ADAPTATION · NASA SPACE APPS</div>
+        <h1 id="welcome-title">Plan for a more<br /><em>resilient</em> season.</h1>
+        <p>Turn NASA Earth observations and local field context into crop-rotation options you can compare, question, and refine.</p>
+        <div className="welcome-actions">
+          <button type="button" className="hero-button primary" onClick={onStartPlanning}>Start planning <ArrowRight size={15} /></button>
+          <button type="button" className="hero-button secondary" onClick={onExploreSatellite}>Explore satellite data <Satellite size={15} /></button>
+        </div>
+        <div className="welcome-footnote"><span className="live-dot on" />Decision support grounded in visible evidence</div>
+      </div>
+
+      <div className="welcome-visual">
+        <div className="hero-plot">
+          <div className="hero-plot-header">
+            <span>FIELD ATLAS / ILLUSTRATION</span>
+            <span><i className="live-dot on" /> NASA-READY LAYOUT</span>
+          </div>
+          <svg className="hero-field-art" viewBox="0 0 520 280" role="img" aria-label="Illustration of agricultural field parcels viewed from orbit">
+            <defs>
+              <linearGradient id="fieldshift-land" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stopColor="#41694a" />
+                <stop offset="1" stopColor="#172f25" />
+              </linearGradient>
+              <radialGradient id="fieldshift-glow">
+                <stop offset="0" stopColor="#d9ee78" stopOpacity=".28" />
+                <stop offset="1" stopColor="#d9ee78" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="520" height="280" fill="url(#fieldshift-land)" />
+            <circle cx="360" cy="135" r="166" fill="url(#fieldshift-glow)" />
+            <g fill="none" stroke="#c5d777" strokeOpacity=".18">
+              <path d="M-40 204C38 158 106 147 172 153s105 42 170 39 117-30 225-76" />
+              <path d="M-36 220C45 173 111 164 175 169s105 42 171 39 116-30 221-75" />
+              <path d="M-30 237C49 190 119 180 180 186s102 40 169 37 116-29 219-75" />
+              <path d="M-24 253C55 207 123 197 185 203s101 40 168 37 115-29 218-74" />
+              <path d="M-21 268C59 223 128 214 190 219s101 39 167 36 115-28 218-73" />
+            </g>
+            <g transform="rotate(-18 263 136)">
+              <path d="M64 40h205v68H64z" fill="#7d9251" />
+              <path d="M278 40h190v68H278z" fill="#a0a561" />
+              <path d="M64 114h126v107H64z" fill="#9a9f58" />
+              <path d="M199 114h269v107H199z" fill="#567b4d" />
+              <path d="M64 40v181M194 40v181M273 40v181M468 40v181M64 109h404M64 115h404M64 226h404" fill="none" stroke="#d8dd9c" strokeOpacity=".56" strokeWidth="2" />
+              <path d="M74 47v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m78-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55" fill="none" stroke="#d7e79b" strokeOpacity=".23" strokeWidth="1" />
+            </g>
+            <circle cx="346" cy="124" r="33" fill="none" stroke="#d9ee78" strokeOpacity=".33" strokeDasharray="3 6" />
+            <circle cx="346" cy="124" r="18" fill="#d9ee78" fillOpacity=".12" />
+            <circle cx="346" cy="124" r="5" fill="#e4f58b" />
+            <path d="M352 118l44-37" fill="none" stroke="#e4f58b" strokeWidth="1.5" />
+            <rect x="392" y="53" width="96" height="32" rx="8" fill="#eef3cf" />
+            <text x="402" y="66" fill="#39543b" fontSize="8" fontFamily="monospace" letterSpacing="1">FIELD POINT</text>
+            <text x="402" y="78" fill="#39543b" fontSize="9" fontFamily="monospace">FARM / INPUTS</text>
+            <path d="M48 32h72M48 32v24M472 248h-72M472 248v-24" fill="none" stroke="#e4f58b" strokeOpacity=".6" strokeWidth="1" />
+          </svg>
+          <div className="hero-plot-caption">
+            <span>{locationLabel}</span>
+            <span>Illustrative field view · not a measured boundary</span>
+          </div>
+        </div>
+
+        <div className="hero-observation">
+          <div className="hero-observation-heading">
+            <span className="hero-weather-icon"><CloudSun size={17} /></span>
+            <div>
+              <small>NASA POWER · DAILY CLIMATE</small>
+              <b>{live ? 'Latest complete 12-month context' : 'Ready when your field is set'}</b>
+            </div>
+            <span className={`hero-data-state ${live ? 'ready' : ''}`}>
+              <i className={`live-dot ${live ? 'on' : ''}`} />{live ? 'LIVE' : 'STANDBY'}
+            </span>
+          </div>
+          <div className="hero-observation-stats">
+            <div><small>PRECIPITATION</small><b>{live ? Math.round(climate.rain) : '—'}<span>{live ? ' mm' : ''}</span></b></div>
+            <div><small>MEAN TEMPERATURE</small><b>{live ? climate.temp.toFixed(1) : '—'}<span>{live ? ' °C' : ''}</span></b></div>
+            <div className="hero-observation-period">
+              {live && climate.periodStart && climate.periodEnd
+                ? `${displayPowerDate(climate.periodStart)} — ${displayPowerDate(climate.periodEnd)}`
+                : 'Load a valid field location to see NASA data'}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function App() {
   const [lat, setLat] = useState('41.30'), [lon, setLon] = useState('69.24')
   const [climateLocation, setClimateLocation] = useState<FieldCoordinates|null>(null)
@@ -1228,8 +1329,8 @@ function App() {
           <article className="demo-tour-step"><div className="demo-step-title"><span>03</span><div><b>Audit the NASA evidence</b><small>40 seconds · Date, scale, limitation</small></div></div><div className="demo-tour-script"><span>Say this</span><p>{hlsDemoCue} Map colors are regional browse imagery, not point measurements. SMAP L4 is ~9 km model-assimilated context; POWER root wetness is a separate model signal, and neither is a field probe. NASA CMR archive footprints are shown separately from sampled pixels; their presence does not mean a valid observation was read.</p></div><button className="demo-step-link" onClick={()=>closeDemoTourAndNavigate('satellite')}>Show NASA observations <ArrowRight size={13}/></button></article>
         </div>
         <div className="demo-tour-foot"><span><b>Close with:</b> “A planning conversation starter, not a prescription.”</span></div>
-      </aside>}      <div className="content"><div className="welcome"><div><div className="kicker"><span className="kicker-line"/>FIELD ADAPTATION · NASA SPACE APPS</div><h1>Plan for a more<br/><em>resilient</em> season.</h1><p>Explore crop sequences shaped by your local climate, soil, and priorities. Make the trade-offs visible before the season begins.</p></div><div className="welcome-badge"><div className="badge-orbit"><Satellite size={24}/></div><div><b>Earth observations</b><span>turned into farm context</span></div></div></div>
-        <div className="workspace-grid"><section className="planner panel"><div className="section-title"><div><div className="step-label">01 <span>FIELD PROFILE</span></div><h2>Tell us about your field</h2><p>Adjust the context to make the comparison more relevant.</p></div><span className="optional-pill">EDITABLE INPUTS</span></div>
+      </aside>}      <div className="content"><FieldAtlasHero fieldCoordinates={fieldCoordinates} live={live} climate={climate} onStartPlanning={() => scrollToSection('planner')} onExploreSatellite={() => scrollToSection('satellite')} />
+        <div className="workspace-grid"><section className="planner panel" id="planner" aria-labelledby="planner-title"><div className="section-title"><div><div className="step-label">01 <span>FIELD PROFILE</span></div><h2 id="planner-title">Tell us about your field</h2><p>Adjust the context to make the comparison more relevant.</p></div><span className="optional-pill">EDITABLE INPUTS</span></div>
           <div className="form-grid"><label className="form-field full"><span className="field-label">Field location <span className="field-hint">LATITUDE · LONGITUDE</span></span><div className="coords"><MapPin size={15}/><input value={lat} onChange={e => editCoordinates(e.target.value,lon)} aria-label="Latitude"/><span className="coord-divider"/><input value={lon} onChange={e => editCoordinates(lat,e.target.value)} aria-label="Longitude"/><button className="coord-go" onClick={() => void loadClimate()} aria-label="Load NASA climate data"><ArrowRight size={16}/></button></div></label>
             <label className="form-field"><span className="field-label">Soil texture</span><select value={soil} onChange={e => setSoil(e.target.value as SoilTexture)}><option>Loam</option><option>Sandy</option><option>Clay</option></select></label><label className="form-field"><span className="field-label">Water availability</span><select value={water} onChange={e => setWater(e.target.value as WaterAvailability)}><option>Limited</option><option>Moderate</option><option>Reliable</option></select></label>
             <label className="form-field"><span className="field-label">Farming system</span><select value={farmSystem} onChange={e => setFarmSystem(e.target.value as FarmSystem)}><option value="dryland">Rainfed / dryland</option><option value="irrigated">Irrigated</option></select></label><label className="form-field"><span className="field-label">Previous crop</span><select value={previous} onChange={e => setPrevious(e.target.value)}><option>Cotton</option><option>Winter wheat</option><option>Maize</option><option>Pulses</option></select></label>

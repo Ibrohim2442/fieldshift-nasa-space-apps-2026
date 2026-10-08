@@ -1,0 +1,1618 @@
+:root {
+  color-scheme: light;
+  --atlas-ink: #1d3025;
+  --atlas-muted: #718076;
+  --atlas-line: #e2e3d8;
+  --atlas-paper: #f4f3eb;
+  --atlas-card: #fffefa;
+  --atlas-forest: #17372b;
+  --atlas-forest-soft: #284f3a;
+  --atlas-leaf: #547c58;
+  --atlas-citrus: #d9ed78;
+  --atlas-blue: #b4d9d7;
+}
+
+body {
+  color: var(--atlas-ink);
+  background: var(--atlas-paper);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+#root .app-shell {
+  color: var(--atlas-ink);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(223, 228, 196, .25), transparent 33rem),
+    var(--atlas-paper);
+}
+
+#root .app-shell .sidebar {
+  width: 248px;
+  padding: 28px 16px 20px;
+  border-right: 1px solid rgba(227, 236, 222, .12);
+  background:
+    radial-gradient(circle at 8% 3%, rgba(126, 158, 90, .12), transparent 17rem),
+    linear-gradient(180deg, #18382c 0%, #102d23 100%);
+  box-shadow: 12px 0 38px rgba(20, 43, 31, .10);
+}
+
+#root .app-shell .brand {
+  gap: 12px;
+  padding: 0 8px;
+  color: #f4f3e9;
+  font-size: 20px;
+  letter-spacing: -.9px;
+}
+
+#root .app-shell .brand small {
+  margin-top: 4px;
+  color: #a8bb9e;
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+
+#root .app-shell .brand-mark {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(228, 241, 162, .2);
+  border-radius: 13px;
+  background: var(--atlas-citrus);
+  color: var(--atlas-forest);
+  box-shadow: 0 5px 20px rgba(8, 24, 17, .2);
+}
+
+#root .app-shell .side-label {
+  margin: 56px 0 11px;
+  color: #94aa96;
+  font-size: 9px;
+  letter-spacing: .19em;
+}
+
+#root .app-shell .side-item {
+  min-height: 47px;
+  margin: 0 0 5px;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #c0cec1;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+#root .app-shell .side-item:hover {
+  background: rgba(255, 255, 255, .07);
+  color: #fffdf1;
+  transform: translateX(2px);
+}
+
+#root .app-shell .side-item.active {
+  border-color: rgba(222, 239, 148, .16);
+  background: linear-gradient(100deg, rgba(217, 237, 120, .17), rgba(217, 237, 120, .07));
+  color: #e4f28d;
+  box-shadow: inset 3px 0 var(--atlas-citrus);
+  font-weight: 650;
+}
+
+#root .app-shell .side-icon {
+  color: currentColor;
+}
+
+#root .app-shell .satellite-tile {
+  padding: 13px 11px;
+  border-color: rgba(211, 229, 202, .16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .055);
+  color: #d9e891;
+}
+
+#root .app-shell .satellite-tile b,
+#root .app-shell .profile b {
+  color: #eef1df;
+  font-size: 10px;
+}
+
+#root .app-shell .satellite-tile span:not(.live-dot),
+#root .app-shell .profile div:nth-child(2) span {
+  color: #a7b7a7;
+  font-size: 9px;
+}
+
+#root .app-shell .profile {
+  border-top-color: rgba(211, 229, 202, .16);
+}
+
+#root .app-shell .avatar {
+  background: #d9ed78;
+  color: #254431;
+}
+
+#root .app-shell .profile-more {
+  color: #9db29f;
+}
+
+#root .app-shell .main {
+  min-width: 0;
+  background: transparent;
+}
+
+#root .app-shell .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  min-height: 72px;
+  height: auto;
+  padding: 10px clamp(22px, 3.5vw, 54px);
+  border-bottom-color: rgba(218, 221, 207, .9);
+  background: rgba(247, 246, 239, .9);
+  box-shadow: 0 5px 24px rgba(37, 48, 36, .035);
+  backdrop-filter: blur(18px);
+}
+
+#root .app-shell .crumb {
+  color: #768178;
+  font-size: 11px;
+}
+
+#root .app-shell .crumb b {
+  color: #314538;
+}
+
+#root .app-shell .top-actions {
+  gap: 8px;
+}
+
+#root .app-shell .season {
+  min-height: 35px;
+  padding: 0 11px;
+  border: 1px solid #e4e5d8;
+  border-radius: 999px;
+  background: #fbfaf4;
+  color: #69776d;
+  font-size: 9px;
+}
+
+#root .app-shell .tour-trigger,
+#root .app-shell .export-button,
+#root .app-shell .icon-button {
+  min-height: 39px;
+  border: 1px solid #dfe2d6;
+  border-radius: 11px;
+  background: #fffefa;
+  color: #385441;
+  font-size: 11px;
+  box-shadow: 0 2px 5px rgba(37, 48, 36, .035);
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+#root .app-shell .tour-trigger:hover,
+#root .app-shell .export-button:hover,
+#root .app-shell .icon-button:hover {
+  border-color: #a9bd9e;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(37, 65, 44, .09);
+  transform: translateY(-1px);
+}
+
+#root .app-shell .content {
+  width: 100%;
+  max-width: 1540px;
+  padding: 34px clamp(22px, 3.5vw, 54px) 40px;
+}
+
+#root .app-shell .welcome {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(330px, .97fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  min-height: 365px;
+  margin: 0 0 26px;
+  padding: clamp(30px, 4vw, 48px);
+  overflow: hidden;
+  border: 1px solid #234938;
+  border-radius: 27px;
+  background:
+    radial-gradient(ellipse at 84% 50%, rgba(76, 116, 69, .38), transparent 23rem),
+    linear-gradient(122deg, #17382b 0%, #17382b 48%, #1b4432 100%);
+  box-shadow: 0 22px 60px rgba(25, 50, 35, .14);
+}
+
+#root .app-shell .welcome::before {
+  position: absolute;
+  z-index: -1;
+  top: -205px;
+  left: 37%;
+  width: 620px;
+  height: 620px;
+  border: 1px solid rgba(214, 236, 152, .08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 37px rgba(214, 236, 152, .025), 0 0 0 86px rgba(214, 236, 152, .018);
+  content: "";
+  pointer-events: none;
+}
+
+#root .app-shell .welcome::after {
+  display: none;
+}
+
+#root .app-shell .welcome-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 610px;
+}
+
+#root .app-shell .welcome .kicker {
+  gap: 10px;
+  color: #d7e785;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .19em;
+}
+
+#root .app-shell .welcome .kicker-line {
+  width: 25px;
+  height: 2px;
+  background: var(--atlas-citrus);
+}
+
+#root .app-shell .welcome h1 {
+  max-width: 660px;
+  margin: 22px 0 17px;
+  color: #f7f3e4;
+  font: 500 clamp(46px, 5.15vw, 70px)/.99 Georgia, "Times New Roman", serif;
+  letter-spacing: -2.9px;
+}
+
+#root .app-shell .welcome h1 em {
+  color: var(--atlas-citrus);
+  font-style: italic;
+}
+
+#root .app-shell .welcome p {
+  max-width: 500px;
+  margin: 0;
+  color: #c4d1c1;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+#root .app-shell .welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+#root .app-shell .hero-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+#root .app-shell .hero-button:hover {
+  transform: translateY(-2px);
+}
+
+#root .app-shell .hero-button.primary {
+  border-color: #e8f19c;
+  background: var(--atlas-citrus);
+  color: #203c2b;
+  box-shadow: 0 8px 22px rgba(8, 22, 16, .16);
+}
+
+#root .app-shell .hero-button.primary:hover {
+  background: #e4f58b;
+  box-shadow: 0 10px 25px rgba(8, 22, 16, .23);
+}
+
+#root .app-shell .hero-button.secondary {
+  border-color: rgba(223, 236, 215, .25);
+  background: rgba(255, 255, 255, .045);
+  color: #f0f1df;
+}
+
+#root .app-shell .hero-button.secondary:hover {
+  background: rgba(255, 255, 255, .11);
+}
+
+#root .app-shell .welcome-footnote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 23px;
+  color: #a9bea8;
+  font-size: 10px;
+}
+
+#root .app-shell .welcome-visual {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+#root .app-shell .hero-plot {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(229, 240, 202, .22);
+  border-radius: 18px;
+  background: #17382b;
+  box-shadow: 0 15px 36px rgba(9, 24, 17, .25);
+}
+
+#root .app-shell .hero-plot-header,
+#root .app-shell .hero-plot-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #d5e5be;
+  font: 8px var(--mono);
+  letter-spacing: .11em;
+}
+
+#root .app-shell .hero-plot-header {
+  min-height: 37px;
+  padding: 0 15px;
+  border-bottom: 1px solid rgba(222, 237, 207, .13);
+  background: rgba(10, 31, 22, .15);
+}
+
+#root .app-shell .hero-plot-header > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b7c99f;
+}
+
+#root .app-shell .hero-plot-header .live-dot {
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  box-shadow: 0 0 0 3px rgba(214, 234, 117, .13);
+}
+
+#root .app-shell .hero-field-art {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 17vw, 218px);
+}
+
+#root .app-shell .hero-plot-caption {
+  min-height: 36px;
+  padding: 0 15px;
+  border-top: 1px solid rgba(222, 237, 207, .12);
+  color: #e1ebcb;
+  font-size: 7px;
+  letter-spacing: .06em;
+}
+
+#root .app-shell .hero-plot-caption span:last-child {
+  color: #a9bba4;
+  text-align: right;
+}
+
+#root .app-shell .hero-observation {
+  position: relative;
+  padding: 13px 15px 12px;
+  border: 1px solid rgba(230, 234, 211, .84);
+  border-radius: 15px;
+  background: #f6f4e9;
+  box-shadow: 0 12px 26px rgba(8, 24, 16, .18);
+  color: var(--atlas-ink);
+}
+
+#root .app-shell .hero-observation-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+#root .app-shell .hero-weather-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: #e6ead3;
+  color: #436549;
+}
+
+#root .app-shell .hero-observation-heading > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+#root .app-shell .hero-observation-heading small,
+#root .app-shell .hero-observation-stats small {
+  color: #798276;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+
+#root .app-shell .hero-observation-heading b {
+  overflow: hidden;
+  color: #2b4433;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#root .app-shell .hero-data-state {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 7px;
+  border: 1px solid #e3e3d6;
+  border-radius: 999px;
+  color: #788176;
+  font: 7px var(--mono);
+  letter-spacing: .08em;
+}
+
+#root .app-shell .hero-data-state.ready {
+  border-color: #d7e2b5;
+  background: #edf1db;
+  color: #4c6a47;
+}
+
+#root .app-shell .hero-data-state .live-dot {
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  box-shadow: none;
+}
+
+#root .app-shell .hero-observation-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 11px 0 0 41px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5d8;
+}
+
+#root .app-shell .hero-observation-stats > div:not(.hero-observation-period) {
+  display: grid;
+  gap: 4px;
+}
+
+#root .app-shell .hero-observation-stats b {
+  color: #234531;
+  font: 600 20px/1 Manrope, sans-serif;
+  letter-spacing: -.7px;
+}
+
+#root .app-shell .hero-observation-stats b span {
+  color: #73816f;
+  font: 500 10px "DM Sans", sans-serif;
+  letter-spacing: 0;
+}
+
+#root .app-shell .hero-observation-period {
+  grid-column: 1 / -1;
+  color: #858b7d;
+  font-size: 8px;
+}
+
+#root .app-shell .workspace-grid {
+  grid-template-columns: minmax(320px, .87fr) minmax(0, 1.13fr);
+  align-items: start;
+  gap: 22px;
+}
+
+#root .app-shell .panel {
+  border-color: #e1e2d7;
+  border-radius: 21px;
+  background: var(--atlas-card);
+  box-shadow: 0 14px 40px rgba(45, 53, 40, .055);
+}
+
+#root .app-shell .planner {
+  padding: 26px 25px 0;
+  scroll-margin-top: 88px;
+}
+
+#root .app-shell .section-title,
+#root .app-shell .results-title,
+#root .app-shell .climate-heading,
+#root .app-shell .orbit-head {
+  gap: 16px;
+}
+
+#root .app-shell .section-title h2,
+#root .app-shell .results-title h2,
+#root .app-shell .orbit-head h2 {
+  margin: 8px 0 5px;
+  color: #263a2d;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.75px;
+}
+
+#root .app-shell .section-title p,
+#root .app-shell .results-title p,
+#root .app-shell .orbit-head p {
+  color: #778176;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#root .app-shell .step-label {
+  color: #627b57;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+#root .app-shell .step-label span {
+  color: #889183;
+  font-size: 8px;
+  letter-spacing: .15em;
+}
+
+#root .app-shell .optional-pill,
+#root .app-shell .result-count {
+  border: 1px solid #e4e5d9;
+  border-radius: 999px;
+  background: #f7f7ef;
+  color: #68776a;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+
+#root .app-shell .form-grid {
+  gap: 18px 14px;
+  margin-top: 24px;
+}
+
+#root .app-shell .field-label {
+  color: #344a39;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#root .app-shell .field-hint {
+  color: #899185;
+  font-size: 8px;
+  letter-spacing: .11em;
+}
+
+#root .app-shell .coords,
+#root .app-shell .form-field select,
+#root .app-shell .unit-input {
+  min-height: 45px;
+  border: 1px solid #dfe3d7;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(37, 48, 36, .025);
+}
+
+#root .app-shell .coords input,
+#root .app-shell .unit-input input,
+#root .app-shell .form-field select {
+  color: #304637;
+  font-size: 12px;
+}
+
+#root .app-shell .coords:focus-within,
+#root .app-shell .unit-input:focus-within,
+#root .app-shell .form-field select:focus-visible {
+  border-color: #81975e;
+  box-shadow: 0 0 0 3px rgba(163, 187, 91, .18);
+}
+
+#root .app-shell .coord-go {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--atlas-forest);
+  color: #edf49e;
+  box-shadow: none;
+}
+
+#root .app-shell .coord-go:hover {
+  background: #2a5a3e;
+}
+
+#root .app-shell .segmented {
+  min-height: 44px;
+  height: auto;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e2e5d9;
+  border-radius: 12px;
+  background: #f3f4eb;
+}
+
+#root .app-shell .segmented button {
+  min-width: 0;
+  min-height: 36px;
+  border-radius: 9px;
+  color: #657467;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#root .app-shell .segmented button.chosen {
+  background: #fffefa;
+  color: #2e5639;
+  box-shadow: 0 2px 8px rgba(40, 59, 40, .11);
+}
+
+#root .app-shell .salinity-priority {
+  min-height: 42px;
+  border-color: #e1e4d9;
+  border-radius: 10px;
+  color: #526858;
+  font-size: 11px;
+}
+
+#root .app-shell .salinity-priority.chosen {
+  border-color: #a8ba72;
+  background: #f0f3dd;
+  color: #31583a;
+}
+
+#root .app-shell .priority-help,
+#root .app-shell .horizon-help,
+#root .app-shell .soil-help {
+  color: #828a7c;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+#root .app-shell .soilgrid-card,
+#root .app-shell .station-check,
+#root .app-shell .icasa-export,
+#root .app-shell .climate-history-card,
+#root .app-shell .nex-card,
+#root .app-shell .nisar-card,
+#root .app-shell .hls-field-card,
+#root .app-shell .hls-availability-card {
+  border-color: #e3e5d9;
+  border-radius: 14px;
+}
+
+#root .app-shell .soilgrid-card,
+#root .app-shell .station-check,
+#root .app-shell .climate-history-card {
+  background: #fafaf4;
+}
+
+#root .app-shell .climate {
+  margin: 26px -25px 0;
+  padding: 24px 25px 22px;
+  border-top-color: #e5e5da;
+  border-radius: 0 0 21px 21px;
+  background: linear-gradient(180deg, #f6f6ef 0%, #fbfaf5 100%);
+  scroll-margin-top: 84px;
+}
+
+#root .app-shell .climate-heading h3 {
+  margin: 7px 0 0;
+  color: #2e4433;
+  font-size: 17px;
+  letter-spacing: -.45px;
+}
+
+#root .app-shell .data-tag {
+  padding: 7px 10px;
+  border: 1px solid #e0e3d7;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #707d70;
+  font-size: 8px;
+}
+
+#root .app-shell .data-tag.fresh {
+  border-color: #d4dfb9;
+  background: #eef2df;
+  color: #4a6845;
+}
+
+#root .app-shell .climate-loc {
+  margin: 17px 0 12px;
+  padding: 12px;
+  border: 1px solid #e4e5da;
+  border-radius: 13px;
+  background: #fffefa;
+}
+
+#root .app-shell .location-icon {
+  border-radius: 9px;
+  background: #edf0de;
+  color: #526d48;
+}
+
+#root .app-shell .climate-loc b {
+  color: #314837;
+  font-size: 11px;
+}
+
+#root .app-shell .climate-loc span:not(.location-icon) {
+  color: #798276;
+  font-size: 9px;
+}
+
+#root .app-shell .weather-stats {
+  gap: 0;
+  padding: 9px 0 14px;
+}
+
+#root .app-shell .weather-stats > div {
+  min-width: 0;
+  padding: 2px 11px;
+  border-right: 1px solid #e5e5d9;
+  color: #6f8b60;
+}
+
+#root .app-shell .weather-stats > div:first-child {
+  padding-left: 0;
+}
+
+#root .app-shell .weather-stats > div:last-child {
+  border-right: 0;
+}
+
+#root .app-shell .weather-stats b {
+  color: #294634;
+  font: 600 24px/1 Manrope, sans-serif;
+  letter-spacing: -1.1px;
+}
+
+#root .app-shell .weather-stats b small {
+  color: #72816e;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+#root .app-shell .weather-stats span {
+  color: #899084;
+  font-size: 7px;
+  letter-spacing: .1em;
+}
+
+#root .app-shell .climate-context-row,
+#root .app-shell .climate-reference-note,
+#root .app-shell .water-note {
+  color: #778175;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+#root .app-shell .anomaly {
+  padding: 5px 7px;
+  border: 1px solid #e3e4d6;
+  border-radius: 999px;
+  background: #f7f6ec;
+  color: #61714f;
+  font-size: 8px;
+}
+
+#root .app-shell .rain-chart {
+  margin-top: 14px;
+  padding: 13px 13px 10px;
+  border: 1px solid #e4e5da;
+  border-radius: 13px;
+  background: #fffefa;
+}
+
+#root .app-shell .chart-label {
+  color: #6e796a;
+  font: 8px var(--mono);
+  letter-spacing: .09em;
+}
+
+#root .app-shell .chart-label > span {
+  color: #818a7d;
+  font: 8px "DM Sans", sans-serif;
+  letter-spacing: 0;
+}
+
+#root .app-shell .climate-mini-metrics {
+  gap: 0;
+  margin-top: 13px;
+  padding: 13px 0;
+  border-top-color: #e4e5da;
+}
+
+#root .app-shell .climate-mini-metrics span {
+  min-height: 48px;
+  padding: 6px 8px;
+  border-right: 1px solid #e8e8de;
+  border-bottom: 1px solid #e8e8de;
+}
+
+#root .app-shell .climate-mini-metrics span:nth-child(4n) {
+  border-right: 0;
+}
+
+#root .app-shell .climate-mini-metrics span:nth-last-child(-n + 4) {
+  border-bottom: 0;
+}
+
+#root .app-shell .climate-mini-metrics b {
+  color: #3b6341;
+  font: 600 14px Manrope, sans-serif;
+}
+
+#root .app-shell .climate-mini-metrics small {
+  color: #80887c;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+#root .app-shell .water-note {
+  margin-top: 4px;
+  color: #858b7e;
+}
+
+#root .app-shell .source-foot {
+  gap: 8px 13px;
+  color: #69776a;
+}
+
+#root .app-shell .source-foot a,
+#root .app-shell .source-link {
+  color: #456e4a;
+}
+
+#root .app-shell .results {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid #e1e2d7;
+  border-radius: 21px;
+  background: var(--atlas-card);
+  box-shadow: 0 14px 40px rgba(45, 53, 40, .055);
+  scroll-margin-top: 84px;
+}
+
+#root .app-shell .results-title h2 {
+  margin-top: 8px;
+}
+
+#root .app-shell .result-count {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  color: #34593c;
+  font-weight: 700;
+}
+
+#root .app-shell .result-count span {
+  color: #7b8577;
+  font-weight: 500;
+}
+
+#root .app-shell .pathway-list {
+  gap: 10px;
+  margin-top: 21px;
+}
+
+#root .app-shell .pathway-card {
+  min-width: 0;
+  padding: 15px 15px 13px;
+  border: 1px solid #e3e5da;
+  border-radius: 15px;
+  background: #fffefa;
+  box-shadow: 0 3px 10px rgba(42, 50, 37, .025);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+#root .app-shell .pathway-card:hover {
+  border-color: #c4d1ae;
+  box-shadow: 0 8px 22px rgba(42, 67, 44, .075);
+  transform: translateY(-1px);
+}
+
+#root .app-shell .pathway-card.selected {
+  border-color: #82975c;
+  background: linear-gradient(150deg, #fbfcf2, #fffefa 75%);
+  box-shadow: 0 0 0 2px rgba(143, 164, 93, .12), 0 8px 20px rgba(42, 67, 44, .06);
+}
+
+#root .app-shell .pathway-select {
+  color: inherit;
+}
+
+#root .app-shell .rank {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e2e6d6;
+  border-radius: 9px;
+  background: #f2f3e6;
+  color: #596e4b;
+  font: 9px var(--mono);
+}
+
+#root .app-shell .pathway-heading h3 {
+  color: #2d4433;
+  font-size: 14px;
+  letter-spacing: -.25px;
+}
+
+#root .app-shell .pathway-heading p {
+  margin-top: 4px;
+  color: #7b8579;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+#root .app-shell .fit-badge {
+  border: 1px solid #d5e1b2;
+  border-radius: 999px;
+  background: #eff3dc;
+  color: #557344;
+  font: 7px var(--mono);
+  letter-spacing: .06em;
+}
+
+#root .app-shell .crop-sequence {
+  gap: 5px;
+  margin: 13px 0;
+  padding: 9px;
+  border: 1px solid #e8e8dc;
+  border-radius: 11px;
+  background: #f7f7ef;
+}
+
+#root .app-shell .crop-step {
+  gap: 5px;
+  color: #596b59;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+#root .app-shell .crop-icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(57, 94, 58, .13);
+  border-radius: 8px;
+  background: #e8eedb;
+  color: #50724a;
+}
+
+#root .app-shell .sequence-arrow {
+  color: #9aa48c;
+}
+
+#root .app-shell .score-row {
+  gap: 10px;
+}
+
+#root .app-shell .score-label {
+  color: #758073;
+  font-size: 8px;
+}
+
+#root .app-shell .score-label b {
+  color: #355940;
+  font: 600 11px Manrope, sans-serif;
+}
+
+#root .app-shell .score-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ebede3;
+}
+
+#root .app-shell .score-track span {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #82984e, #bfd56f);
+}
+
+#root .app-shell .score:nth-child(2) .score-track span {
+  background: linear-gradient(90deg, #619083, #9cc5af);
+}
+
+#root .app-shell .score:nth-child(3) .score-track span {
+  background: linear-gradient(90deg, #b58652, #dbbe78);
+}
+
+#root .app-shell .tradeoff {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid #e7e8de;
+  color: #707b6e;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+#root .app-shell .evidence-line {
+  color: #697d64;
+  font-size: 8px;
+}
+
+#root .app-shell .evidence-line a,
+#root .app-shell .evidence-link {
+  color: #446d49;
+}
+
+#root .app-shell .method-note {
+  margin-top: 15px;
+  padding: 13px 14px;
+  border: 1px solid #e0e5d3;
+  border-radius: 13px;
+  background: #f3f5e9;
+  color: #697664;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+#root .app-shell .method-note b {
+  color: #405b40;
+}
+
+#root .app-shell .method-details {
+  border-color: #e3e5da;
+  color: #707b6e;
+}
+
+#root .app-shell .method-details summary {
+  color: #4d6849;
+}
+
+#root .app-shell .advisor {
+  border: 1px solid #e3e5d9;
+  border-radius: 15px;
+  background: #fbfaf4;
+}
+
+#root .app-shell .advisor-heading b {
+  color: #304637;
+  font-size: 11px;
+}
+
+#root .app-shell .advisor-heading span,
+#root .app-shell .advisor small {
+  color: #788378;
+}
+
+#root .app-shell .advisor-icon {
+  border-radius: 10px;
+  background: #e9edda;
+  color: #4d714b;
+}
+
+#root .app-shell .advisor-answer {
+  border: 1px solid #dce5cf;
+  background: #f1f4e8;
+  color: #485f48;
+}
+
+#root .app-shell .orbit-panel {
+  margin-top: 25px;
+  padding: 27px;
+  border-color: #e0e2d7;
+  border-radius: 22px;
+  background: var(--atlas-card);
+  box-shadow: 0 14px 40px rgba(45, 53, 40, .055);
+  scroll-margin-top: 84px;
+}
+
+#root .app-shell .orbit-head h2 {
+  margin-top: 7px;
+}
+
+#root .app-shell .orbit-head p {
+  max-width: 670px;
+}
+
+#root .app-shell .orbit-source {
+  border: 1px solid #e2e5d8;
+  border-radius: 999px;
+  background: #f7f7ef;
+  color: #607359;
+  font-size: 9px;
+}
+
+#root .app-shell .map-tools,
+#root .app-shell .field-boundary-tools {
+  gap: 8px;
+}
+
+#root .app-shell .map-chip,
+#root .app-shell .map-pick-button {
+  min-height: 37px;
+  padding: 8px 11px;
+  border: 1px solid #e1e5d9;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #607060;
+  font-size: 9px;
+  font-weight: 600;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+#root .app-shell .map-chip:hover,
+#root .app-shell .map-pick-button:hover {
+  border-color: #bdcbaa;
+  background: #f6f7ec;
+  color: #35563c;
+}
+
+#root .app-shell .map-chip.active,
+#root .app-shell .map-pick-button.active {
+  border-color: #4f7350;
+  background: #244934;
+  color: #e4efae;
+}
+
+#root .app-shell .map-wrap {
+  overflow: hidden;
+  border: 1px solid #d9ded0;
+  border-radius: 16px;
+  background: #e6eadc;
+  box-shadow: 0 10px 28px rgba(41, 53, 40, .09);
+}
+
+#root .app-shell .map-location-empty {
+  border-radius: 16px;
+  background: #e9ecdf;
+  color: #61715f;
+}
+
+#root .app-shell .map-label {
+  border: 1px solid rgba(246, 246, 234, .85);
+  border-radius: 8px;
+  background: rgba(251, 250, 241, .94);
+  color: #415c42;
+  box-shadow: 0 3px 10px rgba(24, 40, 25, .12);
+}
+
+#root .app-shell .map-timeline,
+#root .app-shell .map-attribution {
+  color: #718071;
+}
+
+#root .app-shell .map-timeline {
+  border-color: #e1e5d9;
+  border-radius: 13px;
+  background: #f8f8f1;
+}
+
+#root .app-shell .map-timeline-top b,
+#root .app-shell .map-timeline-top strong {
+  color: #405b43;
+}
+
+#root .app-shell .map-attribution a,
+#root .app-shell .source-link {
+  color: #466f4a;
+}
+
+#root .app-shell .orbit-insights {
+  gap: 8px;
+}
+
+#root .app-shell .insight-label {
+  margin: 18px 0 2px;
+  color: #788375;
+  font: 8px var(--mono);
+  letter-spacing: .12em;
+}
+
+#root .app-shell .signal-card {
+  min-height: 68px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #e4e5da;
+  border-radius: 13px;
+  background: #fffefa;
+}
+
+#root .app-shell .signal-card b {
+  color: #344b39;
+  font-size: 11px;
+}
+
+#root .app-shell .signal-card span {
+  color: #778276;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+#root .app-shell .signal-status {
+  border: 1px solid #e0e5d7;
+  border-radius: 999px;
+  background: #f4f6ea;
+  color: #637558;
+  font-size: 7px;
+}
+
+#root .app-shell .signal-takeaway {
+  border: 1px solid #e0e5d5;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #eff3df, #f8f7ec);
+}
+
+#root .app-shell .signal-takeaway p,
+#root .app-shell .orbit-disclaimer,
+#root .app-shell .map-attribution {
+  color: #657363;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#root .app-shell .footer {
+  margin-top: 28px;
+  padding: 16px 2px 5px;
+  border-top-color: #dfe1d5;
+  color: #6b796d;
+  font-size: 9px;
+}
+
+#root .app-shell .footer i {
+  color: #889184;
+}
+
+#root .app-shell .footer b {
+  color: #536c50;
+}
+
+#root .app-shell :where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid #8da84e;
+  outline-offset: 3px;
+}
+
+#root .app-shell :where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 1180px) {
+  #root .app-shell .content {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  #root .app-shell .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, .9fr);
+    gap: 26px;
+  }
+
+  #root .app-shell .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  #root .app-shell .sidebar {
+    background: linear-gradient(180deg, #17382b, #102d23);
+  }
+
+  #root .app-shell .side-item,
+  #root .app-shell .side-item.active,
+  #root .app-shell .side-item:not(.active) {
+    min-height: 52px;
+    border-radius: 12px;
+    color: #c0cec1;
+    font-size: 10px;
+  }
+
+  #root .app-shell .side-item.active {
+    border-color: rgba(222, 239, 148, .18);
+    background: rgba(217, 237, 120, .16);
+    color: #e4f28d;
+    box-shadow: none;
+  }
+
+  #root .app-shell .content {
+    padding: 20px 15px 27px;
+  }
+
+  #root .app-shell .topbar {
+    min-height: 58px;
+    padding: 8px 13px;
+  }
+
+  #root .app-shell .welcome {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    min-height: 0;
+    padding: 27px 23px 22px;
+    border-radius: 22px;
+  }
+
+  #root .app-shell .welcome h1 {
+    margin: 17px 0 12px;
+    font-size: clamp(43px, 10vw, 59px);
+    letter-spacing: -2px;
+  }
+
+  #root .app-shell .welcome p {
+    max-width: 560px;
+    font-size: 13px;
+  }
+
+  #root .app-shell .welcome-actions {
+    margin-top: 19px;
+  }
+
+  #root .app-shell .welcome-footnote {
+    margin-top: 17px;
+  }
+
+  #root .app-shell .welcome-visual {
+    grid-template-columns: minmax(0, 1.15fr) minmax(160px, .85fr);
+    align-items: stretch;
+  }
+
+  #root .app-shell .hero-field-art {
+    height: 165px;
+  }
+
+  #root .app-shell .hero-observation {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  #root .app-shell .hero-observation-heading {
+    align-items: flex-start;
+  }
+
+  #root .app-shell .hero-data-state {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  #root .app-shell .hero-observation-heading small {
+    padding-right: 48px;
+    font-size: 7px;
+  }
+
+  #root .app-shell .hero-observation-heading b {
+    white-space: normal;
+  }
+
+  #root .app-shell .hero-observation-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-left: 0;
+  }
+
+  #root .app-shell .hero-observation-stats > div:not(.hero-observation-period) {
+    gap: 3px;
+  }
+
+  #root .app-shell .hero-observation-stats b {
+    font-size: 18px;
+  }
+
+  #root .app-shell .hero-observation-period {
+    font-size: 7px;
+    line-height: 1.4;
+  }
+
+  #root .app-shell .planner,
+  #root .app-shell .results,
+  #root .app-shell .orbit-panel {
+    padding: 21px 18px;
+    border-radius: 18px;
+  }
+
+  #root .app-shell .climate {
+    margin: 22px -18px -21px;
+    padding: 20px 18px 18px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  #root .app-shell .results {
+    margin-top: 17px;
+  }
+
+  #root .app-shell .results-title h2,
+  #root .app-shell .section-title h2,
+  #root .app-shell .orbit-head h2 {
+    font-size: 19px;
+  }
+
+  #root .app-shell .pathway-card {
+    padding: 14px;
+  }
+
+  #root .app-shell .orbit-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #root .app-shell .orbit-source {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  #root .app-shell .welcome {
+    gap: 18px;
+    padding: 24px 18px 17px;
+  }
+
+  #root .app-shell .welcome h1 {
+    font-size: clamp(40px, 11vw, 52px);
+  }
+
+  #root .app-shell .welcome-actions {
+    gap: 8px;
+  }
+
+  #root .app-shell .hero-button {
+    min-height: 42px;
+    padding: 0 11px;
+    font-size: 10px;
+  }
+
+  #root .app-shell .welcome-visual {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  #root .app-shell .hero-field-art {
+    height: 175px;
+  }
+
+  #root .app-shell .hero-observation {
+    padding: 12px 13px 10px;
+  }
+
+  #root .app-shell .hero-observation-stats {
+    grid-template-columns: 1fr 1fr;
+    margin-left: 41px;
+  }
+
+  #root .app-shell .hero-observation-period {
+    grid-column: 1 / -1;
+  }
+
+  #root .app-shell .content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  #root .app-shell .topbar {
+    gap: 4px;
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  #root .app-shell .top-actions {
+    gap: 6px;
+  }
+
+  #root .app-shell .season {
+    min-height: 30px;
+    padding: 0 7px;
+    font-size: 7px;
+  }
+
+  #root .app-shell .top-actions .tour-trigger,
+  #root .app-shell .top-actions .export-button,
+  #root .app-shell .top-actions .icon-button {
+    min-height: 42px;
+    font-size: 9px;
+  }
+
+  #root .app-shell .planner,
+  #root .app-shell .results,
+  #root .app-shell .orbit-panel {
+    padding: 18px 14px;
+    border-radius: 17px;
+  }
+
+  #root .app-shell .climate {
+    margin: 20px -14px -18px;
+    padding: 18px 14px 16px;
+    border-radius: 0 0 17px 17px;
+  }
+
+  #root .app-shell .section-title,
+  #root .app-shell .results-title {
+    gap: 8px;
+  }
+
+  #root .app-shell .optional-pill {
+    max-width: 90px;
+    padding: 5px 7px;
+    font-size: 7px;
+  }
+
+  #root .app-shell .form-grid {
+    gap: 15px 9px;
+  }
+
+  #root .app-shell .segmented button {
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: 8px;
+  }
+
+  #root .app-shell .weather-stats > div {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  #root .app-shell .weather-stats b {
+    font-size: 20px;
+  }
+
+  #root .app-shell .climate-mini-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #root .app-shell .climate-mini-metrics span:nth-child(4n) {
+    border-right: 1px solid #e8e8de;
+  }
+
+  #root .app-shell .climate-mini-metrics span:nth-child(2n) {
+    border-right: 0;
+  }
+
+  #root .app-shell .climate-mini-metrics span:nth-last-child(-n + 4) {
+    border-bottom: 1px solid #e8e8de;
+  }
+
+  #root .app-shell .climate-mini-metrics span:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  #root .app-shell .results-title {
+    align-items: flex-end;
+  }
+
+  #root .app-shell .result-count {
+    padding: 7px;
+    font-size: 7px;
+  }
+
+  #root .app-shell .score-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #root .app-shell .crop-sequence {
+    row-gap: 7px;
+  }
+
+  #root .app-shell .crop-step {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  #root .app-shell .map-wrap {
+    height: 285px;
+  }
+
+  #root .app-shell .footer {
+    align-items: flex-start;
+    gap: 8px;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .app-shell *,
+  #root .app-shell *::before,
+  #root .app-shell *::after {
+    transition-duration: .01ms !important;
+  }
+}
