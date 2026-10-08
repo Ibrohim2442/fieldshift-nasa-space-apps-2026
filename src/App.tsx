@@ -1317,7 +1317,7 @@ function App() {
 
   return <div className="app-shell">
     <aside className="sidebar"><a className="brand" href="#top"><span className="brand-mark"><Sprout size={19}/></span><span>fieldshift<small>FARM ADAPTATION STUDIO</small></span></a>
-      <div className="side-label">WORKSPACE</div><button className={`side-item${activeSection === 'top' ? ' active' : ''}`} aria-current={activeSection === 'top' ? 'location' : undefined} onClick={() => scrollToSection('top')}><span className="side-icon"><Leaf size={16}/></span>Rotation planner</button><button className={`side-item${activeSection === 'climate' ? ' active' : ''}`} aria-current={activeSection === 'climate' ? 'location' : undefined} onClick={() => scrollToSection('climate')}><span className="side-icon"><CloudSun size={16}/></span>Climate signals</button><button className={`side-item${activeSection === 'satellite' ? ' active' : ''}`} aria-current={activeSection === 'satellite' ? 'location' : undefined} onClick={() => scrollToSection('satellite')}><span className="side-icon"><Satellite size={16}/></span>Satellite view</button>
+      <div className="side-label">WORKSPACE</div><button className={`side-item${activeSection === 'top' ? ' active' : ''}`} aria-current={activeSection === 'top' ? 'location' : undefined} title="Rotation planner" onClick={() => scrollToSection('top')}><span className="side-icon"><Leaf size={16}/></span>Rotation planner</button><button className={`side-item${activeSection === 'climate' ? ' active' : ''}`} aria-current={activeSection === 'climate' ? 'location' : undefined} title="Climate signals" onClick={() => scrollToSection('climate')}><span className="side-icon"><CloudSun size={16}/></span>Climate signals</button><button className={`side-item${activeSection === 'satellite' ? ' active' : ''}`} aria-current={activeSection === 'satellite' ? 'location' : undefined} title="Satellite view" onClick={() => scrollToSection('satellite')}><span className="side-icon"><Satellite size={16}/></span>Satellite view</button>
       <div className="sidebar-bottom"><div className="satellite-tile"><Satellite size={17}/><div><b>Earth data, grounded</b><span>NASA POWER · Agroclimatology</span></div><span className={`live-dot ${live ? 'on' : ''}`}/></div><div className="profile"><div className="avatar">FS</div><div><b>Field workspace</b><span>Demo farm · Central Asia</span></div><span className="profile-more">···</span></div></div>
     </aside>
     <main className="main" id="top"><header className="topbar"><div className="crumb">Workspace <span>/</span> <b>Rotation planner</b></div><div className="top-actions"><button className="tour-trigger" ref={demoTourTrigger} aria-label="Open the 90-second judge tour" aria-expanded={demoTourOpen} aria-controls={demoTourOpen ? "demo-tour" : undefined} onClick={()=>setDemoTourOpen(value=>!value)}><Play size={12} fill="currentColor"/> 90-sec judge tour</button><span className="season"><span className="live-dot on"/>{seasonStartYear}–{String(seasonStartYear+1).slice(-2)} planning</span><button className="export-button" aria-label="Download planning brief" onClick={downloadBrief}><Download size={13}/> Download brief</button><button className="export-button evidence-export" disabled={!fieldCoordinates} title="Export current evidence as a local GeoJSON file" aria-label="Export NASA evidence GeoJSON" onClick={downloadEvidenceGeoJSON}><Layers size={13}/> GeoJSON</button><button className="icon-button" title="Refresh climate" aria-label="Refresh climate data" onClick={() => void loadClimate()}><RotateCcw size={16}/></button><div className="avatar top-avatar">FS</div></div></header>
@@ -1375,17 +1375,20 @@ function App() {
                   </div>
                 </button>
                 {selected === i && (
-                  <div className="tradeoff" id={`pathway-details-${i}`}>
-                    <span>TRADE-OFF</span>{p.tradeoff}
-                    <a className="evidence-line evidence-link" href={pathwaySourceUrl(p.evidence)} target="_blank" rel="noreferrer">
-                      <BookOpen size={11}/> {p.evidence} <ExternalLink size={10}/>
-                    </a>
-                    <div className="score-reasons">
-                      <b>WHY THESE SCORES</b>
-                      {p.scoreReasons?.map((reason, index) => <p key={index}>{reason}</p>)}
+                  <details className="pathway-explanation">
+                    <summary><span>Trade-off & score explanation</span><span className="pathway-explanation-hint">Evidence</span></summary>
+                    <div className="tradeoff" id={`pathway-details-${i}`}>
+                      <span>TRADE-OFF</span>{p.tradeoff}
+                      <a className="evidence-line evidence-link" href={pathwaySourceUrl(p.evidence)} target="_blank" rel="noreferrer">
+                        <BookOpen size={11}/> {p.evidence} <ExternalLink size={10}/>
+                      </a>
+                      <div className="score-reasons">
+                        <b>WHY THESE SCORES</b>
+                        {p.scoreReasons?.map((reason, index) => <p key={index}>{reason}</p>)}
+                      </div>
+                      {p.salinityFit && <small className="evidence-line">FAO threshold coverage: {p.salinityFit.coveragePct}% of phases; current ECe is assumed unchanged across this sequence.</small>}
                     </div>
-                    {p.salinityFit && <small className="evidence-line">FAO threshold coverage: {p.salinityFit.coveragePct}% of phases; current ECe is assumed unchanged across this sequence.</small>}
-                  </div>
+                  </details>
                 )}
               </article>
             ))}
