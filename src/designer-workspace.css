@@ -900,3 +900,69 @@ body {
     min-height: 36px;
   }
 }
+
+/* Keep the opening screen calm and bright while preserving a strong field-atlas focal point. */
+#root .app-shell .welcome {
+  border-color: #e1e8da;
+  background:
+    radial-gradient(ellipse at 84% 48%, rgba(211, 226, 181, .48), transparent 24rem),
+    linear-gradient(122deg, #f7f7ee 0%, #f1f4e8 50%, #eaf1df 100%);
+  box-shadow: 0 20px 52px rgba(45, 61, 42, .09);
+}
+
+#root .app-shell .welcome::before {
+  border-color: rgba(95, 123, 71, .11);
+  box-shadow: 0 0 0 37px rgba(95, 123, 71, .035), 0 0 0 86px rgba(95, 123, 71, .024);
+}
+
+#root .app-shell .welcome .kicker {
+  color: #557146;
+}
+
+#root .app-shell .welcome .kicker-line {
+  background: #829d57;
+}
+
+#root .app-shell .welcome h1 {
+  color: #213a2b;
+}
+
+#root .app-shell .welcome h1 em {
+  color: #51764b;
+}
+
+#root .app-shell .welcome p {
+  color: #5e7162;
+}
+
+#root .app-shell .welcome-footnote {
+  color: #647866;
+}
+
+#root .app-shell .welcome-footnote svg {
+  color: #5b7e4c;
+}
+
+#root .app-shell .hero-button.primary {
+  border-color: #2a593d;
+  background: #2e6042;
+  color: #f7f7ed;
+  box-shadow: 0 8px 20px rgba(38, 77, 52, .17);
+}
+
+#root .app-shell .hero-button.primary:hover {
+  border-color: #214e34;
+  background: #214e34;
+  box-shadow: 0 11px 25px rgba(38, 77, 52, .2);
+}
+
+#root .app-shell .hero-button.secondary {
+  border-color: #d3dece;
+  background: rgba(255, 255, 255, .68);
+  color: #355640;
+}
+
+#root .app-shell .hero-button.secondary:hover {
+  border-color: #b8cbb2;
+  background: #fffefa;
+}
