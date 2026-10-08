@@ -451,8 +451,8 @@ function FieldAtlasHero({ fieldCoordinates, live, climate, onStartPlanning, onEx
           <svg className="hero-field-art" viewBox="0 0 520 280" role="img" aria-label="Illustration of agricultural field parcels viewed from orbit">
             <defs>
               <linearGradient id="fieldshift-land" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stopColor="#41694a" />
-                <stop offset="1" stopColor="#172f25" />
+                <stop offset="0" stopColor="#708772" />
+                <stop offset="1" stopColor="#405b4b" />
               </linearGradient>
               <radialGradient id="fieldshift-glow">
                 <stop offset="0" stopColor="#d9ee78" stopOpacity=".28" />
@@ -469,10 +469,10 @@ function FieldAtlasHero({ fieldCoordinates, live, climate, onStartPlanning, onEx
               <path d="M-21 268C59 223 128 214 190 219s101 39 167 36 115-28 218-73" />
             </g>
             <g transform="rotate(-18 263 136)">
-              <path d="M64 40h205v68H64z" fill="#7d9251" />
-              <path d="M278 40h190v68H278z" fill="#a0a561" />
-              <path d="M64 114h126v107H64z" fill="#9a9f58" />
-              <path d="M199 114h269v107H199z" fill="#567b4d" />
+              <path d="M64 40h205v68H64z" fill="#91a37c" />
+              <path d="M278 40h190v68H278z" fill="#b0b996" />
+              <path d="M64 114h126v107H64z" fill="#a6af88" />
+              <path d="M199 114h269v107H199z" fill="#6d896d" />
               <path d="M64 40v181M194 40v181M273 40v181M468 40v181M64 109h404M64 115h404M64 226h404" fill="none" stroke="#d8dd9c" strokeOpacity=".56" strokeWidth="2" />
               <path d="M74 47v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m78-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55m9-55v55" fill="none" stroke="#d7e79b" strokeOpacity=".23" strokeWidth="1" />
             </g>
