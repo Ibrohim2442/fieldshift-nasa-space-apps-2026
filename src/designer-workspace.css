@@ -1,0 +1,546 @@
+/* A more legible editorial dashboard layer; all data and control behavior stays in the existing components. */
+:root {
+  --field-ink: #20382d;
+  --field-muted: #617467;
+  --field-line: #dfe7dc;
+  --field-paper: #fffefa;
+  --field-canvas: #f3f4eb;
+  --field-forest: #204c37;
+  --field-leaf: #4f7b50;
+  --field-citrus: #d9ed82;
+}
+
+body {
+  color: var(--field-ink);
+  background: var(--field-canvas);
+}
+
+#root .app-shell {
+  background:
+    radial-gradient(ellipse at 80% 18%, rgba(223, 231, 195, .18), transparent 32rem),
+    linear-gradient(180deg, #f5f5ed 0%, #eff2e9 100%);
+}
+
+#root .app-shell .content {
+  max-width: 1500px;
+  padding-top: 34px;
+  padding-bottom: 42px;
+}
+
+#root .app-shell .workspace-grid {
+  grid-template-columns: minmax(330px, .86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: 22px;
+}
+
+#root .app-shell .planner,
+#root .app-shell .results,
+#root .app-shell .climate-workspace {
+  border-color: #e0e5d9;
+  border-radius: 22px;
+  background: var(--field-paper);
+  box-shadow: 0 14px 38px rgba(46, 62, 39, .055);
+}
+
+#root .app-shell .planner {
+  position: sticky;
+  top: 84px;
+  padding-top: 26px;
+  padding-bottom: 22px;
+}
+
+#root .app-shell .section-title h2,
+#root .app-shell .results-title h2,
+#root .app-shell .climate-heading h3,
+#root .app-shell .orbit-head h2 {
+  color: #203b2d;
+  letter-spacing: -.045em;
+}
+
+#root .app-shell .section-title h2,
+#root .app-shell .results-title h2,
+#root .app-shell .climate-heading h3 {
+  font-size: clamp(20px, 1.7vw, 25px);
+}
+
+#root .app-shell .section-title p,
+#root .app-shell .results-title p,
+#root .app-shell .orbit-head p {
+  color: #637367;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+#root .app-shell .step-label {
+  color: #527447;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+#root .app-shell .step-label span {
+  color: #738072;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+#root .app-shell .form-grid {
+  gap: 17px 13px;
+}
+
+#root .app-shell .field-label {
+  color: #304638;
+  font-size: 12px;
+}
+
+#root .app-shell .field-hint {
+  color: #778779;
+  font-size: 9px;
+}
+
+#root .app-shell .coords,
+#root .app-shell .form-field select,
+#root .app-shell .unit-input {
+  min-height: 47px;
+  border-color: #d8e1d7;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+#root .app-shell .coords:hover,
+#root .app-shell .form-field select:hover,
+#root .app-shell .unit-input:hover {
+  border-color: #b8cbb9;
+}
+
+#root .app-shell .soilgrid-card {
+  margin-top: 20px;
+  padding: 15px;
+  border-color: #dfe8d8;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #f6f8ef, #fffefa 78%);
+}
+
+#root .app-shell .results {
+  padding: 27px;
+}
+
+#root .app-shell .results-title {
+  align-items: center;
+  margin: 1px 0 4px;
+}
+
+#root .app-shell .result-count {
+  min-width: 86px;
+  padding: 9px 12px;
+  border-color: #d9e4d4;
+  background: #f1f5e9;
+  color: #355d3d;
+  text-align: center;
+}
+
+#root .app-shell .pathway-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#root .app-shell .pathway-card {
+  min-width: 0;
+  padding: 15px;
+  border-color: #e0e6d9;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 13px rgba(39, 57, 39, .035);
+}
+
+#root .app-shell .pathway-card.selected {
+  grid-column: 1 / -1;
+  border-color: #8ba777;
+  background: linear-gradient(135deg, #f5f7e9 0%, #fffefa 58%);
+  box-shadow: 0 0 0 3px rgba(129, 157, 94, .1), 0 10px 25px rgba(40, 59, 40, .06);
+}
+
+#root .app-shell .pathway-heading h3 {
+  color: #284334;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+#root .app-shell .pathway-heading p {
+  color: #69796d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#root .app-shell .crop-sequence {
+  gap: 7px;
+  margin: 13px 0;
+  padding: 10px 11px;
+  border-color: #e3e8dc;
+  border-radius: 13px;
+  background: #f7f8f1;
+}
+
+#root .app-shell .crop-step {
+  color: #49614e;
+  font-size: 10px;
+}
+
+#root .app-shell .score-row {
+  gap: 11px;
+}
+
+#root .app-shell .score-label {
+  gap: 5px;
+  color: #667669;
+  font-size: 10px;
+}
+
+#root .app-shell .score-label b {
+  color: #2c573c;
+  font-size: 13px;
+}
+
+#root .app-shell .score-track {
+  height: 6px;
+  background: #e8ece2;
+}
+
+#root .app-shell .tradeoff {
+  color: #566b5c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+#root .app-shell .tradeoff > span,
+#root .app-shell .score-reasons > b {
+  color: #59734d;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+#root .app-shell .score-reasons {
+  margin-top: 11px;
+  padding: 12px 14px;
+  border: 1px solid #e8eadb;
+  border-radius: 12px;
+  background: rgba(247, 248, 239, .75);
+}
+
+#root .app-shell .score-reasons p {
+  margin: 7px 0 0;
+  color: #5e6e60;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#root .app-shell .method-note {
+  padding: 15px 16px;
+  border-color: #e3e7d7;
+  border-radius: 14px;
+  background: #f5f6ec;
+  color: #5c6d5e;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+#root .app-shell .method-details {
+  border-radius: 12px;
+  background: #fffefa;
+}
+
+#root .app-shell .advisor {
+  border-radius: 16px;
+}
+
+#root .app-shell .climate-workspace {
+  margin-top: 23px;
+  overflow: hidden;
+  scroll-margin-top: 24px;
+}
+
+#root .app-shell .climate-workspace > .climate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px 20px;
+  margin: 0;
+  padding: 27px;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, #f7f8f1 0%, #fbfaf4 68%, #f6f8ef 100%);
+  scroll-margin-top: 24px;
+}
+
+#root .app-shell .climate > .climate-heading,
+#root .app-shell .climate > .climate-loc,
+#root .app-shell .climate > .weather-stats,
+#root .app-shell .climate > .climate-context-row,
+#root .app-shell .climate > .climate-secondary,
+#root .app-shell .climate > .source-foot {
+  grid-column: 1 / -1;
+}
+
+#root .app-shell .climate-heading {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+#root .app-shell .climate-heading h3 {
+  margin-top: 8px;
+}
+
+#root .app-shell .climate-loc {
+  margin-top: -4px;
+}
+
+#root .app-shell .weather-stats {
+  margin: 0;
+  padding: 7px;
+  border-color: #e0e7dc;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .8);
+}
+
+#root .app-shell .weather-stats > div {
+  min-height: 102px;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  padding: 15px 18px;
+  border-right: 1px solid #e8ece3;
+}
+
+#root .app-shell .weather-stats > div:last-child {
+  border-right: 0;
+}
+
+#root .app-shell .weather-stats b {
+  color: #254534;
+  font-size: 28px;
+  letter-spacing: -.05em;
+}
+
+#root .app-shell .weather-stats b small {
+  margin-left: 4px;
+  color: #748275;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+#root .app-shell .weather-stats span {
+  color: #718072;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+#root .app-shell .climate-context-row {
+  gap: 9px;
+  margin: -8px 0 0;
+  color: #68796c;
+  font-size: 11px;
+}
+
+#root .app-shell .rain-chart,
+#root .app-shell .climate-history-card {
+  min-width: 0;
+  margin: 0;
+  border-color: #e2e7dc;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .82);
+}
+
+#root .app-shell .rain-chart {
+  padding: 17px;
+}
+
+#root .app-shell .chart-label {
+  color: #47634d;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+#root .app-shell .chart-wrap {
+  min-height: 190px;
+}
+
+#root .app-shell .climate-reference-note {
+  color: #718072;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+#root .app-shell .climate-history-heading h4 {
+  color: #2d4837;
+  font-size: 18px;
+}
+
+#root .app-shell .climate-history-card .history-chart-label b {
+  color: #425b47;
+  font-size: 12px;
+}
+
+#root .app-shell .climate-history-card .history-chart-label span {
+  color: #788579;
+  font-size: 10px;
+}
+
+#root .app-shell .climate > .climate-secondary {
+  margin: 0;
+  padding: 19px;
+  border-color: #e1e7d9;
+  border-radius: 16px;
+  background: rgba(248, 249, 241, .9);
+}
+
+#root .app-shell .climate-secondary-heading span {
+  color: #324c3a;
+  font-size: 15px;
+}
+
+#root .app-shell .climate-secondary-heading small {
+  color: #738072;
+  font-size: 9px;
+}
+
+#root .app-shell .climate-secondary .climate-mini-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#root .app-shell .climate-secondary .climate-mini-metrics > span {
+  min-height: 84px;
+  justify-content: center;
+  padding: 13px;
+  border-color: #e2e7db;
+  border-radius: 12px;
+  background: #fffefa;
+}
+
+#root .app-shell .climate-secondary .climate-mini-metrics b {
+  color: #2e5b3e;
+  font-size: 20px;
+}
+
+#root .app-shell .climate-secondary .climate-mini-metrics small {
+  color: #647569;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+#root .app-shell .climate-methodology {
+  margin-top: 12px;
+  border-radius: 12px;
+  background: #fffefa;
+}
+
+#root .app-shell .icasa-export,
+#root .app-shell .station-check {
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border-color: #e1e7db;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .88);
+}
+
+#root .app-shell .icasa-export-heading b,
+#root .app-shell .station-check-head b {
+  color: #2e4937;
+  font-size: 13px;
+}
+
+#root .app-shell .icasa-caveat,
+#root .app-shell .station-check-copy,
+#root .app-shell .station-caveat {
+  color: #67786b;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#root .app-shell .source-foot {
+  margin: 0;
+  padding-top: 13px;
+  border-top: 1px solid #e1e7dc;
+  color: #637568;
+  font-size: 10px;
+}
+
+#root .app-shell .source-foot a {
+  color: #3f704b;
+}
+
+@media (max-width: 1180px) {
+  #root .app-shell .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #root .app-shell .planner {
+    position: static;
+  }
+
+  #root .app-shell .results {
+    margin-top: 19px;
+  }
+}
+
+@media (max-width: 860px) {
+  #root .app-shell .climate-workspace > .climate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 21px;
+  }
+
+  #root .app-shell .climate > .climate-heading,
+  #root .app-shell .climate > .climate-loc,
+  #root .app-shell .climate > .weather-stats,
+  #root .app-shell .climate > .climate-context-row,
+  #root .app-shell .climate > .climate-secondary,
+  #root .app-shell .climate > .source-foot {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 680px) {
+  #root .app-shell .pathway-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #root .app-shell .pathway-card.selected {
+    grid-column: auto;
+  }
+
+  #root .app-shell .climate-workspace > .climate {
+    padding: 18px 14px;
+  }
+
+  #root .app-shell .climate-secondary .climate-mini-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #root .app-shell .weather-stats > div {
+    min-height: 88px;
+    padding: 11px 8px;
+  }
+
+  #root .app-shell .weather-stats b {
+    font-size: 23px;
+  }
+
+  #root .app-shell .icasa-export,
+  #root .app-shell .station-check {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .app-shell *,
+  #root .app-shell *::before,
+  #root .app-shell *::after {
+    scroll-behavior: auto !important;
+  }
+}
