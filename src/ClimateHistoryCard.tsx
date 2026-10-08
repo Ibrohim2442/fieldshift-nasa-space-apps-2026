@@ -84,7 +84,7 @@ export function ClimateHistoryCard({ data, status, error }: { data: PowerClimate
         {labelIndexes.map(index => <text key={years[index].year} x={temperatureX(years[index].year)} y={temperatureChart.height - 5} textAnchor={index === 0 ? 'start' : index === years.length - 1 ? 'end' : 'middle'} fill="#89948a" fontSize="8">{years[index].year}</text>)}
       </svg>
     </div>
-    <p className="history-caveat">Rain totals are reconstructed from monthly mean daily precipitation; only complete years with all 12 valid paired months are included. The rainfall flag is an exploratory screen and is not a formal error test; annual precipitation can be skewed. These gridded retrospective series are not a farm weather station or climate attribution. Slopes are descriptive linear fits, with no significance test.</p>
+    <details className="history-method"><summary><span>Trend methods & data limits</span><small>How these figures are calculated</small></summary><p className="history-caveat">Rain totals are reconstructed from monthly mean daily precipitation; only complete years with all 12 valid paired months are included. The rainfall flag is an exploratory screen and is not a formal error test; annual precipitation can be skewed. These gridded retrospective series are not a farm weather station or climate attribution. Slopes are descriptive linear fits, with no significance test.</p></details>
     <a className="history-source" href={data.sourceUrl} target="_blank" rel="noreferrer">NASA POWER Monthly API ↗</a>
   </section>
 }
