@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import fs from 'node:fs/promises'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { Agent, request as httpRequest } from 'node:http'
@@ -568,9 +567,6 @@ try {
     rateLimitBookkeeping: { uniqueAddresses: 10_000, retainedEntries: rateMap.size, configuredMaxKeys: 256 },
     backpressure: { configuredConcurrency: 2, configuredQueue: 3, overCapacityRejected: capacityRejected, queueSaturationResponse: overloadedResponse.output.status, retryAfterSeconds: overloadedResponse.output.headers['Retry-After'], abortedQueueEntriesRemoved: abortedQueued, streamingResponsesHoldConcurrencyPermitsUntilDrained: true, streamingResponseChecks: streaming.length, streamingAbortReleasesPermit: true, maxResponseBytes: 4, oversizedResponseRejected: true },
   }
-  const reportDir = path.join(appRoot, 'docs/validation/results')
-  await fs.mkdir(reportDir, { recursive: true })
-  await fs.writeFile(path.join(reportDir, `load-test-${reportDate}.json`), `${JSON.stringify(report, null, 2)}\n`)
   console.log(JSON.stringify(report, null, 2))
 } finally {
   if (memorySampler) clearInterval(memorySampler)

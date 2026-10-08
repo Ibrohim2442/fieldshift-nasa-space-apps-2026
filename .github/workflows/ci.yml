@@ -2,9 +2,9 @@ name: Continuous integration
 
 on:
   push:
-    branches: [main, "codex/internal", "nasa/review"]
+    branches: [main]
   pull_request:
-    branches: [main, "codex/internal", "nasa/review"]
+    branches: [main]
 
 permissions:
   contents: read

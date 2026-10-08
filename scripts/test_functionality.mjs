@@ -554,7 +554,4 @@ assert.match(stationSource, /className=\{`station-file[\s\S]*?<input type="file"
 checks.push('Responsive accessibility, deployment configuration, and NASA freshness contracts: mobile and medium layouts, scroll-synchronized section navigation with aria-current, higher-contrast secondary text with error/success colors preserved, named NASA map control groups, date-valued NDVI slider, single GeoJSON import tab stop, source/secret boundaries, non-root container healthcheck, reduced motion, forced colors, labeled station CSV input, and stale-HLS caveat.')
 
 const report = { date: reportDate, externalNetworkCalls: 0, checks }
-const reportDir = path.join(appRoot, 'docs/validation/results')
-await fs.mkdir(reportDir, { recursive: true })
-await fs.writeFile(path.join(reportDir, `core-functionality-${reportDate}.json`), `${JSON.stringify(report, null, 2)}\n`)
 console.log(JSON.stringify(report, null, 2))

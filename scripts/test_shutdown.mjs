@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import fs from 'node:fs/promises'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { request as httpRequest } from 'node:http'
@@ -126,5 +125,4 @@ const report = {
   scope: 'Production Node server entrypoint, local HTTP, simulated SIGTERM via test-only IPC; all upstream fetches mocked',
   cases: [completed, timedOut],
 }
-await fs.writeFile(path.join(appRoot, 'docs/validation/results', `shutdown-test-${reportDate}.json`), `${JSON.stringify(report, null, 2)}\n`)
 console.log(JSON.stringify(report, null, 2))
