@@ -242,6 +242,18 @@ body {
   }
 }
 
+/* Netlify injects a fixed badge into the lower-right corner of production pages.
+   Lift the mobile navigation above that reserved area so every destination stays tappable. */
+@media (max-width: 680px) {
+  body:has(#nl-badge-frame) #root .app-shell .sidebar {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  body:has(#nl-badge-frame) #root .app-shell .main {
+    padding-bottom: calc(148px + env(safe-area-inset-bottom));
+  }
+}
+
 /* Keep the planning controls legible when the desktop layout collapses. */
 @media (max-width: 680px) {
   .weather-stats {
