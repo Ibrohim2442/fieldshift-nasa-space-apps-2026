@@ -141,7 +141,7 @@ body {
 
 #root .app-shell .pathway-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 12px;
   margin-top: 20px;
@@ -157,7 +157,7 @@ body {
 }
 
 #root .app-shell .pathway-card.selected {
-  grid-column: 1 / -1;
+  grid-column: auto;
   border-color: #8ba777;
   background: linear-gradient(135deg, #f5f7e9 0%, #fffefa 58%);
   box-shadow: 0 0 0 3px rgba(129, 157, 94, .1), 0 10px 25px rgba(40, 59, 40, .06);
